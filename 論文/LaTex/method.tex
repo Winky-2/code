@@ -1,0 +1,267 @@
+% ============================================================
+% Section 3: Proposed Method  (structure follows the Lymph reference paper)
+% 3.1 = Fig.1(A)  3.2 = Fig.1(B)  3.3 = Fig.1(C)
+% Preamble: \usepackage{graphicx,amsmath,amssymb,xcolor,soul,booktabs,multirow}
+% \tbd{...} = to be filled (yellow)
+% ============================================================
+
+
+\section{Proposed Method}
+
+This work presents a calibration-free pipeline for estimating root canal filling
+length from preoperative periapical radiographs. As illustrated in
+Figure~\ref{fig:workflow}, the pipeline consists of three stages:
+(A) dataset preparation, in which a YOLO11n detector extracts single-tooth images
+from full periapical radiographs and the segmentation and length-evaluation
+datasets are constructed; (B) tooth segmentation, in which each single-tooth image
+is spatially standardised and segmented by nnU-Net without any additional contrast
+enhancement; and (C) filling-length estimation, in which the pixel length measured
+along the mask's longitudinal axis is normalised by the radiograph's long side and
+converted to millimetres by Gaussian process regression (GPR) with patient age,
+followed by a fixed safety offset. Each image is processed independently, and the
+processing and measurement parameters are fixed rather than jointly optimised with
+the segmentation network.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_flowchart.png}
+\caption{Overall workflow of the proposed pipeline. (A) Single-tooth extraction and dataset partitioning; (B) spatial standardisation and nnU-Net segmentation; (C) longitudinal-axis measurement, long-side normalisation, and GPR-based length conversion.}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{Dataset Preparation}
+
+The data were retrospectively collected from patients who had completed root
+canal treatment at the Department of Dentistry, Chang Gung Memorial Hospital,
+Linkou, Taiwan. All images were de-identified preoperative periapical
+radiographs, each containing one target tooth. The study protocol was approved by
+\tbd{IRB} (approval no.~\tbd{}). The dataset comprises two mutually exclusive
+cohorts. The segmentation dataset was obtained from 179 full periapical
+radiographs, which yielded 378 single-tooth images after extraction, of which 308
+carry tooth-contour annotations; the length-evaluation dataset was obtained from a
+different group of patients and, after the same extraction procedure, yielded 77
+single-tooth images that carry both tooth-contour annotations and the
+clinician-recorded root canal filling length, all of which are anterior teeth.
+The reference standard was annotated and collected by three clinical dentists:
+tooth contours were annotated as polygons of a single class \textit{tooth} in
+Roboflow, and the reference filling length was the post-treatment filling length
+recorded by the clinicians (mm), together with the FDI tooth number, age, and sex.
+
+\paragraph{A. Single-tooth extraction}
+Full periapical radiographs usually contain several teeth, alveolar bone, and
+surrounding structures, so that the contours of neighbouring teeth can be confused
+with the target tooth if the full image is fed directly to the segmentation
+network. To restrict the subsequent segmentation to the target tooth, a tooth
+detector first localises each tooth in the full radiograph and outputs a
+two-dimensional bounding box, which is used to crop a single-tooth image that
+serves as the input of the subsequent spatial standardisation and segmentation
+(Figure~\ref{fig:workflow}A). The detector is an Ultralytics YOLO11n with a single
+class \textit{tooth}, initialised from \texttt{yolo11n.pt} and trained on the tooth
+bounding-box annotations of 179 full radiographs; these 179 radiographs were
+randomly split 8:2 into 144 training and 35 validation images with a fixed seed of
+42, and the weights with the best validation fitness were adopted as the detector
+(training settings in Section~4.1).
+
+Cropping was performed by running inference on every full radiograph with a
+confidence threshold of 0.15, in one of two modes depending on whether the image
+carries bounding-box annotations. For annotated images, the bounding box of each
+annotated tooth is matched against all predicted boxes by the intersection over
+union (IoU), and the box with the highest IoU is taken as the match: if the highest
+IoU is $\ge 0.3$ the predicted box is used for cropping, whereas if it is $<0.3$,
+or if no tooth is detected, the procedure falls back to the annotated box. This
+guarantees that every annotated tooth has a corresponding single-tooth image and
+that no sample is lost through a detection failure. For images without
+annotations, every detected tooth is cropped after being indexed from left to
+right by the horizontal coordinate of its box centre.
+
+To prevent the incisal edge or the root apex from being truncated by a box that
+fits the tooth too tightly, each cropping box is expanded outwards by 1\% in both
+width and height and then clipped to the image boundary. A manifest is exported
+together with the crops, recording the cropping pixel coordinates in the full
+image as well as, for every tooth, the matching IoU and whether the crop came from
+a predicted or an annotated box, so that the results can be inspected manually.
+This procedure produced 378 single-tooth images from the 179 full radiographs.
+
+\paragraph{B. Dataset partitioning}
+Of these 378 single-tooth images, 308 were selected for polygon annotation of the
+tooth contour and used to develop the segmentation model; they were randomly split
+8:2 into a training set (247 images) and a validation set (61 images) with a fixed
+seed of 42. To avoid information leakage, the length-evaluation dataset was
+obtained from patients different from those of the 179 radiographs. After the same
+detection and cropping procedure, the target tooth was manually selected from the
+crops by a dentist, yielding 77 single-tooth images. These 77 images carry both
+tooth-contour annotations and clinician-recorded filling lengths, and serve both as
+the independent test set of the segmentation model and as the sole data source of
+the pixel-to-millimetre conversion. The length-evaluation dataset was never used
+for training, validation, or hyperparameter selection of the segmentation model,
+and the pixel-to-millimetre conversion never used the 308 segmentation images; the
+two cohorts are mutually exclusive. The characteristics of the length-evaluation
+dataset are summarised in Table~\ref{tab:dataset}.
+
+\begin{table*}[t]
+\centering
+\caption{Characteristics of the length-evaluation dataset ($n=77$).}
+\label{tab:dataset}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Characteristic & Category & Female & Male & Total \\
+ & & ($n=45$) & ($n=32$) & ($n=77$) \\
+\midrule
+\multirow{4}{*}{Tooth (FDI)} & Maxillary central incisor (11, 21) & 24 & 16 & 40 \\
+ & Maxillary lateral incisor (12, 22) & 12 & 9 & 21 \\
+ & Mandibular central incisor (31, 41) & 6 & 7 & 13 \\
+ & Mandibular lateral incisor (32, 42) & 3 & 0 & 3 \\
+\midrule
+\multirow{8}{*}{Age (years)} & Mean $\pm$ SD & 37.76 $\pm$ 15.62 & 44.78 $\pm$ 19.11 & 40.68 $\pm$ 17.39 \\
+ & 10--19 & 9 & 4 & 13 \\
+ & 20--29 & 4 & 7 & 11 \\
+ & 30--39 & 9 & 1 & 10 \\
+ & 40--49 & 15 & 6 & 21 \\
+ & 50--59 & 4 & 5 & 9 \\
+ & 60--69 & 2 & 6 & 8 \\
+ & 70--79 & 2 & 3 & 5 \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{Filling length\\(mm)}} & Mean $\pm$ SD & 20.88 $\pm$ 1.68 & 21.34 $\pm$ 1.99 & 21.07 $\pm$ 1.82 \\
+ & 17--19 & 5 & 1 & 6 \\
+ & 19--21 & 14 & 15 & 29 \\
+ & 21--23 & 22 & 7 & 29 \\
+ & 23--25 & 3 & 6 & 9 \\
+ & 25--27 & 1 & 3 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Tooth Segmentation}
+
+As shown in Figure~\ref{fig:workflow}B, this stage comprises two steps: spatial
+standardisation and nnU-Net segmentation. It uses the 308 images of the
+segmentation dataset (247 training, 61 validation) for model development and the
+77 images of the length-evaluation dataset for inference only. The single-tooth
+crops receive no additional contrast enhancement and enter the spatial
+standardisation directly; all images are processed with identical parameters, and
+the training, validation, and test stages are not treated differently. The effect
+of contrast enhancement on the pipeline is assessed separately as a controlled
+experiment in Section~5.
+
+\paragraph{A. Spatial standardisation}
+Each single-tooth crop was padded at the top and bottom by 10\% of its height with
+zero-valued pixels and letterboxed to $640\times640$ with its aspect ratio
+preserved, and the polygon annotations were transformed accordingly. Compared with
+direct resizing, aspect-ratio-preserving scaling avoids geometric distortion of the
+root and provides a spatially consistent input to the segmentation network. The
+scale factor of each image was recorded so that pixel lengths can be mapped back to
+the original resolution. The standardised image is the common input of both
+training and inference, and is not augmented again.
+
+\paragraph{B. nnU-Net segmentation}
+Tooth segmentation was performed with the 2D configuration of nnU-Net v2. nnU-Net
+is not a single fixed network but a self-configuring segmentation framework: it
+extracts a data fingerprint from the image size, resolution, and intensity
+distribution of the dataset, and from it determines the preprocessing, network
+depth, patch size, batch size, and training schedule. The network itself is an
+encoder--decoder U-Net, in which the encoder extracts semantic features by
+successive downsampling, the decoder restores spatial resolution by successive
+upsampling, and skip connections preserve the edge detail of the apex and the
+incisal edge; under deep supervision it outputs per-pixel class probabilities at
+the input resolution.
+
+Because nnU-Net performs semantic segmentation, the masks of adjacent teeth would
+merge and individual teeth could not be separated. The annotations were therefore
+converted into three classes: background (0), tooth interior (1), and a border band
+(2) extending 3 pixels inwards from the contour of each tooth, so that a separating
+band is preserved between adjacent teeth. Training minimises the sum of the Dice
+and cross-entropy losses, and mirroring augmentation is disabled to preserve the
+physiological orientation of the teeth; the remaining augmentations follow the
+default pipeline of the framework. nnU-Net was selected because it achieved the
+best mask quality and the lowest length-estimation error on the independent test
+set among the six candidate segmentation models (Section~5).
+
+Inference was performed only on the 77 images of the length-evaluation dataset,
+which were never used for training (Figure~\ref{fig:workflow}B). Let $F_\Theta$
+denote the segmentation network with parameters $\Theta$; for a standardised input
+$R$ it outputs per-pixel class probabilities $M = F_\Theta(R)$, and the class with
+the highest probability yields a three-class label map. Eight-connected components
+are extracted from class 1 (tooth interior) and those smaller than 50 pixels are
+discarded as noise; each remaining component is dilated outwards by 3 pixels and
+restricted to the foreground, defined as the union of classes 1 and 2, so as to
+restore the contour removed by the border band. Each such component is regarded as
+one tooth instance, and the mean foreground probability within it serves as the
+score of that instance. Only the largest component is retained as the target tooth
+so that segmentation fragments are excluded; its bounding box also serves as the
+predicted box when comparing with the other instance-segmentation methods.
+
+\subsection{Filling-Length Estimation}
+
+As shown in Figure~\ref{fig:workflow}C, this stage is applied only to the 77
+images of the length-evaluation dataset and consists of longitudinal-axis
+measurement, spatial-resolution normalisation, GPR regression from pixels to
+millimetres, and a safety offset.
+
+\paragraph{A. Longitudinal-axis measurement}
+Principal component analysis of the polygon vertices of the selected mask yields
+its centroid $\mathbf{c}$ and first principal unit vector $\mathbf{u}$. The
+vertices with the minimum and maximum projections onto $\mathbf{u}$ define the
+crown tip $A$ and the apex $B$, and the pixel length is
+\begin{equation}
+\begin{aligned}
+L_{\text{px}} &= \lVert \mathbf{p}_B - \mathbf{p}_A \rVert,\\
+\mathbf{p}_{A,B} &= \mathbf{c} + \mathbf{u}\,\min/\max_i\,\big[(\mathbf{x}_i-\mathbf{c})\cdot\mathbf{u}\big],
+\end{aligned}
+\label{eq:lpx}
+\end{equation}
+which is multiplied by the recorded scale factor to return to the original pixel
+space. The crown--apex direction follows the FDI tooth number, with the maxillary
+crown pointing downward and the mandibular crown upward; when the tooth number is
+unavailable, the end whose outer 30\% segment has the larger mean width is taken as
+the crown.
+
+\paragraph{B. Spatial-resolution normalisation}
+Because the radiographs were exported at different resolutions, the px/mm scale
+varies between images; estimated over the 77 images with a reference length, the
+overall coefficient of variation is 0.39, whereas within the same full-image size
+it is only 0.05--0.07. The pixel length is therefore normalised to an equivalent of
+a 1200-px long side,
+\begin{equation}
+L_{\text{norm}} = L_{\text{px}} \times 1200 / S,
+\label{eq:lnorm}
+\end{equation}
+where $S$ is the long-side length of the full radiograph in pixels. This
+normalisation uses only the image size and no millimetre reference.
+
+\paragraph{C. GPR regression and safety offset}
+GPR is a non-parametric Bayesian regression model whose model assumption is given
+in \eqref{eq:gpr}, where $\mathbf{x}$ is the input feature vector and $\varepsilon$
+the observation noise, and which places a Gaussian-process prior on the latent
+function as in \eqref{eq:gp}:
+\begin{equation}
+y = f(\mathbf{x}) + \varepsilon,\qquad
+\varepsilon \sim \mathcal{N}(0,\sigma_n^2),
+\label{eq:gpr}
+\end{equation}
+\begin{equation}
+f(\mathbf{x}) \sim \mathcal{GP}\big(h(\mathbf{x})^{\top}\boldsymbol{\beta},\,
+k(\mathbf{x},\mathbf{x}')\big).
+\label{eq:gp}
+\end{equation}
+A linear basis $h(\mathbf{x}) = [1,\mathbf{x}^{\top}]^{\top}$ is used as the mean
+function, so that the Gaussian process models only the residual beyond the linear
+trend, and the covariance is the squared-exponential kernel
+\begin{equation}
+k(\mathbf{x},\mathbf{x}') = \sigma_f^2 \exp\!\left(-\frac{\lVert\mathbf{x}-\mathbf{x}'\rVert^2}{2\sigma_L^2}\right),
+\label{eq:se}
+\end{equation}
+where $\sigma_L$ is the length scale and $\sigma_f$ the signal standard deviation.
+Given the training data the predictive distribution has a closed form, and its
+posterior mean is used as the length estimate. Unlike neural networks, GPR requires
+no random initialisation and its hyperparameters can be estimated directly from the
+marginal likelihood, which suits small-sample regression.
+
+Here the input is $\mathbf{x} = [L_{\text{norm}}, \text{age}]$ and the target is
+the clinician-recorded filling length; a feed-forward neural network (ANN) is used
+as a comparison model. Following the clinical principle that a slightly short
+filling is safer than an overextended one, the final estimate subtracts a fixed
+offset:
+\begin{equation}
+\hat{y} = f(\mathbf{x}) - 0.5~\text{mm}.
+\label{eq:offset}
+\end{equation}
