@@ -1,0 +1,1622 @@
+{
+    "foreground_mean": {
+        "Dice": 0.632276665937803,
+        "FN": 2958.5163934426228,
+        "FP": 2727.9918032786886,
+        "IoU": 0.5471661632572566,
+        "TN": 380286.4672131147,
+        "TP": 23627.024590163932,
+        "n_pred": 26355.016393442624,
+        "n_ref": 26585.54098360656
+    },
+    "mean": {
+        "1": {
+            "Dice": 0.9366992531368138,
+            "FN": 3608.967213114754,
+            "FP": 3040.754098360656,
+            "IoU": 0.8870456485556177,
+            "TN": 356848.52459016396,
+            "TP": 46101.75409836065,
+            "n_pred": 49142.50819672131,
+            "n_ref": 49710.72131147541
+        },
+        "2": {
+            "Dice": 0.32785407873879213,
+            "FN": 2308.065573770492,
+            "FP": 2415.2295081967213,
+            "IoU": 0.20728667795889547,
+            "TN": 403724.40983606555,
+            "TP": 1152.295081967213,
+            "n_pred": 3567.5245901639346,
+            "n_ref": 3460.3606557377047
+        }
+    },
+    "metric_per_case": [
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9644841063300243,
+                    "FN": 151,
+                    "FP": 3602,
+                    "IoU": 0.9314044450943121,
+                    "TN": 354888,
+                    "TP": 50959,
+                    "n_pred": 54561,
+                    "n_ref": 51110
+                },
+                "2": {
+                    "Dice": 0.1922739244951712,
+                    "FN": 2689,
+                    "FP": 2831,
+                    "IoU": 0.10636231180184555,
+                    "TN": 403423,
+                    "TP": 657,
+                    "n_pred": 3488,
+                    "n_ref": 3346
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0247.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0247.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9600133214920071,
+                    "FN": 1176,
+                    "FP": 2426,
+                    "IoU": 0.9231015563288572,
+                    "TN": 362759,
+                    "TP": 43239,
+                    "n_pred": 45665,
+                    "n_ref": 44415
+                },
+                "2": {
+                    "Dice": 0.2831957464670491,
+                    "FN": 2499,
+                    "FP": 2624,
+                    "IoU": 0.16495517522412387,
+                    "TN": 403465,
+                    "TP": 1012,
+                    "n_pred": 3636,
+                    "n_ref": 3511
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0248.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0248.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9198435058952344,
+                    "FN": 5853,
+                    "FP": 150,
+                    "IoU": 0.8515835537864366,
+                    "TN": 369153,
+                    "TP": 34444,
+                    "n_pred": 34594,
+                    "n_ref": 40297
+                },
+                "2": {
+                    "Dice": 0.137830340195649,
+                    "FN": 3018,
+                    "FP": 2887,
+                    "IoU": 0.07401599498196644,
+                    "TN": 403223,
+                    "TP": 472,
+                    "n_pred": 3359,
+                    "n_ref": 3490
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0249.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0249.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9501752972730518,
+                    "FN": 5115,
+                    "FP": 328,
+                    "IoU": 0.9050799574490348,
+                    "TN": 352257,
+                    "TP": 51900,
+                    "n_pred": 52228,
+                    "n_ref": 57015
+                },
+                "2": {
+                    "Dice": 0.3602679207638592,
+                    "FN": 2226,
+                    "FP": 2263,
+                    "IoU": 0.21971145489309926,
+                    "TN": 403847,
+                    "TP": 1264,
+                    "n_pred": 3527,
+                    "n_ref": 3490
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0250.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0250.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9805642006324446,
+                    "FN": 858,
+                    "FP": 697,
+                    "IoU": 0.9618694980505628,
+                    "TN": 368819,
+                    "TP": 39226,
+                    "n_pred": 39923,
+                    "n_ref": 40084
+                },
+                "2": {
+                    "Dice": 0.5741504336698422,
+                    "FN": 1465,
+                    "FP": 1530,
+                    "IoU": 0.4026725169525329,
+                    "TN": 404586,
+                    "TP": 2019,
+                    "n_pred": 3549,
+                    "n_ref": 3484
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0251.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0251.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9485615885104608,
+                    "FN": 4807,
+                    "FP": 988,
+                    "IoU": 0.9021561112330525,
+                    "TN": 350373,
+                    "TP": 53432,
+                    "n_pred": 54420,
+                    "n_ref": 58239
+                },
+                "2": {
+                    "Dice": 0.3891703609879671,
+                    "FN": 2131,
+                    "FP": 1727,
+                    "IoU": 0.24159622567328484,
+                    "TN": 404513,
+                    "TP": 1229,
+                    "n_pred": 2956,
+                    "n_ref": 3360
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0252.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0252.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9520285858983738,
+                    "FN": 3023,
+                    "FP": 387,
+                    "IoU": 0.9084490026042366,
+                    "TN": 372353,
+                    "TP": 33837,
+                    "n_pred": 34224,
+                    "n_ref": 36860
+                },
+                "2": {
+                    "Dice": 0.21920969137582924,
+                    "FN": 2588,
+                    "FP": 2826,
+                    "IoU": 0.12309685779073534,
+                    "TN": 403426,
+                    "TP": 760,
+                    "n_pred": 3586,
+                    "n_ref": 3348
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0253.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0253.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9441306238799401,
+                    "FN": 413,
+                    "FP": 4918,
+                    "IoU": 0.8941736972704715,
+                    "TN": 359225,
+                    "TP": 45044,
+                    "n_pred": 49962,
+                    "n_ref": 45457
+                },
+                "2": {
+                    "Dice": 0.3031095611740773,
+                    "FN": 2279,
+                    "FP": 2517,
+                    "IoU": 0.178626477136496,
+                    "TN": 403761,
+                    "TP": 1043,
+                    "n_pred": 3560,
+                    "n_ref": 3322
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0254.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0254.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9811173988293176,
+                    "FN": 428,
+                    "FP": 1514,
+                    "IoU": 0.9629346871779212,
+                    "TN": 357206,
+                    "TP": 50452,
+                    "n_pred": 51966,
+                    "n_ref": 50880
+                },
+                "2": {
+                    "Dice": 0.5426033860671663,
+                    "FN": 1600,
+                    "FP": 1696,
+                    "IoU": 0.3723100361835841,
+                    "TN": 404349,
+                    "TP": 1955,
+                    "n_pred": 3651,
+                    "n_ref": 3555
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0255.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0255.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7303743864489429,
+                    "FN": 33376,
+                    "FP": 242,
+                    "IoU": 0.5752675266263219,
+                    "TN": 330449,
+                    "TP": 45533,
+                    "n_pred": 45775,
+                    "n_ref": 78909
+                },
+                "2": {
+                    "Dice": 0.16582017844886754,
+                    "FN": 3298,
+                    "FP": 2779,
+                    "IoU": 0.09040562790001497,
+                    "TN": 402919,
+                    "TP": 604,
+                    "n_pred": 3383,
+                    "n_ref": 3902
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0256.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0256.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9397215426680098,
+                    "FN": 6589,
+                    "FP": 113,
+                    "IoU": 0.8862969309332746,
+                    "TN": 350657,
+                    "TP": 52241,
+                    "n_pred": 52354,
+                    "n_ref": 58830
+                },
+                "2": {
+                    "Dice": 0.12333880842168135,
+                    "FN": 2950,
+                    "FP": 2921,
+                    "IoU": 0.06572246976448122,
+                    "TN": 403316,
+                    "TP": 413,
+                    "n_pred": 3334,
+                    "n_ref": 3363
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0257.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0257.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9808485986687163,
+                    "FN": 332,
+                    "FP": 2197,
+                    "IoU": 0.9624169651216359,
+                    "TN": 342309,
+                    "TP": 64762,
+                    "n_pred": 66959,
+                    "n_ref": 65094
+                },
+                "2": {
+                    "Dice": 0.4406779661016949,
+                    "FN": 2040,
+                    "FP": 2217,
+                    "IoU": 0.2826086956521739,
+                    "TN": 403666,
+                    "TP": 1677,
+                    "n_pred": 3894,
+                    "n_ref": 3717
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0258.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0258.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9877065992668952,
+                    "FN": 264,
+                    "FP": 665,
+                    "IoU": 0.9757117833145965,
+                    "TN": 371351,
+                    "TP": 37320,
+                    "n_pred": 37985,
+                    "n_ref": 37584
+                },
+                "2": {
+                    "Dice": 0.7158989598811293,
+                    "FN": 939,
+                    "FP": 973,
+                    "IoU": 0.5575098356861837,
+                    "TN": 405279,
+                    "TP": 2409,
+                    "n_pred": 3382,
+                    "n_ref": 3348
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0259.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0259.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9780325706458323,
+                    "FN": 607,
+                    "FP": 1558,
+                    "IoU": 0.9570095313741064,
+                    "TN": 359240,
+                    "TP": 48195,
+                    "n_pred": 49753,
+                    "n_ref": 48802
+                },
+                "2": {
+                    "Dice": 0.522020543126495,
+                    "FN": 1639,
+                    "FP": 1758,
+                    "IoU": 0.3531987814166032,
+                    "TN": 404348,
+                    "TP": 1855,
+                    "n_pred": 3613,
+                    "n_ref": 3494
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0260.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0260.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9185738376294869,
+                    "FN": 143,
+                    "FP": 7969,
+                    "IoU": 0.8494096680775228,
+                    "TN": 355732,
+                    "TP": 45756,
+                    "n_pred": 53725,
+                    "n_ref": 45899
+                },
+                "2": {
+                    "Dice": 0.210016155088853,
+                    "FN": 2744,
+                    "FP": 2635,
+                    "IoU": 0.11732851985559567,
+                    "TN": 403506,
+                    "TP": 715,
+                    "n_pred": 3350,
+                    "n_ref": 3459
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0261.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0261.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9623857982591287,
+                    "FN": 1457,
+                    "FP": 2376,
+                    "IoU": 0.9274986759476432,
+                    "TN": 356732,
+                    "TP": 49035,
+                    "n_pred": 51411,
+                    "n_ref": 50492
+                },
+                "2": {
+                    "Dice": 0.40028109627547437,
+                    "FN": 2089,
+                    "FP": 2178,
+                    "IoU": 0.2502196450535934,
+                    "TN": 403909,
+                    "TP": 1424,
+                    "n_pred": 3602,
+                    "n_ref": 3513
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0262.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0262.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9664140574408877,
+                    "FN": 2773,
+                    "FP": 1065,
+                    "IoU": 0.9350108371714982,
+                    "TN": 350544,
+                    "TP": 55218,
+                    "n_pred": 56283,
+                    "n_ref": 57991
+                },
+                "2": {
+                    "Dice": 0.36847290640394087,
+                    "FN": 2153,
+                    "FP": 2334,
+                    "IoU": 0.22584541062801933,
+                    "TN": 403804,
+                    "TP": 1309,
+                    "n_pred": 3643,
+                    "n_ref": 3462
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0263.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0263.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.967311100209249,
+                    "FN": 93,
+                    "FP": 3172,
+                    "IoU": 0.9366916797549105,
+                    "TN": 358027,
+                    "TP": 48308,
+                    "n_pred": 51480,
+                    "n_ref": 48401
+                },
+                "2": {
+                    "Dice": 0.3412403543869677,
+                    "FN": 2228,
+                    "FP": 2382,
+                    "IoU": 0.20572019297036526,
+                    "TN": 403796,
+                    "TP": 1194,
+                    "n_pred": 3576,
+                    "n_ref": 3422
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0264.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0264.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9064669036736076,
+                    "FN": 0,
+                    "FP": 8840,
+                    "IoU": 0.8289341280284852,
+                    "TN": 357924,
+                    "TP": 42836,
+                    "n_pred": 51676,
+                    "n_ref": 42836
+                },
+                "2": {
+                    "Dice": 0.0008916629514043691,
+                    "FN": 3194,
+                    "FP": 3529,
+                    "IoU": 0.00044603033006244426,
+                    "TN": 402874,
+                    "TP": 3,
+                    "n_pred": 3532,
+                    "n_ref": 3197
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0265.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0265.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9696955091515947,
+                    "FN": 350,
+                    "FP": 2165,
+                    "IoU": 0.9411737188033589,
+                    "TN": 366847,
+                    "TP": 40238,
+                    "n_pred": 42403,
+                    "n_ref": 40588
+                },
+                "2": {
+                    "Dice": 0.3625327631397434,
+                    "FN": 2303,
+                    "FP": 2318,
+                    "IoU": 0.22139848357203032,
+                    "TN": 403665,
+                    "TP": 1314,
+                    "n_pred": 3632,
+                    "n_ref": 3617
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0266.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0266.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9801748435484642,
+                    "FN": 776,
+                    "FP": 1299,
+                    "IoU": 0.9611204796702267,
+                    "TN": 356230,
+                    "TP": 51295,
+                    "n_pred": 52594,
+                    "n_ref": 52071
+                },
+                "2": {
+                    "Dice": 0.4927737632017788,
+                    "FN": 1785,
+                    "FP": 1865,
+                    "IoU": 0.3269408076710308,
+                    "TN": 404177,
+                    "TP": 1773,
+                    "n_pred": 3638,
+                    "n_ref": 3558
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0267.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0267.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9401510871157428,
+                    "FN": 634,
+                    "FP": 5086,
+                    "IoU": 0.8870614251584497,
+                    "TN": 358953,
+                    "TP": 44927,
+                    "n_pred": 50013,
+                    "n_ref": 45561
+                },
+                "2": {
+                    "Dice": 0.25415778251599147,
+                    "FN": 2563,
+                    "FP": 2684,
+                    "IoU": 0.14557889594528578,
+                    "TN": 403459,
+                    "TP": 894,
+                    "n_pred": 3578,
+                    "n_ref": 3457
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0268.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0268.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.905554477853217,
+                    "FN": 0,
+                    "FP": 7303,
+                    "IoU": 0.8274093680578531,
+                    "TN": 367286,
+                    "TP": 35011,
+                    "n_pred": 42314,
+                    "n_ref": 35011
+                },
+                "2": {
+                    "Dice": 0.0042780748663101605,
+                    "FN": 3077,
+                    "FP": 3440,
+                    "IoU": 0.0021436227224008574,
+                    "TN": 403069,
+                    "TP": 14,
+                    "n_pred": 3454,
+                    "n_ref": 3091
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0269.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0269.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9036942326133613,
+                    "FN": 69,
+                    "FP": 10476,
+                    "IoU": 0.8243085638120626,
+                    "TN": 349580,
+                    "TP": 49475,
+                    "n_pred": 59951,
+                    "n_ref": 49544
+                },
+                "2": {
+                    "Dice": 0.10687245195107746,
+                    "FN": 2698,
+                    "FP": 3436,
+                    "IoU": 0.05645285340716813,
+                    "TN": 403099,
+                    "TP": 367,
+                    "n_pred": 3803,
+                    "n_ref": 3065
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0270.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0270.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9630465343254448,
+                    "FN": 916,
+                    "FP": 3211,
+                    "IoU": 0.9287268582481348,
+                    "TN": 351696,
+                    "TP": 53777,
+                    "n_pred": 56988,
+                    "n_ref": 54693
+                },
+                "2": {
+                    "Dice": 0.2281935846933033,
+                    "FN": 2656,
+                    "FP": 2830,
+                    "IoU": 0.12879148801016357,
+                    "TN": 403303,
+                    "TP": 811,
+                    "n_pred": 3641,
+                    "n_ref": 3467
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0271.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0271.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9410146899396832,
+                    "FN": 1082,
+                    "FP": 7025,
+                    "IoU": 0.8886003242916426,
+                    "TN": 336826,
+                    "TP": 64667,
+                    "n_pred": 71692,
+                    "n_ref": 65749
+                },
+                "2": {
+                    "Dice": 0.10250962687558093,
+                    "FN": 3203,
+                    "FP": 3556,
+                    "IoU": 0.05402379286214136,
+                    "TN": 402455,
+                    "TP": 386,
+                    "n_pred": 3942,
+                    "n_ref": 3589
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0272.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0272.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9383614591385774,
+                    "FN": 1086,
+                    "FP": 7366,
+                    "IoU": 0.8838803632516795,
+                    "TN": 336813,
+                    "TP": 64335,
+                    "n_pred": 71701,
+                    "n_ref": 65421
+                },
+                "2": {
+                    "Dice": 0.32047318187928486,
+                    "FN": 2475,
+                    "FP": 2580,
+                    "IoU": 0.19081158956299024,
+                    "TN": 403353,
+                    "TP": 1192,
+                    "n_pred": 3772,
+                    "n_ref": 3667
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0273.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0273.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9575156310414092,
+                    "FN": 2887,
+                    "FP": 1618,
+                    "IoU": 0.9184939933420176,
+                    "TN": 354328,
+                    "TP": 50767,
+                    "n_pred": 52385,
+                    "n_ref": 53654
+                },
+                "2": {
+                    "Dice": 0.28878738765286577,
+                    "FN": 2473,
+                    "FP": 2354,
+                    "IoU": 0.1687618391596349,
+                    "TN": 403793,
+                    "TP": 980,
+                    "n_pred": 3334,
+                    "n_ref": 3453
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0274.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0274.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.671969843417746,
+                    "FN": 33717,
+                    "FP": 221,
+                    "IoU": 0.505989897960669,
+                    "TN": 340901,
+                    "TP": 34761,
+                    "n_pred": 34982,
+                    "n_ref": 68478
+                },
+                "2": {
+                    "Dice": 0.05614332063760756,
+                    "FN": 3597,
+                    "FP": 3094,
+                    "IoU": 0.02888243831640058,
+                    "TN": 402710,
+                    "TP": 199,
+                    "n_pred": 3293,
+                    "n_ref": 3796
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0275.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0275.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9301619826993658,
+                    "FN": 5180,
+                    "FP": 205,
+                    "IoU": 0.8694418852737235,
+                    "TN": 368354,
+                    "TP": 35861,
+                    "n_pred": 36066,
+                    "n_ref": 41041
+                },
+                "2": {
+                    "Dice": 0.18897177124469797,
+                    "FN": 2755,
+                    "FP": 2790,
+                    "IoU": 0.10434501696010337,
+                    "TN": 403409,
+                    "TP": 646,
+                    "n_pred": 3436,
+                    "n_ref": 3401
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0276.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0276.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9815754506743113,
+                    "FN": 1143,
+                    "FP": 618,
+                    "IoU": 0.9638175467433737,
+                    "TN": 360930,
+                    "TP": 46909,
+                    "n_pred": 47527,
+                    "n_ref": 48052
+                },
+                "2": {
+                    "Dice": 0.5366339450846493,
+                    "FN": 1627,
+                    "FP": 1630,
+                    "IoU": 0.36671203577678396,
+                    "TN": 404457,
+                    "TP": 1886,
+                    "n_pred": 3516,
+                    "n_ref": 3513
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0277.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0277.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9440078505131455,
+                    "FN": 6240,
+                    "FP": 607,
+                    "IoU": 0.8939534739646253,
+                    "TN": 345034,
+                    "TP": 57719,
+                    "n_pred": 58326,
+                    "n_ref": 63959
+                },
+                "2": {
+                    "Dice": 0.21486720939543574,
+                    "FN": 2855,
+                    "FP": 3028,
+                    "IoU": 0.12036483253588516,
+                    "TN": 402912,
+                    "TP": 805,
+                    "n_pred": 3833,
+                    "n_ref": 3660
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0278.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0278.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9733559217618974,
+                    "FN": 1852,
+                    "FP": 570,
+                    "IoU": 0.948094809480948,
+                    "TN": 362938,
+                    "TP": 44240,
+                    "n_pred": 44810,
+                    "n_ref": 46092
+                },
+                "2": {
+                    "Dice": 0.41478862866401534,
+                    "FN": 1960,
+                    "FP": 2013,
+                    "IoU": 0.2616614012265378,
+                    "TN": 404219,
+                    "TP": 1408,
+                    "n_pred": 3421,
+                    "n_ref": 3368
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0279.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0279.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.969191789373187,
+                    "FN": 1315,
+                    "FP": 2041,
+                    "IoU": 0.9402251353662012,
+                    "TN": 353456,
+                    "TP": 52788,
+                    "n_pred": 54829,
+                    "n_ref": 54103
+                },
+                "2": {
+                    "Dice": 0.34929255395169356,
+                    "FN": 2185,
+                    "FP": 2368,
+                    "IoU": 0.2116017316017316,
+                    "TN": 403825,
+                    "TP": 1222,
+                    "n_pred": 3590,
+                    "n_ref": 3407
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0280.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0280.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9245932662233554,
+                    "FN": 8478,
+                    "FP": 129,
+                    "IoU": 0.8597614625085541,
+                    "TN": 348226,
+                    "TP": 52767,
+                    "n_pred": 52896,
+                    "n_ref": 61245
+                },
+                "2": {
+                    "Dice": 0.2877221992558909,
+                    "FN": 2534,
+                    "FP": 2635,
+                    "IoU": 0.16803476581361662,
+                    "TN": 403387,
+                    "TP": 1044,
+                    "n_pred": 3679,
+                    "n_ref": 3578
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0281.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0281.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9776182773958755,
+                    "FN": 1237,
+                    "FP": 977,
+                    "IoU": 0.9562165048351692,
+                    "TN": 359033,
+                    "TP": 48353,
+                    "n_pred": 49330,
+                    "n_ref": 49590
+                },
+                "2": {
+                    "Dice": 0.4339300937766411,
+                    "FN": 1947,
+                    "FP": 2037,
+                    "IoU": 0.27708219923788785,
+                    "TN": 404089,
+                    "TP": 1527,
+                    "n_pred": 3564,
+                    "n_ref": 3474
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0282.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0282.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9555052041488756,
+                    "FN": 4134,
+                    "FP": 795,
+                    "IoU": 0.9148013067602372,
+                    "TN": 351747,
+                    "TP": 52924,
+                    "n_pred": 53719,
+                    "n_ref": 57058
+                },
+                "2": {
+                    "Dice": 0.5157198014340871,
+                    "FN": 1622,
+                    "FP": 1890,
+                    "IoU": 0.3474544778892605,
+                    "TN": 404218,
+                    "TP": 1870,
+                    "n_pred": 3760,
+                    "n_ref": 3492
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0283.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0283.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9814130546067144,
+                    "FN": 602,
+                    "FP": 1395,
+                    "IoU": 0.9635044500082238,
+                    "TN": 354881,
+                    "TP": 52722,
+                    "n_pred": 54117,
+                    "n_ref": 53324
+                },
+                "2": {
+                    "Dice": 0.4576080853453116,
+                    "FN": 1886,
+                    "FP": 1978,
+                    "IoU": 0.2966872952311613,
+                    "TN": 404106,
+                    "TP": 1630,
+                    "n_pred": 3608,
+                    "n_ref": 3516
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0284.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0284.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9654301958024775,
+                    "FN": 2192,
+                    "FP": 903,
+                    "IoU": 0.9331706685092417,
+                    "TN": 363288,
+                    "TP": 43217,
+                    "n_pred": 44120,
+                    "n_ref": 45409
+                },
+                "2": {
+                    "Dice": 0.42193604398784545,
+                    "FN": 1988,
+                    "FP": 2007,
+                    "IoU": 0.26737575646433154,
+                    "TN": 404147,
+                    "TP": 1458,
+                    "n_pred": 3465,
+                    "n_ref": 3446
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0285.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0285.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9820375854529352,
+                    "FN": 340,
+                    "FP": 958,
+                    "IoU": 0.9647090810222947,
+                    "TN": 372820,
+                    "TP": 35482,
+                    "n_pred": 36440,
+                    "n_ref": 35822
+                },
+                "2": {
+                    "Dice": 0.634247590808006,
+                    "FN": 1229,
+                    "FP": 1238,
+                    "IoU": 0.46439426834563613,
+                    "TN": 404994,
+                    "TP": 2139,
+                    "n_pred": 3377,
+                    "n_ref": 3368
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0286.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0286.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9718530208007401,
+                    "FN": 1012,
+                    "FP": 1057,
+                    "IoU": 0.9452471684132528,
+                    "TN": 371812,
+                    "TP": 35719,
+                    "n_pred": 36776,
+                    "n_ref": 36731
+                },
+                "2": {
+                    "Dice": 0.4713522874873719,
+                    "FN": 1855,
+                    "FP": 1808,
+                    "IoU": 0.30834592145015105,
+                    "TN": 404304,
+                    "TP": 1633,
+                    "n_pred": 3441,
+                    "n_ref": 3488
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0287.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0287.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.980826453208164,
+                    "FN": 731,
+                    "FP": 1099,
+                    "IoU": 0.9623743240742645,
+                    "TN": 360963,
+                    "TP": 46807,
+                    "n_pred": 47906,
+                    "n_ref": 47538
+                },
+                "2": {
+                    "Dice": 0.5332956312738584,
+                    "FN": 1641,
+                    "FP": 1660,
+                    "IoU": 0.36360131096973203,
+                    "TN": 404413,
+                    "TP": 1886,
+                    "n_pred": 3546,
+                    "n_ref": 3527
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0288.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0288.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9756639133137934,
+                    "FN": 338,
+                    "FP": 1306,
+                    "IoU": 0.9524841758432324,
+                    "TN": 375001,
+                    "TP": 32955,
+                    "n_pred": 34261,
+                    "n_ref": 33293
+                },
+                "2": {
+                    "Dice": 0.5800701344243133,
+                    "FN": 1378,
+                    "FP": 1496,
+                    "IoU": 0.40852027166083554,
+                    "TN": 404741,
+                    "TP": 1985,
+                    "n_pred": 3481,
+                    "n_ref": 3363
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0289.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0289.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9654090809388024,
+                    "FN": 1293,
+                    "FP": 1861,
+                    "IoU": 0.9331312146203914,
+                    "TN": 362433,
+                    "TP": 44013,
+                    "n_pred": 45874,
+                    "n_ref": 45306
+                },
+                "2": {
+                    "Dice": 0.4802275960170697,
+                    "FN": 1877,
+                    "FP": 1777,
+                    "IoU": 0.3159865219019094,
+                    "TN": 404258,
+                    "TP": 1688,
+                    "n_pred": 3465,
+                    "n_ref": 3565
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0290.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0290.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9570338843346771,
+                    "FN": 815,
+                    "FP": 2052,
+                    "IoU": 0.9176078397563008,
+                    "TN": 374803,
+                    "TP": 31930,
+                    "n_pred": 33982,
+                    "n_ref": 32745
+                },
+                "2": {
+                    "Dice": 0.39946539946539944,
+                    "FN": 2009,
+                    "FP": 2035,
+                    "IoU": 0.24958248283540546,
+                    "TN": 404211,
+                    "TP": 1345,
+                    "n_pred": 3380,
+                    "n_ref": 3354
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0291.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0291.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.752205382492902,
+                    "FN": 30750,
+                    "FP": 233,
+                    "IoU": 0.6028278788344934,
+                    "TN": 331591,
+                    "TP": 47026,
+                    "n_pred": 47259,
+                    "n_ref": 77776
+                },
+                "2": {
+                    "Dice": 0.1331290906558975,
+                    "FN": 3186,
+                    "FP": 3039,
+                    "IoU": 0.07131135312546621,
+                    "TN": 402897,
+                    "TP": 478,
+                    "n_pred": 3517,
+                    "n_ref": 3664
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0292.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0292.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9579381367056778,
+                    "FN": 916,
+                    "FP": 3634,
+                    "IoU": 0.9192718498278982,
+                    "TN": 353238,
+                    "TP": 51812,
+                    "n_pred": 55446,
+                    "n_ref": 52728
+                },
+                "2": {
+                    "Dice": 0.3486323597589244,
+                    "FN": 2246,
+                    "FP": 1969,
+                    "IoU": 0.21111734980348118,
+                    "TN": 404257,
+                    "TP": 1128,
+                    "n_pred": 3097,
+                    "n_ref": 3374
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0293.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0293.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9678221117571346,
+                    "FN": 314,
+                    "FP": 2586,
+                    "IoU": 0.9376504987960096,
+                    "TN": 363088,
+                    "TP": 43612,
+                    "n_pred": 46198,
+                    "n_ref": 43926
+                },
+                "2": {
+                    "Dice": 0.3248657279721295,
+                    "FN": 2290,
+                    "FP": 2361,
+                    "IoU": 0.19393414211438476,
+                    "TN": 403830,
+                    "TP": 1119,
+                    "n_pred": 3480,
+                    "n_ref": 3409
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0294.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0294.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9664732209287684,
+                    "FN": 1820,
+                    "FP": 1109,
+                    "IoU": 0.9351216054578478,
+                    "TN": 364454,
+                    "TP": 42217,
+                    "n_pred": 43326,
+                    "n_ref": 44037
+                },
+                "2": {
+                    "Dice": 0.4288753368316551,
+                    "FN": 1979,
+                    "FP": 2048,
+                    "IoU": 0.2729734609135223,
+                    "TN": 404061,
+                    "TP": 1512,
+                    "n_pred": 3560,
+                    "n_ref": 3491
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0295.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0295.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9475,
+                    "FN": 5688,
+                    "FP": 1116,
+                    "IoU": 0.9002375296912114,
+                    "TN": 341398,
+                    "TP": 61398,
+                    "n_pred": 62514,
+                    "n_ref": 67086
+                },
+                "2": {
+                    "Dice": 0.3150629313844905,
+                    "FN": 2401,
+                    "FP": 2660,
+                    "IoU": 0.1869879518072289,
+                    "TN": 403375,
+                    "TP": 1164,
+                    "n_pred": 3824,
+                    "n_ref": 3565
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0296.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0296.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7664372117890798,
+                    "FN": 4104,
+                    "FP": 30844,
+                    "IoU": 0.6213199839634193,
+                    "TN": 317311,
+                    "TP": 57341,
+                    "n_pred": 88185,
+                    "n_ref": 61445
+                },
+                "2": {
+                    "Dice": 0.2583873535767087,
+                    "FN": 2594,
+                    "FP": 3927,
+                    "IoU": 0.1483609768838971,
+                    "TN": 401943,
+                    "TP": 1136,
+                    "n_pred": 5063,
+                    "n_ref": 3730
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0297.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0297.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7989875513987034,
+                    "FN": 21091,
+                    "FP": 272,
+                    "IoU": 0.6652616734565967,
+                    "TN": 345780,
+                    "TP": 42457,
+                    "n_pred": 42729,
+                    "n_ref": 63548
+                },
+                "2": {
+                    "Dice": 0.12076624097723487,
+                    "FN": 3284,
+                    "FP": 3050,
+                    "IoU": 0.06426355443935589,
+                    "TN": 402831,
+                    "TP": 435,
+                    "n_pred": 3485,
+                    "n_ref": 3719
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0298.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0298.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9728628210560297,
+                    "FN": 490,
+                    "FP": 2200,
+                    "IoU": 0.9471595819910427,
+                    "TN": 358692,
+                    "TP": 48218,
+                    "n_pred": 50418,
+                    "n_ref": 48708
+                },
+                "2": {
+                    "Dice": 0.3949204577169969,
+                    "FN": 2099,
+                    "FP": 2237,
+                    "IoU": 0.24604416623195965,
+                    "TN": 403849,
+                    "TP": 1415,
+                    "n_pred": 3652,
+                    "n_ref": 3514
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0299.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0299.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8351329114566933,
+                    "FN": 0,
+                    "FP": 16231,
+                    "IoU": 0.7169340774328566,
+                    "TN": 352260,
+                    "TP": 41109,
+                    "n_pred": 57340,
+                    "n_ref": 41109
+                },
+                "2": {
+                    "Dice": 0.0,
+                    "FN": 3143,
+                    "FP": 3628,
+                    "IoU": 0.0,
+                    "TN": 402829,
+                    "TP": 0,
+                    "n_pred": 3628,
+                    "n_ref": 3143
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0300.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0300.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8814416352877892,
+                    "FN": 106,
+                    "FP": 8710,
+                    "IoU": 0.7880157737808984,
+                    "TN": 368012,
+                    "TP": 32772,
+                    "n_pred": 41482,
+                    "n_ref": 32878
+                },
+                "2": {
+                    "Dice": 0.19387153800824986,
+                    "FN": 2484,
+                    "FP": 2988,
+                    "IoU": 0.10734094616639478,
+                    "TN": 403470,
+                    "TP": 658,
+                    "n_pred": 3646,
+                    "n_ref": 3142
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0301.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0301.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9516111879187493,
+                    "FN": 1928,
+                    "FP": 3532,
+                    "IoU": 0.9076891864475553,
+                    "TN": 350452,
+                    "TP": 53688,
+                    "n_pred": 57220,
+                    "n_ref": 55616
+                },
+                "2": {
+                    "Dice": 0.28575454417359447,
+                    "FN": 2302,
+                    "FP": 2767,
+                    "IoU": 0.16669406542824264,
+                    "TN": 403517,
+                    "TP": 1014,
+                    "n_pred": 3781,
+                    "n_ref": 3316
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0302.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0302.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9251104797979798,
+                    "FN": 5126,
+                    "FP": 568,
+                    "IoU": 0.8606563394758094,
+                    "TN": 368737,
+                    "TP": 35169,
+                    "n_pred": 35737,
+                    "n_ref": 40295
+                },
+                "2": {
+                    "Dice": 0.20950419302633516,
+                    "FN": 2606,
+                    "FP": 2767,
+                    "IoU": 0.11700903861955629,
+                    "TN": 403515,
+                    "TP": 712,
+                    "n_pred": 3479,
+                    "n_ref": 3318
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0303.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0303.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9655685312858033,
+                    "FN": 241,
+                    "FP": 3185,
+                    "IoU": 0.9334291932224468,
+                    "TN": 358136,
+                    "TP": 48038,
+                    "n_pred": 51223,
+                    "n_ref": 48279
+                },
+                "2": {
+                    "Dice": 0.3548520302821748,
+                    "FN": 2267,
+                    "FP": 2420,
+                    "IoU": 0.21569611780455153,
+                    "TN": 403624,
+                    "TP": 1289,
+                    "n_pred": 3709,
+                    "n_ref": 3556
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0304.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0304.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.971554529232707,
+                    "FN": 342,
+                    "FP": 1826,
+                    "IoU": 0.9446825882833231,
+                    "TN": 370408,
+                    "TP": 37024,
+                    "n_pred": 38850,
+                    "n_ref": 37366
+                },
+                "2": {
+                    "Dice": 0.43516797712651895,
+                    "FN": 1932,
+                    "FP": 2019,
+                    "IoU": 0.2780924538644254,
+                    "TN": 404127,
+                    "TP": 1522,
+                    "n_pred": 3541,
+                    "n_ref": 3454
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0305.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0305.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.96563098666599,
+                    "FN": 970,
+                    "FP": 1739,
+                    "IoU": 0.9335459340120201,
+                    "TN": 368835,
+                    "TP": 38056,
+                    "n_pred": 39795,
+                    "n_ref": 39026
+                },
+                "2": {
+                    "Dice": 0.34376377258704277,
+                    "FN": 2194,
+                    "FP": 2273,
+                    "IoU": 0.20755721128259713,
+                    "TN": 403963,
+                    "TP": 1170,
+                    "n_pred": 3443,
+                    "n_ref": 3364
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0306.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0306.png"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9667684805264607,
+                    "FN": 384,
+                    "FP": 2151,
+                    "IoU": 0.9356745920982517,
+                    "TN": 370191,
+                    "TP": 36874,
+                    "n_pred": 39025,
+                    "n_ref": 37258
+                },
+                "2": {
+                    "Dice": 0.42422434367541767,
+                    "FN": 1838,
+                    "FP": 2022,
+                    "IoU": 0.26921620598258234,
+                    "TN": 404318,
+                    "TP": 1422,
+                    "n_pred": 3444,
+                    "n_ref": 3260
+                }
+            },
+            "prediction_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_results\\Dataset501_ToothSeg\\nnUNetTrainer_segx_e150__nnUNetPlans__2d\\fold_0\\validation\\tooth_0307.png",
+            "reference_file": "C:\\Users\\user\\Desktop\\paper\\code\\yolo-seg__ANN\\nnunet2d_run_train-308_CLAHE\\nnUNet_preprocessed\\Dataset501_ToothSeg\\gt_segmentations\\tooth_0307.png"
+        }
+    ]
+}
