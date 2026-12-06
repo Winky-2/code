@@ -20,8 +20,8 @@ import yaml
 from ultralytics import YOLO
 
 # ---------------- 設定區 ----------------
-ALL_TEETH_EXPORT_DIR = "rename_train"          # 👈 Roboflow「全牙齒偵測」匯出資料夾
-WORK_DIR = "train_crop_yolov11_run"                # 訓練資料/權重輸出(A2b 讀 WORK_DIR/weights_ready.pt)
+ALL_TEETH_EXPORT_DIR = "data set/rename_train"          # 👈 Roboflow「全牙齒偵測」匯出資料夾
+WORK_DIR = "train_crop_yolov11_run-2"                # 訓練資料/權重輸出(A2b 讀 WORK_DIR/weights_ready.pt)
 
 BASE_MODEL = "yolo11n.pt"
 EPOCHS = 150

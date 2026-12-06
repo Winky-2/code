@@ -1,0 +1,180 @@
+﻿新檔名,原始圖片檔名,前綴,來源檔,配對方式,W,H,scale_x,scale_y,new_w,new_h,pad_left,pad_top,label,狀態,重複
+train_0001,100_jpg.rf.17af98847b9dfb2177f01c295676039e.jpg,100_jpg,100_jpg.rf.zBbcITNYiOcvIIxh1qx1.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0002,102_jpg.rf.cd8c16a69e96f3e29a131aa0b0250a71.jpg,102_jpg,102_jpg.rf.cOqGrl79YDBIOZPR7Uk2.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0003,103_jpg.rf.305359734e15d95a42392b1cb43ebe2f.jpg,103_jpg,103_jpg.rf.Deptbe2jCwirlk47XUfs.jpg,前綴,1324.0,1842.0,0.3474320241691843,0.3474484256243214,460.0,640.0,90.0,0.0,無,⚠️ 無 label,
+train_0004,106_jpg.rf.6700f5ec7833ecc914d3c97f0defa382.jpg,106_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/106_jpg，請手動挑,對照表 1 列 / data set 3 檔：106_jpg.rf.Iq2cMy4AsimbP7ZrdGhu.jpg | 106_jpg.rf.MLwXjX93KXTHIQ9x9i3S.jpg | 106_jpg.rf.mWb0FQ6G8sA7H6MylYL9.jpg
+train_0005,107_jpg.rf.5788931bb93d486be3ca54c438012a9c.jpg,107_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/107_jpg，請手動挑,對照表 1 列 / data set 2 檔：107_jpg.rf.iN5tqKA8IHgWStPaSDbX.jpg | 107_jpg.rf.R53jnKyIU6tPb9lZup3l.jpg
+train_0006,10_jpg.rf.8a0d38e749129d912d2d7ff2f2ac4e10.jpg,10_jpg,10_jpg.rf.fqKDmeZqkFWYTfLaPw13.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0007,110_jpg.rf.eb8fcaf10ce4c488c738fe89acb577d7.jpg,110_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/110_jpg，請手動挑,對照表 1 列 / data set 2 檔：110_jpg.rf.HAOBL09cd7d446IjUbiu.jpg | 110_jpg.rf.ikLGqujd4yj9WaZMc80y.jpg
+train_0008,112_jpg.rf.7fcc5ad9a6572131a9b9458dba4fc956.jpg,112_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/112_jpg，請手動挑,對照表 2 列 / data set 2 檔：112_jpg.rf.hx6KRaDs61QlDUfj2rrZ.jpg | 112_jpg.rf.vBO5PtvKDZ85oYBCMHWb.jpg
+train_0009,112_jpg.rf.8a0fc1919780af5ddf1b7f6a85bf53cb.jpg,112_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/112_jpg，請手動挑,對照表 2 列 / data set 2 檔：112_jpg.rf.hx6KRaDs61QlDUfj2rrZ.jpg | 112_jpg.rf.vBO5PtvKDZ85oYBCMHWb.jpg
+train_0010,113_jpg.rf.22365cd56c09932b792fcb52066f5b29.jpg,113_jpg,113_jpg.rf.v1jFpX0vawrbAEPOi41J.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0011,114_jpg.rf.724154b813e395bb75df309b5b896e17.jpg,114_jpg,114_jpg.rf.XBFwZ3rk7pf7CJJ2NL0d.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0012,116_jpg.rf.7351f01414d2c7f9a7d32feaa43121f8.jpg,116_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/116_jpg，請手動挑,對照表 2 列 / data set 2 檔：116_jpg.rf.elsYxycWmqmYUSui8xXc.jpg | 116_jpg.rf.XRFkoomhbVV3XOXw1rZO.jpg
+train_0013,116_jpg.rf.eeeb4af00559a41799be29b38019986e.jpg,116_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/116_jpg，請手動挑,對照表 2 列 / data set 2 檔：116_jpg.rf.elsYxycWmqmYUSui8xXc.jpg | 116_jpg.rf.XRFkoomhbVV3XOXw1rZO.jpg
+train_0014,117_jpg.rf.229f496b696d146a1781b4d5bf5d0f77.jpg,117_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/117_jpg，請手動挑,對照表 1 列 / data set 2 檔：117_jpg.rf.k3Sqg4SsYkFfv9fYtL9G.jpg | 117_jpg.rf.Mfok43OTRmMwznFwnWRZ.jpg
+train_0015,11_jpg.rf.29827a85941ead5a7b712972987446c6.jpg,11_jpg,11_jpg.rf.zEXMWjzub4jdq1N6xLSg.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0016,120_jpg.rf.465839d992bfb75b5f95a429a8254ff7.jpg,120_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/120_jpg，請手動挑,對照表 1 列 / data set 3 檔：120_jpg.rf.at1MEouQFpblO3gCnJEN.jpg | 120_jpg.rf.GCC6Iwh8hUJZRBVEeTAC.jpg | 120_jpg.rf.NdMPZyvpCmCCSGdla70b.jpg
+train_0017,121_jpg.rf.7f74df9f9bc54e8d3744e46529a62f04.jpg,121_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/121_jpg，請手動挑,對照表 1 列 / data set 2 檔：121_jpg.rf.0vzhYkLLrZwcqgUfirSx.jpg | 121_jpg.rf.xj2WFuKLXgBAGe7t3rt5.jpg
+train_0018,122_jpg.rf.1099b6814f131c79f5a9e415b3ac867f.jpg,122_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/122_jpg，請手動挑,對照表 1 列 / data set 2 檔：122_jpg.rf.SSVF2KxEl1bbXotxsT6t.jpg | 122_jpg.rf.Y7FXDxKzPrjliV7QSOS4.jpg
+train_0019,123_jpg.rf.a8d33c6a1f90aa7206004306b5b9ef6d.jpg,123_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/123_jpg，請手動挑,對照表 1 列 / data set 2 檔：123_jpg.rf.Op5vIZ4bK8Ec29XJEXxv.jpg | 123_jpg.rf.s0cgacKlymGO0e0ZYWql.jpg
+train_0020,124_jpg.rf.47e717691fd0854f758cb10e30816d64.jpg,124_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/124_jpg，請手動挑,對照表 1 列 / data set 2 檔：124_jpg.rf.K7BrU7WQShdNBz4RXA9A.jpg | 124_jpg.rf.xZ7Xj6uGRfDzm8ETXJfO.jpg
+train_0021,125_jpg.rf.9650e536322d8b8400876659a36f0547.jpg,125_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/125_jpg，請手動挑,對照表 1 列 / data set 2 檔：125_jpg.rf.kEUqEKSwUQ0qpPBjTeid.jpg | 125_jpg.rf.yufX7vEdlPgESeb8CoPt.jpg
+train_0022,128_jpg.rf.1ba2be58c55c7ae8e9e4137eabed029d.jpg,128_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/128_jpg，請手動挑,對照表 2 列 / data set 2 檔：128_jpg.rf.2UYGvKv8DWqbwYdu2dCW.jpg | 128_jpg.rf.iW8sUpPY8fCfe1vzU56Y.jpg
+train_0023,128_jpg.rf.24b3d6f5c574bb6074ec8887b57482cb.jpg,128_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/128_jpg，請手動挑,對照表 2 列 / data set 2 檔：128_jpg.rf.2UYGvKv8DWqbwYdu2dCW.jpg | 128_jpg.rf.iW8sUpPY8fCfe1vzU56Y.jpg
+train_0024,129_jpg.rf.38ee9555a8c1cff9b1cbea39d2dbe9e1.jpg,129_jpg,129_jpg.rf.WhxBQuVtaV1pGAxh1uCn.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0025,12_jpg.rf.2215c619344f70c381401b8fe254b6a7.jpg,12_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/12_jpg，請手動挑,對照表 2 列 / data set 2 檔：12_jpg.rf.bXosK0gbTDgTthxHagI4.jpg | 12_jpg.rf.PmzXGlQbQyt9T1k6ocDl.jpg
+train_0026,12_jpg.rf.f7e7371293eb3689a72253cead69cf2f.jpg,12_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/12_jpg，請手動挑,對照表 2 列 / data set 2 檔：12_jpg.rf.bXosK0gbTDgTthxHagI4.jpg | 12_jpg.rf.PmzXGlQbQyt9T1k6ocDl.jpg
+train_0027,130_jpg.rf.01947879f96412ae9480f449fc4bef40.jpg,130_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/130_jpg，請手動挑,對照表 1 列 / data set 2 檔：130_jpg.rf.0oEqEnTqGc0oUaAIIl5V.jpg | 130_jpg.rf.ANJAuJxwR4mut7zNzHc0.jpg
+train_0028,131_jpg.rf.67e78850f2062f3d933a1c8678f894b4.jpg,131_jpg,131_jpg.rf.nnehjmPjk2R5R8DjtS4u.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0029,132_jpg.rf.6b27a023e8c2b8b405c335602aa48aab.jpg,132_jpg,132_jpg.rf.t9WUz3jjNUpfB97smuzO.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0030,133jpg_jpg.rf.bb0f0087f590167918c161aaab17dbf0.jpg,133jpg_jpg,133jpg_jpg.rf.G8OLtQsq4mQp2zoQrMe4.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0031,134_jpg.rf.800e3340a63b007c37e673e8ce87da7b.jpg,134_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/134_jpg，請手動挑,對照表 1 列 / data set 2 檔：134_jpg.rf.2XenLCIh3KMN0tuN0gj4.jpg | 134_jpg.rf.B2XhuiR39kRn2ooPMgPz.jpg
+train_0032,135_jpg.rf.9a0726f1fde26af7b6c32d0eab3c0bb1.jpg,135_jpg,135_jpg.rf.7oTLKu45FYzGPQff3hBC.jpg,前綴,1204.0,1753.0,0.3654485049833887,0.36508841985168283,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0033,137_jpg.rf.0ac513076b68bd9df39116ea80ef6003.jpg,137_jpg,137_jpg.rf.ARd2pAEdfTsxGCfpkDN2.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0034,138_jpg.rf.6865fc3a390b399c660fda95d42ea9b1.jpg,138_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/138_jpg，請手動挑,對照表 1 列 / data set 2 檔：138_jpg.rf.CIWd1EovwAEvWBjD70J2.jpg | 138_jpg.rf.QaQmbeldv8ef7GGqjKJ0.jpg
+train_0035,139_jpg.rf.68408d96f6dac1b2d371d22016360652.jpg,139_jpg,139_jpg.rf.fZrCuHrqgREfEeDUcC1z.jpg,前綴,1708.0,1209.0,0.3747072599531616,0.3746898263027295,640.0,453.0,0.0,93.0,無,⚠️ 無 label,
+train_0036,13_jpg.rf.499acb5bbef8837875d92abd4108bc1d.jpg,13_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/13_jpg，請手動挑,對照表 1 列 / data set 2 檔：13_jpg.rf.5h1FSgAd28vkX1IZ8IW4.jpg | 13_jpg.rf.zs2gdxtdxwHZBPjijTOg.jpg
+train_0037,140_jpg.rf.e624f3e5e0861e06f2787dec92fcea91.jpg,140_jpg,140_jpg.rf.vLOW6acx6A9dHJ5jZ2Rk.jpg,前綴,1702.0,1196.0,0.37602820211515864,0.3762541806020067,640.0,450.0,0.0,95.0,無,⚠️ 無 label,
+train_0038,141_jpg.rf.8ab137b0cb8cfb458159daf008b40bd9.jpg,141_jpg,141_jpg.rf.Oae0GnACdtqLi2Yqn8f8.jpg,前綴,1720.0,2400.0,0.2668604651162791,0.26666666666666666,459.0,640.0,90.0,0.0,無,⚠️ 無 label,
+train_0039,144_jpg.rf.356c84c005f144c36c1816ad46da1155.jpg,144_jpg,144_jpg.rf.yh9cLwBAaCgStqCnPaE4.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0040,146_jpg.rf.9684ff731b8c6a865cc9e2d174858458.jpg,146_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/146_jpg，請手動挑,對照表 1 列 / data set 2 檔：146_jpg.rf.PZJMicBCopQPYIyKqbvJ.jpg | 146_jpg.rf.slzoDglxga9MIq4DwZuN.jpg
+train_0041,147_jpg.rf.7829980ca20b9757dc9d8cd742181cb5.jpg,147_jpg,147_jpg.rf.nrba6JW6MRJ7ceE98zKH.jpg,前綴,1384.0,1747.0,0.3663294797687861,0.3663423010875787,507.0,640.0,66.0,0.0,無,⚠️ 無 label,
+train_0042,148_jpg.rf.9908da4cfe7712020ad1c07ee0683afd.jpg,148_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/148_jpg，請手動挑,對照表 2 列 / data set 3 檔：148_jpg.rf.imx1EBfDRdhMLOMPjFp1.jpg | 148_jpg.rf.t3oQzQTU509tUf5FcV1L.jpg | 148_jpg.rf.TzpzE8nXNKU3lEad387t.jpg
+train_0043,148_jpg.rf.cae518cd89ac8414b6c54ef1e9f57016.jpg,148_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/148_jpg，請手動挑,對照表 2 列 / data set 3 檔：148_jpg.rf.imx1EBfDRdhMLOMPjFp1.jpg | 148_jpg.rf.t3oQzQTU509tUf5FcV1L.jpg | 148_jpg.rf.TzpzE8nXNKU3lEad387t.jpg
+train_0044,149_jpg.rf.c922894ca7128875f07ef614e91b6708.jpg,149_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/149_jpg，請手動挑,對照表 1 列 / data set 2 檔：149_jpg.rf.MrsorCRSv4gWDuF84NhT.jpg | 149_jpg.rf.nyJEjecCDct7QTOdW4EJ.jpg
+train_0045,14_jpg.rf.99770c810e42edfd9897eb9bca1b0b5e.jpg,14_jpg,14_jpg.rf.LuYuwjJ855NKv45JZJNF.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0046,154_jpg.rf.e68d5e5496f95aa39a233fbc5a5662f1.jpg,154_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/154_jpg，請手動挑,對照表 1 列 / data set 2 檔：154_jpg.rf.HuH7z9UY4sznXr8XQQTk.jpg | 154_jpg.rf.JnhVFhCQlv8zLX0RHV25.jpg
+train_0047,155_jpg.rf.2868320b7cf0cd37ff574162549b6553.jpg,155_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/155_jpg，請手動挑,對照表 1 列 / data set 2 檔：155_jpg.rf.iyqvqvCc7324lwLcw40W.jpg | 155_jpg.rf.UnW7KTWsXK0qj2z2Dkvl.jpg
+train_0048,156_jpg.rf.807010df65c78e5aeee02a640266f112.jpg,156_jpg,156_jpg.rf.xyzOOyzCNrAZTJfl3oOM.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0049,157_jpg.rf.8a4ca42ddc3a4ce723d0cb55d3f4d2f8.jpg,157_jpg,157_jpg.rf.iZxMHP74FZPyMI9xP4ll.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0050,15_jpg.rf.2eb576e7341108dfd62fb056ff3cde4c.jpg,15_jpg,15_jpg.rf.cjVHcq4CaqPqFHr9cijd.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0051,160_jpg.rf.e6350e1411cc6bac518e66c12f0da3af.jpg,160_jpg,160_jpg.rf.jm80LTMjG2PYx3YXaDaC.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0052,161_jpg.rf.86ce2318e234fa52242dc6126c2339dd.jpg,161_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/161_jpg，請手動挑,對照表 1 列 / data set 2 檔：161_jpg.rf.CG1Uy1VjNPbZKseCXz7d.jpg | 161_jpg.rf.s13LyvZqKKHmRequ18UP.jpg
+train_0053,162_jpg.rf.2ae3d4aad082228679a12fbc12b56d62.jpg,162_jpg,162_jpg.rf.Sykiyv8WEzV5twKHnKGE.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0054,163_jpg.rf.803597cd8a0a5929efeb411f91277098.jpg,163_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/163_jpg，請手動挑,對照表 2 列 / data set 2 檔：163_jpg.rf.DtKMlwOvGMypgt5KbhnS.jpg | 163_jpg.rf.s9SJBgxMtmwNZJ1deuqC.jpg
+train_0055,163_jpg.rf.cc042fdde9f1fc158514e19590f44dfa.jpg,163_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/163_jpg，請手動挑,對照表 2 列 / data set 2 檔：163_jpg.rf.DtKMlwOvGMypgt5KbhnS.jpg | 163_jpg.rf.s9SJBgxMtmwNZJ1deuqC.jpg
+train_0056,165_jpg.rf.99999f9e2d9655e14ae40825d67dddc5.jpg,165_jpg,165_jpg.rf.KhaeGNP5J5MFVzv20U0t.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0057,167_jpg.rf.8e30963ff2f3276148ab09acf8670ad4.jpg,167_jpg,167_jpg.rf.EdonNhYcZWP2eHEtEDal.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0058,169_jpg.rf.bad1a8da1561d956f9f961ed245fd6a9.jpg,169_jpg,169_jpg.rf.TxeazVozjY7FKm2HgO5S.jpg,前綴,1324.0,1842.0,0.3474320241691843,0.3474484256243214,460.0,640.0,90.0,0.0,無,⚠️ 無 label,
+train_0059,16_jpg.rf.ac1d61ed5277524957af9d646b6bf2a4.jpg,16_jpg,16_jpg.rf.l6oWfPuoXZU63dZombW3.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0060,170_jpg.rf.2ed3a20ed779d11e761470de5a1d9bdf.jpg,170_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/170_jpg，請手動挑,對照表 2 列 / data set 2 檔：170_jpg.rf.Gxgv1eFIyjrDBshElEsA.jpg | 170_jpg.rf.U44WnXEItb8mrQ9ctn2K.jpg
+train_0061,170_jpg.rf.6e1f85f2f41e032e116ff353477d60fd.jpg,170_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/170_jpg，請手動挑,對照表 2 列 / data set 2 檔：170_jpg.rf.Gxgv1eFIyjrDBshElEsA.jpg | 170_jpg.rf.U44WnXEItb8mrQ9ctn2K.jpg
+train_0062,172_jpg.rf.997cfc7ac182fc0b40977305af02fc75.jpg,172_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/172_jpg，請手動挑,對照表 2 列 / data set 3 檔：172_jpg.rf.L6GPNmKM9Ei7dINc0HAG.jpg | 172_jpg.rf.RpNr73ACOp3jzDI92lAI.jpg | 172_jpg.rf.XqLKXtHL5cypKcjHyTkh.jpg
+train_0063,172_jpg.rf.e48cb15509a27923cc07d866bad7c427.jpg,172_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/172_jpg，請手動挑,對照表 2 列 / data set 3 檔：172_jpg.rf.L6GPNmKM9Ei7dINc0HAG.jpg | 172_jpg.rf.RpNr73ACOp3jzDI92lAI.jpg | 172_jpg.rf.XqLKXtHL5cypKcjHyTkh.jpg
+train_0064,173_jpg.rf.399583227f07bc980a3cc0fc6d69b830.jpg,173_jpg,173_jpg.rf.UH30YittpYPFDpO0vNLg.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0065,174_jpg.rf.6fe6072287097bf6d060f8ff6bf3df7a.jpg,174_jpg,174_jpg.rf.bF3PTLniCVcbv6iNsfzy.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0066,175_jpg.rf.26fca886dcc1a514eacac1d182ca4e73.jpg,175_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/175_jpg，請手動挑,對照表 1 列 / data set 2 檔：175_jpg.rf.f0BqyUz8t6NjAE7GGrOw.jpg | 175_jpg.rf.serSDZEm1APNY3n3ANxj.jpg
+train_0067,176_jpg.rf.5d861a60bc665ed29f916ae71d7f72ff.jpg,176_jpg,176_jpg.rf.Yy4r0m2drX4QMjXpOseS.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0068,177_jpg.rf.7db36fd94f1b70232c8fa2335967a9fc.jpg,177_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/177_jpg，請手動挑,對照表 1 列 / data set 2 檔：177_jpg.rf.9dIdh7RJknGCbQpVZhJl.jpg | 177_jpg.rf.FF0djvQ1bc5K2U5mLRek.jpg
+train_0069,179_jpg.rf.e97103279b9436b0038fa4e4d8b32b8b.jpg,179_jpg,179_jpg.rf.r3P04EwezFFTHyTDaQzn.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0070,17_jpg.rf.43b6f1e8d5fe45646de14190694f78db.jpg,17_jpg,17_jpg.rf.ErmQTOdXDjdqSWwnuls9.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0071,180_jpg.rf.110f7d48936650b34aaa506aa02ce3a1.jpg,180_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/180_jpg，請手動挑,對照表 2 列 / data set 2 檔：180_jpg.rf.iEsVLQcnhg3Q0JBVq6tf.jpg | 180_jpg.rf.MBV4hArYcwdO1evut4dy.jpg
+train_0072,180_jpg.rf.bf0c78eb9e324c10af315ed445803517.jpg,180_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/180_jpg，請手動挑,對照表 2 列 / data set 2 檔：180_jpg.rf.iEsVLQcnhg3Q0JBVq6tf.jpg | 180_jpg.rf.MBV4hArYcwdO1evut4dy.jpg
+train_0073,182_jpg.rf.c784ba8cd46ce8b0776fa8fab524536a.jpg,182_jpg,182_jpg.rf.p4r1kKnerl8QDZLemlu1.jpg,前綴,1324.0,1842.0,0.3474320241691843,0.3474484256243214,460.0,640.0,90.0,0.0,無,⚠️ 無 label,
+train_0074,183_jpg.rf.f9f2f37d5bbadeb310ad7be892d14b02.jpg,183_jpg,183_jpg.rf.PwFYdzFujd17AkBrrB5m.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0075,184_jpg.rf.2a7488dd5dfcf44f1c03436bfbeeb6b4.jpg,184_jpg,184_jpg.rf.cEWuTgwqF4ikj5vg52EC.jpg,前綴,1324.0,1842.0,0.3474320241691843,0.3474484256243214,460.0,640.0,90.0,0.0,無,⚠️ 無 label,
+train_0076,187_jpg.rf.2d1d83e8c4749b0ad79591cb22ce6b83.jpg,187_jpg,187_jpg.rf.0YqOibKwD10uHaPPoUnk.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0077,188_jpg.rf.742cfeaa4911383d49705f8734a7cc04.jpg,188_jpg,188_jpg.rf.iwb3BMFuKvOtpPt2dMmt.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0078,189_jpg.rf.a6ad429952d02be1c42dafb8d16da6d0.jpg,189_jpg,189_jpg.rf.KU6jcqv455anpxCdZ1d8.jpg,前綴,797.0,552.0,0.8030112923462986,0.802536231884058,640.0,443.0,0.0,98.0,無,⚠️ 無 label,
+train_0079,18_jpg.rf.2005b214713d7ce74358730fcbc2cbe5.jpg,18_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/18_jpg，請手動挑,對照表 2 列 / data set 2 檔：18_jpg.rf.8Ue9ClKI5OQ190wcW59U.jpg | 18_jpg.rf.dUUj5QuMXB9KfjtwAQL2.jpg
+train_0080,18_jpg.rf.45e65a289d331a7ae30947457676a918.jpg,18_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/18_jpg，請手動挑,對照表 2 列 / data set 2 檔：18_jpg.rf.8Ue9ClKI5OQ190wcW59U.jpg | 18_jpg.rf.dUUj5QuMXB9KfjtwAQL2.jpg
+train_0081,190_jpg.rf.e846697292e05d8d458f78ecec1c87d7.jpg,190_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/190_jpg，請手動挑,對照表 1 列 / data set 2 檔：190_jpg.rf.OBvC0TAlj4QeFgP6vxF7.jpg | 190_jpg.rf.Z5WthvHjjb40WNBTg4bc.jpg
+train_0082,194_jpg.rf.3389e0cef4406ac0ed11a7b290518ef1.jpg,194_jpg,,,,,,,,,,,,❌ data set 找不到此前綴,
+train_0083,196_jpg.rf.c67c34cad3981d186a3f8aee9d85f428.jpg,196_jpg,196_jpg.rf.AilFvjJ6KQxRBjeuC0y4.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0084,208_jpg.rf.534094c10c6c52f78250fd408af5208f.jpg,208_jpg,,,,,,,,,,,,❌ data set 找不到此前綴,
+train_0085,20_jpg.rf.86d4b1e65bd76e9c1f29e5ac4183e7da.jpg,20_jpg,20_jpg.rf.uWnvJk2th5oPVVgFZG2p.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0086,21_jpg.rf.174c2293fba5df914980e2714d94ab8f.jpg,21_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/21_jpg，請手動挑,對照表 2 列 / data set 2 檔：21_jpg.rf.IUwHSwFpvA8NdquhNTKQ.jpg | 21_jpg.rf.R4OCHGfKVIJekSxfpjZc.jpg
+train_0087,21_jpg.rf.f7212f98b9f72f3b772aaea26dada78f.jpg,21_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/21_jpg，請手動挑,對照表 2 列 / data set 2 檔：21_jpg.rf.IUwHSwFpvA8NdquhNTKQ.jpg | 21_jpg.rf.R4OCHGfKVIJekSxfpjZc.jpg
+train_0088,224_jpg.rf.84e861fe2e01e4967e49d6bfb28391f8.jpg,224_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/224_jpg，請手動挑,對照表 1 列 / data set 2 檔：224_jpg.rf.FQ3SGmK4MRFRWRbLI8Ew.jpg | 224_jpg.rf.MvDJcyZI6KGgClHnTfIB.jpg
+train_0089,22_jpg.rf.baed10e25af826a8d1c6b3bd7a8145e3.jpg,22_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/22_jpg，請手動挑,對照表 2 列 / data set 2 檔：22_jpg.rf.e66FYJQZxzC5cJBiprXl.jpg | 22_jpg.rf.Lhr7wto4XyGVLnQBBcbL.jpg
+train_0090,22_jpg.rf.bca1536a6e4778538b74d7f1d99b5e44.jpg,22_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/22_jpg，請手動挑,對照表 2 列 / data set 2 檔：22_jpg.rf.e66FYJQZxzC5cJBiprXl.jpg | 22_jpg.rf.Lhr7wto4XyGVLnQBBcbL.jpg
+train_0091,236_jpg.rf.1718cca5c6589b662e2aa23420c009e7.jpg,236_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/236_jpg，請手動挑,對照表 1 列 / data set 2 檔：236_jpg.rf.uQq4PBjStRXSFUZzdeA3.jpg | 236_jpg.rf.wqrtzgpVLKjnWI5vL8jU.jpg
+train_0092,237_jpg.rf.7c0a858f87510afcbfc26fa98a2a69ed.jpg,237_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/237_jpg，請手動挑,對照表 1 列 / data set 2 檔：237_jpg.rf.23IKeul7xTIhI0oco2jp.jpg | 237_jpg.rf.rX5y5CXrWZaia9kLbWpt.jpg
+train_0093,23_jpg.rf.6d812d2ff801b868b6de4bfe19236e76.jpg,23_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/23_jpg，請手動挑,對照表 2 列 / data set 2 檔：23_jpg.rf.nxKbSRiNbWylCB0PsQDm.jpg | 23_jpg.rf.YqUlVCuW8raj9eq9auBv.jpg
+train_0094,23_jpg.rf.94f617ceac232644510e63980ec7dcc0.jpg,23_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/23_jpg，請手動挑,對照表 2 列 / data set 2 檔：23_jpg.rf.nxKbSRiNbWylCB0PsQDm.jpg | 23_jpg.rf.YqUlVCuW8raj9eq9auBv.jpg
+train_0095,245_jpg.rf.2b5052048ccc178768897e1dcb68a61c.jpg,245_jpg,,,,,,,,,,,,❌ data set 找不到此前綴,
+train_0096,24_jpg.rf.4525adb81f9a21356932e066db27dba7.jpg,24_jpg,24_jpg.rf.3oB7FVhtnm9IiB2i6Iv9.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0097,252_jpg.rf.a82c5a05d7c747874af8710d3e6042f5.jpg,252_jpg,252_jpg.rf.XdUUPMIFxqPacsHLfmZq.jpg,前綴,788.0,554.0,0.8121827411167513,0.8122743682310469,640.0,450.0,0.0,95.0,無,⚠️ 無 label,
+train_0098,25_jpg.rf.84d6222fd45b487ca12f3aea4376c67d.jpg,25_jpg,25_jpg.rf.YdItq0XeLQoXS7oHmItp.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0099,262_jpg.rf.4876edece2ed2b02b0355dc7597aafb8.jpg,262_jpg,262_jpg.rf.Eozgl5PsKa16QY8PWf11.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0100,267_jpg.rf.3dc8cfefda02cdbca0a265cef97176b0.jpg,267_jpg,267_jpg.rf.gaCBE4wbwchHVAvIU3sk.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0101,26_jpg.rf.6268f48004666b239d1d02d6c61a1ec5.jpg,26_jpg,26_jpg.rf.K4IQ538cBB8w1qArxEsM.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0102,27_jpg.rf.b040f2c6e6645224ab1fa27ee62c5ace.jpg,27_jpg,27_jpg.rf.2L4EQCrDObgBuMzJcS4j.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0103,281_jpg.rf.3b40568d4efb6b2aaefdebac1cb336b8.jpg,281_jpg,281_jpg.rf.L1l41sbw8M7UgkwCiVxh.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0104,28_jpg.rf.294aaa1c253caa6949e879ceb4d8faf8.jpg,28_jpg,28_jpg.rf.yckZZ4Y3NHIiE6EeWDof.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0105,29_jpg.rf.4aeacd02eb9b6d405ffe09bc0492cba0.jpg,29_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/29_jpg，請手動挑,對照表 1 列 / data set 2 檔：29_jpg.rf.GX9TxaoHXJIIaPTpp1L8.jpg | 29_jpg.rf.hwqPnyU1M6g9b4r4ZVwa.jpg
+train_0106,300_jpg.rf.5dbce77b4af70d8ab2308f715b9b9691.jpg,300_jpg,,,,,,,,,,,,❌ data set 找不到此前綴,
+train_0107,309_jpg.rf.0092f32bf9836bd2661c9b4f64a3340f.jpg,309_jpg,309_jpg.rf.mtLxaGTewqdVcYu8KVPy.jpg,前綴,785.0,553.0,0.8152866242038217,0.8155515370705244,640.0,451.0,0.0,94.0,無,⚠️ 無 label,
+train_0108,30_jpg.rf.b6ed3132eda311c9af83405cdceae188.jpg,30_jpg,30_jpg.rf.aBnHJFgaj0Zw6ESn4odC.jpg,前綴,787.0,555.0,0.8132147395171537,0.8126126126126126,640.0,451.0,0.0,94.0,無,⚠️ 無 label,
+train_0109,314_jpg.rf.fcba16bd20eeadf90fecdcd39371caf1.jpg,314_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/314_jpg，請手動挑,對照表 1 列 / data set 2 檔：314_jpg.rf.3HJBhxWP2u0b8WNibAub.jpg | 314_jpg.rf.UOo616EhNr1arlkVy6pT.jpg
+train_0110,316_jpg.rf.34358c3c57b8edd5eea6c90ac8f54e55.jpg,316_jpg,316_jpg.rf.4oNSuebmWSaSaHOS6306.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0111,319_jpg.rf.e3f79ef92cdbeeafca6cf31ef720dbc5.jpg,319_jpg,319_jpg.rf.H5QxVjla5sD5Rg9f0AT5.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0112,31_jpg.rf.20aaf68e8d32a209e12fd6e5d828ee91.jpg,31_jpg,31_jpg.rf.oX4lhIcug5Kwm6TCgWPe.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0113,32_jpg.rf.288ad7bbe2a4473de69bb658eafb6e07.jpg,32_jpg,32_jpg.rf.EFODRKiHdgETh9IN6Qij.jpg,前綴,1842.0,1324.0,0.3474484256243214,0.3474320241691843,640.0,460.0,0.0,90.0,無,⚠️ 無 label,
+train_0114,333_jpg.rf.47da21d04c82f56678f2e44dcb938c49.jpg,333_jpg,333_jpg.rf.Pazr0Hd0C8Ih18XsvGQX.jpg,前綴,1842.0,1324.0,0.3474484256243214,0.3474320241691843,640.0,460.0,0.0,90.0,無,⚠️ 無 label,
+train_0115,335_jpg.rf.aaa1c09f5fff9b91d85f3e69dbe67023.jpg,335_jpg,335_jpg.rf.VSc3QvV4LiGTkYpWY8J5.jpg,前綴,1842.0,1324.0,0.3474484256243214,0.3474320241691843,640.0,460.0,0.0,90.0,無,⚠️ 無 label,
+train_0116,33_jpg.rf.c4fe938033facddb9be65443cb511e2c.jpg,33_jpg,33_jpg.rf.Vxt2XHnhpAkisL8n5k5h.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0117,34_jpg.rf.c8ebd169bcc50e75f3897733dbf5a1e2.jpg,34_jpg,34_jpg.rf.fiYtX6yoD73Kc9d6zZVW.jpg,前綴,1842.0,1324.0,0.3474484256243214,0.3474320241691843,640.0,460.0,0.0,90.0,無,⚠️ 無 label,
+train_0118,35_jpg.rf.8295969d37cefd0b06514c73b409cb98.jpg,35_jpg,35_jpg.rf.rxztBb7D8sZR3PErdeUY.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0119,375_jpg.rf.0806f240987c191f7a63985d6933204f.jpg,375_jpg,375_jpg.rf.BLrFKpqrdSFK4Q3BNccc.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0120,384_jpg.rf.61b0fa74b6f5bda04d89090c62fa24eb.jpg,384_jpg,,,,,,,,,,,,❌ data set 找不到此前綴,
+train_0121,389_jpg.rf.1c724bd1a4c3c4acb753539e1117a6ab.jpg,389_jpg,389_jpg.rf.7d3cdMnnG6zhIJLxuKAB.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0122,38_jpg.rf.462d10dd9ff88157ff7b346edbdb00d8.jpg,38_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/38_jpg，請手動挑,對照表 1 列 / data set 2 檔：38_jpg.rf.qhOkFOi9AgaJaTrJr9Mw.jpg | 38_jpg.rf.Z7hAILmQxetsz8LDVTpi.jpg
+train_0123,396_jpg.rf.3a1b363e71643d9dc2e9da438237b957.jpg,396_jpg,396_jpg.rf.cilEfUTMwPK07063SDH0.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0124,41_jpg.rf.0e8e222db74e5232d91250204f82a4b6.jpg,41_jpg,41_jpg.rf.k4vBVFfQpOdyIsqd3mCz.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0125,42_jpg.rf.b91cc6680020e42d26be8b795f9fc53b.jpg,42_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/42_jpg，請手動挑,對照表 1 列 / data set 2 檔：42_jpg.rf.W8Npjron5qYORvc1SsDk.jpg | 42_jpg.rf.z7frOxcC8urmPnpxvzjb.jpg
+train_0126,43_jpg.rf.b7d9431c8c542e70dffbefc51a8d8875.jpg,43_jpg,43_jpg.rf.60YwM7raRUelPWEty02v.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0127,44_jpg.rf.15513e04204485c8dfc5fde4c9a60299.jpg,44_jpg,44_jpg.rf.OrHGTFtDTO2i94ZeYUlZ.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0128,45_jpg.rf.6ffe240052f047b99c8e5c2325b31b50.jpg,45_jpg,45_jpg.rf.MMWvsIcVmSDaFyNofCqQ.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0129,46_jpg.rf.48f4fdfb3707490535c14020347140f8.jpg,46_jpg,46_jpg.rf.oKUB9c3MnnrfVqrHil9g.jpg,前綴,1208.0,1724.0,0.3708609271523179,0.37122969837587005,448.0,640.0,96.0,0.0,無,⚠️ 無 label,
+train_0130,47_jpg.rf.241c80032f79e076ffc65bc8944cfd1c.jpg,47_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/47_jpg，請手動挑,對照表 2 列 / data set 2 檔：47_jpg.rf.Bhb0yLOorNaEcniupN2m.jpg | 47_jpg.rf.ESBMc9kB6BzwEnMRrDqX.jpg
+train_0131,47_jpg.rf.8b39c740e984a07cc90c22afbf1a1aca.jpg,47_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/47_jpg，請手動挑,對照表 2 列 / data set 2 檔：47_jpg.rf.Bhb0yLOorNaEcniupN2m.jpg | 47_jpg.rf.ESBMc9kB6BzwEnMRrDqX.jpg
+train_0132,48_jpg.rf.7a3e4f51602213caad85cf6aa6b46ec2.jpg,48_jpg,48_jpg.rf.0j0yaPlfhUgKM6GjxgDt.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0133,50_jpg.rf.b562b051b2c2be14d3bbe3e3213e221e.jpg,50_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/50_jpg，請手動挑,對照表 1 列 / data set 2 檔：50_jpg.rf.9ZFqoVKOCjP6pa9D3tHA.jpg | 50_jpg.rf.AiCRGz3edgO7di7KC0VZ.jpg
+train_0134,51_jpg.rf.bfe82bbdd82e86eb0ff7648eedf8a85d.jpg,51_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/51_jpg，請手動挑,對照表 1 列 / data set 2 檔：51_jpg.rf.d9igQyAvFNWBa3ol4qnl.jpg | 51_jpg.rf.RUhSxVm2mhhIFkpM3Ff8.jpg
+train_0135,52_jpg.rf.33567aa19e942da45ce9364d4b1b6b0b.jpg,52_jpg,52_jpg.rf.83z9smu95Fxgyry8bzt1.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0136,53_jpg.rf.eaf614f198df215c5b26e1580d2a66fb.jpg,53_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/53_jpg，請手動挑,對照表 1 列 / data set 2 檔：53_jpg.rf.GViJfGfmFeCH6H0DxHwF.jpg | 53_jpg.rf.ZgvZFQZpDfOV13XJKCR7.jpg
+train_0137,54_jpg.rf.1720f2e3c1d51cf6982a0cbcc33cd5a5.jpg,54_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/54_jpg，請手動挑,對照表 1 列 / data set 2 檔：54_jpg.rf.1z86PG27bFhoq0Hc96su.jpg | 54_jpg.rf.hDzYTtPzZ2avrtws6FCA.jpg
+train_0138,56_jpg.rf.d3913f516dcf0eebb6c9b7a0d1492fff.jpg,56_jpg,56_jpg.rf.aHM5ptHqJPwdS7LClBtQ.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0139,57_jpg.rf.f1707b1979ef5bcd884fffe81a60c719.jpg,57_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/57_jpg，請手動挑,對照表 1 列 / data set 2 檔：57_jpg.rf.cv2DG9UVBiE0GbOtRYFV.jpg | 57_jpg.rf.zuphr7fATcY6PNLexbEp.jpg
+train_0140,58_jpg.rf.24b0b4e4cb6a9705cb1371a11b9722c7.jpg,58_jpg,58_jpg.rf.PkZlRW8RYCkuHm1byh6m.jpg,前綴,825.0,1200.0,0.5333333333333333,0.5333333333333333,440.0,640.0,100.0,0.0,無,⚠️ 無 label,
+train_0141,60_jpg.rf.931887a322ea1acd6c1c037bb2e0a64a.jpg,60_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/60_jpg，請手動挑,對照表 1 列 / data set 3 檔：60_jpg.rf.2APjq5glECXtXYFpdjmG.jpg | 60_jpg.rf.gGAL92Nn6WJIkvJQyEjo.jpg | 60_jpg.rf.QuRep4TbtEiN6a8lB7dh.jpg
+train_0142,61_jpg.rf.394920cdedb87b625ccdcde79ae27544.jpg,61_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/61_jpg，請手動挑,對照表 2 列 / data set 2 檔：61_jpg.rf.cSA5TVpE35TtpMr5f1zK.jpg | 61_jpg.rf.mXCHH5V8gTm3s06WlJtd.jpg
+train_0143,61_jpg.rf.9f6d17688f92f4ae29314da7045b0e4a.jpg,61_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/61_jpg，請手動挑,對照表 2 列 / data set 2 檔：61_jpg.rf.cSA5TVpE35TtpMr5f1zK.jpg | 61_jpg.rf.mXCHH5V8gTm3s06WlJtd.jpg
+train_0144,62_jpg.rf.712f1cb53403ea1d3eddbe46ae95b891.jpg,62_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/62_jpg，請手動挑,對照表 2 列 / data set 2 檔：62_jpg.rf.CBqVbMDqE8DFXg7OexjQ.jpg | 62_jpg.rf.GIHoXQzbuBcevgixVmij.jpg
+train_0145,62_jpg.rf.90c7aaef40e57c5482182c6e9d307d10.jpg,62_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/62_jpg，請手動挑,對照表 2 列 / data set 2 檔：62_jpg.rf.CBqVbMDqE8DFXg7OexjQ.jpg | 62_jpg.rf.GIHoXQzbuBcevgixVmij.jpg
+train_0146,63_jpg.rf.76742b16755d9010c0d1bc3a49630e2d.jpg,63_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/63_jpg，請手動挑,對照表 1 列 / data set 2 檔：63_jpg.rf.1degjLYfb6icIw9DdzAQ.jpg | 63_jpg.rf.6IWl7ekdYdGIwjwbpuOy.jpg
+train_0147,64_jpg.rf.6b1040d0a21eeb30cafbcbad2e2bec7e.jpg,64_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/64_jpg，請手動挑,對照表 1 列 / data set 2 檔：64_jpg.rf.HNvFoGzJXrZCjOnLHY3X.jpg | 64_jpg.rf.pGKjd2f8Gk70KjP6RyDk.jpg
+train_0148,66_jpg.rf.6a11122f7740c8be948637c2200452f7.jpg,66_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/66_jpg，請手動挑,對照表 2 列 / data set 2 檔：66_jpg.rf.JkbUfaAR4OAPB6bDgh29.jpg | 66_jpg.rf.miVPy0cCmqVV1HC56Rqr.jpg
+train_0149,66_jpg.rf.ae88c28cab7ff1557c689aa5941a20d5.jpg,66_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/66_jpg，請手動挑,對照表 2 列 / data set 2 檔：66_jpg.rf.JkbUfaAR4OAPB6bDgh29.jpg | 66_jpg.rf.miVPy0cCmqVV1HC56Rqr.jpg
+train_0150,67_jpg.rf.fb880b1b46a5d0c23e06e3de3d6d6ad6.jpg,67_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/67_jpg，請手動挑,對照表 1 列 / data set 3 檔：67_jpg.rf.5Qilcsv4jOFbBvVNsTra.jpg | 67_jpg.rf.9S1dYmbBqUWzgulZ44RU.jpg | 67_jpg.rf.VQnKgbZPVaNoXwNDcbLr.jpg
+train_0151,68_jpg.rf.448dbddc552e4ba001b9a907063f5a0d.jpg,68_jpg,68_jpg.rf.0rWAfo2f1FCLdlD5T5jI.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0152,69_jpg.rf.ac487c6ac5211ae8d9371f03798a9dbd.jpg,69_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/69_jpg，請手動挑,對照表 1 列 / data set 2 檔：69_jpg.rf.2GwcJQEk5IBhzCOJlhAh.jpg | 69_jpg.rf.tksPdtj94juO1P1wRoca.jpg
+train_0153,73_jpg.rf.1279f4d4680608c9d399a50411de5122.jpg,73_jpg,73_jpg.rf.x0s8OFche9t9NRNZi1Tj.jpg,前綴,1200.0,825.0,0.5333333333333333,0.5333333333333333,640.0,440.0,0.0,100.0,無,⚠️ 無 label,
+train_0154,75_jpg.rf.fdc8b10185c611ce99fd076071d675b7.jpg,75_jpg,75_jpg.rf.3W27ihzVDU92Te01ywbe.jpg,前綴,1842.0,1324.0,0.3474484256243214,0.3474320241691843,640.0,460.0,0.0,90.0,無,⚠️ 無 label,
+train_0155,76_jpg.rf.085b91a622b64215b0326713cb666259.jpg,76_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/76_jpg，請手動挑,對照表 1 列 / data set 3 檔：76_jpg.rf.FlanJj3tJzyqRYhFcn1S.jpg | 76_jpg.rf.FOZrTNT3VYl1kt0KpXKG.jpg | 76_jpg.rf.vC9r0CJJTE6U2I8whlUD.jpg
+train_0156,78_jpg.rf.80906c7a540baf79ca07130abe948301.jpg,78_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/78_jpg，請手動挑,對照表 2 列 / data set 2 檔：78_jpg.rf.d8MorItwzn1vmFMEGrOC.jpg | 78_jpg.rf.IQqkMmgabjdBsUib04s2.jpg
+train_0157,78_jpg.rf.aa80b04ba848354577341ba69e36fe71.jpg,78_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/78_jpg，請手動挑,對照表 2 列 / data set 2 檔：78_jpg.rf.d8MorItwzn1vmFMEGrOC.jpg | 78_jpg.rf.IQqkMmgabjdBsUib04s2.jpg
+train_0158,79_jpg.rf.3e1348c8ca0a696db72dc85f0428dab1.jpg,79_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/79_jpg，請手動挑,對照表 1 列 / data set 2 檔：79_jpg.rf.6dMKZyeXpyYm2wxHjRjY.jpg | 79_jpg.rf.uxFFIjRTmBMGllhQF8Gm.jpg
+train_0159,81_jpg.rf.0eca2d3eb75430ed2196ad6d8ec619c6.jpg,81_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/81_jpg，請手動挑,對照表 1 列 / data set 2 檔：81_jpg.rf.shNKnmKF5JqIuQBRLrE7.jpg | 81_jpg.rf.xVh3zp7hl7xeLhQSsijV.jpg
+train_0160,82_jpg.rf.7e576039182e1d86e5b2cb8ac04b6599.jpg,82_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/82_jpg，請手動挑,對照表 2 列 / data set 3 檔：82_jpg.rf.7iaexPfyPt5tFGWjZfkR.jpg | 82_jpg.rf.ckjJRLR79hPkw7B0Ypc2.jpg | 82_jpg.rf.GfpuGbem1D5Oc2mKISj6.jpg
+train_0161,82_jpg.rf.94f28232180ce0ef4c9117a495d3e8ec.jpg,82_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/82_jpg，請手動挑,對照表 2 列 / data set 3 檔：82_jpg.rf.7iaexPfyPt5tFGWjZfkR.jpg | 82_jpg.rf.ckjJRLR79hPkw7B0Ypc2.jpg | 82_jpg.rf.GfpuGbem1D5Oc2mKISj6.jpg
+train_0162,83_jpg.rf.7bc6a6203f643d779a9f04ca1bc0eb36.jpg,83_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/83_jpg，請手動挑,對照表 1 列 / data set 2 檔：83_jpg.rf.7hAESrXzVGfRMCxyuUno.jpg | 83_jpg.rf.jL3DcoXFtYPcMjIaZnvZ.jpg
+train_0163,84_jpg.rf.4c8b9bc1125dbb1a50879a909c202b3a.jpg,84_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/84_jpg，請手動挑,對照表 2 列 / data set 2 檔：84_jpg.rf.GjHSxFvj3jYcL4R04xbw.jpg | 84_jpg.rf.SztiGAKR99eCZm5OouWy.jpg
+train_0164,84_jpg.rf.bcbb1a2eda487d03ec49864c07ddf714.jpg,84_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/84_jpg，請手動挑,對照表 2 列 / data set 2 檔：84_jpg.rf.GjHSxFvj3jYcL4R04xbw.jpg | 84_jpg.rf.SztiGAKR99eCZm5OouWy.jpg
+train_0165,85_jpg.rf.9eadd3b8af8a0cf8675fdf68d8d2f69b.jpg,85_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/85_jpg，請手動挑,對照表 2 列 / data set 2 檔：85_jpg.rf.kSAuDn5xqoTnX2QRDKeS.jpg | 85_jpg.rf.uVTv21zq0hjLOG55ahuY.jpg
+train_0166,85_jpg.rf.c0260f69e283c627381b8513d96ecfbf.jpg,85_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/85_jpg，請手動挑,對照表 2 列 / data set 2 檔：85_jpg.rf.kSAuDn5xqoTnX2QRDKeS.jpg | 85_jpg.rf.uVTv21zq0hjLOG55ahuY.jpg
+train_0167,87_jpg.rf.6e6ae9dba2cbcfdfc20ab11b62b7034b.jpg,87_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/87_jpg，請手動挑,對照表 1 列 / data set 3 檔：87_jpg.rf.HouoBrbwMPQLLzdpfN2P.jpg | 87_jpg.rf.Rm0RzfoItcOcMcMJipUM.jpg | 87_jpg.rf.V0rSjsbHfRybKCSPjzq9.jpg
+train_0168,88_jpg.rf.182c44c277e81c025965cf5273a5af62.jpg,88_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/88_jpg，請手動挑,對照表 1 列 / data set 3 檔：88_jpg.rf.CtB8QjuWjEAku0zHADqQ.jpg | 88_jpg.rf.hBh97g6026Yap1d3t74c.jpg | 88_jpg.rf.zLrwImuacjBYWI51I7C6.jpg
+train_0169,89_jpg.rf.0f943ebe001e793df1f1fde91ee1ca4d.jpg,89_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/89_jpg，請手動挑,對照表 1 列 / data set 2 檔：89_jpg.rf.4ej3Dsopa62936SzRmYw.jpg | 89_jpg.rf.cKGT46kU63jdCjEe8NFW.jpg
+train_0170,93_jpg.rf.1138171bda8dd9d1e8090a11b91b0de2.jpg,93_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/93_jpg，請手動挑,對照表 1 列 / data set 3 檔：93_jpg.rf.2Dnd9NAowfoeKTu9AHrP.jpg | 93_jpg.rf.8Y6GNU1WTekPryAyvrtc.jpg | 93_jpg.rf.DPIavjMp7ZT701OfTOmm.jpg
+train_0171,94_jpg.rf.3b080d42176f38779da2ae969e8aefe3.jpg,94_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/94_jpg，請手動挑,對照表 2 列 / data set 2 檔：94_jpg.rf.qTei0Co2yDWO8XUOSevD.jpg | 94_jpg.rf.zpobyPWGRspbMkeEFSkR.jpg
+train_0172,94_jpg.rf.be2b4da7330e7ce2c3b4a4a02ba7813e.jpg,94_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/94_jpg，請手動挑,對照表 2 列 / data set 2 檔：94_jpg.rf.qTei0Co2yDWO8XUOSevD.jpg | 94_jpg.rf.zpobyPWGRspbMkeEFSkR.jpg
+train_0173,95_jpg.rf.18f3e3809951563c2b717f14104d0896.jpg,95_jpg,95_jpg.rf.4G5PE6mLYMXX1M6kYKwt.jpg,前綴,787.0,553.0,0.8132147395171537,0.8137432188065099,640.0,450.0,0.0,95.0,無,⚠️ 無 label,
+train_0174,96_jpg.rf.1cf1cdbf7b7598e8d2868554140d7ac7.jpg,96_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/96_jpg，請手動挑,對照表 1 列 / data set 2 檔：96_jpg.rf.8qJgKZPtkvytYQ23HOqY.jpg | 96_jpg.rf.rQ56nHQi8MxkRv0YKNzC.jpg
+train_0175,97_jpg.rf.1d20d34201ae80814ffc45486c98a780.jpg,97_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/97_jpg，請手動挑,對照表 2 列 / data set 2 檔：97_jpg.rf.9pSw3gdEjWjoLHxfOJ3n.jpg | 97_jpg.rf.xFrOz30h9eXKPrAqQMSI.jpg
+train_0176,97_jpg.rf.86ff53e92a9c69b0a55bbaaf2b9ebbc7.jpg,97_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/97_jpg，請手動挑,對照表 2 列 / data set 2 檔：97_jpg.rf.9pSw3gdEjWjoLHxfOJ3n.jpg | 97_jpg.rf.xFrOz30h9eXKPrAqQMSI.jpg
+train_0177,98_jpg.rf.e6b01d3871854e1452817bb329a6cbb9.jpg,98_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/98_jpg，請手動挑,對照表 1 列 / data set 2 檔：98_jpg.rf.8xsfpto1zR5FwjuL8MuE.jpg | 98_jpg.rf.cFzUsRMOx8HCHeNxF5Mr.jpg
+train_0178,99_jpg.rf.26e375572eca02a959228a3da5afb91a.jpg,99_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/99_jpg，請手動挑,對照表 2 列 / data set 2 檔：99_jpg.rf.mrJSTunk5a0CRpJGcABi.jpg | 99_jpg.rf.ymTRFEplz4tp3CHxPDGj.jpg
+train_0179,99_jpg.rf.a4a12505f126977195fba59edf2605ea.jpg,99_jpg,,,,,,,,,,,,❌ 前綴重複，候選檔已放 重複前綴_手動挑/99_jpg，請手動挑,對照表 2 列 / data set 2 檔：99_jpg.rf.mrJSTunk5a0CRpJGcABi.jpg | 99_jpg.rf.ymTRFEplz4tp3CHxPDGj.jpg
