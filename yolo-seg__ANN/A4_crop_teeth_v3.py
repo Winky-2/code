@@ -38,7 +38,7 @@ from ultralytics import YOLO
 
 # ---------------- 設定區 ----------------
 WEIGHTS_PATH = "train_crop_yolov11_run/weights_ready.pt"   # 👈 A2a 的輸出
-INPUT_DIR = "data set/Data_test"                         # 👈 要裁切的資料夾(images/ + labels/，detection格式)
+INPUT_DIR = "data set/test_crop_yolov11/test"                         # 👈 要裁切的資料夾(images/ + labels/，detection格式)
 
 CROPPED_OUTPUT_DIR = "A4_cropped_test_new_yolov11"                  # 👈 裁切後單顆牙圖片
 CROP_MANIFEST_XLSX = "A4_裁切結果_test_new_yolov11.xlsx"                  # 👈 明細與QC + 指標
