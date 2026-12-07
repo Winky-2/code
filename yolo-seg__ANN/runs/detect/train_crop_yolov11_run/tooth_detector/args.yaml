@@ -112,4 +112,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: C:\Users\user\Desktop\小專題\code\runs\detect\train_crop_yolov11_run\tooth_detector
+save_dir: C:\Users\user\Desktop\paper\code\runs\detect\train_crop_yolov11_run\tooth_detector
