@@ -1,8 +1,8 @@
 
-test_box - v1 test_crop
+test_box - v2 test_crop
 ==============================
 
-This dataset was exported via roboflow.com on December 7, 2026 at 1:42 PM GMT
+This dataset was exported via roboflow.com on December 8, 2026 at 2:50 AM GMT
 
 Roboflow is an end-to-end computer vision platform that helps you
 * collaborate with your team on computer vision projects
