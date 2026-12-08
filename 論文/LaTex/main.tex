@@ -1,23 +1,580 @@
-\documentclass[11pt]{article}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{graphicx,amsmath,amssymb,booktabs,multirow,xcolor,soul,cite}
-\providecommand{\tbd}[1]{\hl{[#1]}}
-
-\title{Root Apex Localization and Root Length Prediction: Application to Preoperative Assessment of Root Canal Treatment}
-\author{\tbd{authors}}
-\date{}
-
-\begin{document}
-\maketitle
-\input{abstract}
-\input{intro}
-\input{related}
-\input{method}
-\input{experimental_setup}
-\input{results}
-\input{discussion}
-\input{conclusion}
-
+\documentclass[5p,twocolumn]{elsarticle}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb} % define this before the line numbering.
+\usepackage{color}
+\usepackage{amsmath,mathtools,physics}
+\usepackage[table]{xcolor}
+\usepackage{multirow}
+\usepackage{soul}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{bm}
+\hyphenation{op-tical net-works semi-conduc-tor}
+\usepackage[numbers]{natbib} 
+\usepackage{epstopdf}
+\usepackage{lineno}
+\usepackage[hidelinks]{hyperref}
+\usepackage{arydshln} % dashline
+\usepackage{setspace}
+\usepackage{caption} 
+\usepackage{soul}
+\usepackage{comment}
+\DeclareMathOperator*{\argmax}{argmax}
+\journal{xx}
+\usepackage{array}
+\usepackage{comment}
+\usepackage{float}
+%% `Elsevier LaTeX' style
 \bibliographystyle{elsarticle-num}
-\bibliography{refs}
+%\biboptions{sort&compress}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{makecell}
+
+\newcolumntype{K}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+ \newcommand{\christy}[1]{\textcolor{magenta}{#1}}
+  \newcommand{\ys}[1]{\textcolor{red}{#1}}
+\definecolor{mulberry}{RGB}{162, 25, 255}
+\newcommand{\christyy}[1]{\textcolor{mulberry}{#1}}
+  \newcommand{\junhui}[1]{\textcolor{blue}{#1}}
+  \newcommand{\kevin}[1]{\textcolor{orange}{#1}}
+ 
+\definecolor{mulberry}{RGB}{162, 25, 255}
+\newcommand{\Rone}[1]{\textcolor{black}{#1}}
+\definecolor{green}{RGB}{0,120,0}
+\newcommand{\Rtwo}[1]{\textcolor{black}{#1}}
+\newcommand{\Rfour}[1]{\textcolor{black}{#1}}
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+
+
+\begin{document}  
+
+\begin{frontmatter}
+\title{Root Apex Localization and Root Length Prediction: Application to Preoperative Assessment of Root Canal Treatment}
+
+  %   \author[add1,add2]{Yueh-Chi Tsai}
+  %     \ead{vxv7315@gmail.com}
+  %     \author[add3]{Tsung-Yi Chen}
+  %     \ead{tsungychen@fcu.edu.tw}
+  %     \author[add3]{Kai-Syun Chiu}
+  %     \ead{D1492822@o365.fcu.edu.tw}
+  %     \author[add4]{Yee-Siang Gan}
+  %     \ead{ysgan@fcu.edu.tw}
+  %     \author[add5]{Tzu-Hsiang Tsai}
+  %     \ead{jason060557@gmail.com}
+  %     \author[add3]{Fang-Yu Zhuo}
+  %     \ead{D1286374@o365.fcu.edu.tw}
+  %     \author[add3]{Yu-Cheng Chen}
+  %     \ead{D1286417@o365.fcu.edu.tw}
+  %     \author[add4]{Jun-Hui Liang}
+  %     \ead{jhliang@fcu.edu.tw}
+  %     \author[add6]{Sze-Teng Liong\corref{cor1}}
+  %     \ead{stliong@nuu.edu.tw}
+  %     \author[add7,add8]{Shih-Lun Chen}
+  %     \ead{chrischen@cycu.edu.tw}
+  %     \author[add9]{Zeyun Yu}
+  %     \ead{yuz@uwm.edu}
+
+
+  % \cortext[cor1]{Corresponding author}
+  
+  %     \address[add1]{Division of Plastic and Reconstructive Surgery, Department of Surgery, Taichung Veteran General Hospital, Taichung, Taiwan 407219}
+  %     \address[add2]{Department of Post-Baccalaureate Medicine, College of Medicine, National Chung Hsing University, Taichung, Taiwan 40227}
+  %     \address[add3]{Department of Electronic Engineering, Feng Chia University, Taichung, Taiwan 407102}
+  %     \address[add4]{School of Architecture, Feng Chia University, Taichung, Taiwan 407102}
+  %     \address[add5]{Graduate Institute of Electrical Engineering, National Chung Cheng University Chiayi, Taiwan 621301}
+  %     \address[add6]{Department of Information Management, National United University, Miaoli, Taiwan 36063}
+  %     \address[add7]{Department of Electronic Engineering, Chung Yuan Christian University, Taoyuan City 32023, Taiwan}
+
+  %     \address[add8]{Research Center for Semiconductor Materials and Advanced Optics, Chung Yuan Christian University, Taoyuan City 32023, Taiwan}
+  %     \address[add9]{Department of Computer Science \& Department of Biomedical Engineering, University of Wisconsin-Milwaukee, Wisconsin, United States}
+
+
+
+
+
+
+\begin{abstract}
+Accurate determination of the working length is critical to the outcome of root canal treatment. Although preoperative periapical radiographs are routinely acquired, they often lack a pixel-to-millimeter scale and are exported at inconsistent scales, which prevents clinicians from measuring root length directly on the image before treatment. This study proposes a calibration-free automated pipeline that estimates the root canal filling length from preoperative periapical radiographs. A YOLO11n detector first extracts the single target tooth from the full periapical radiograph; nnU-Net then produces the tooth mask, along whose principal axis the pixel length is measured. After long-side normalization of the image removes differences in export scale, Gaussian process regression (GPR) incorporating age and sex converts the normalized length to the physical length, and a 0.5\,mm safety offset is subtracted in accordance with the clinical principle of erring on the short side.
+
+Preoperative periapical radiographs of root canal--treated cases were retrospectively collected from Linkou Chang Gung Memorial Hospital. The segmentation model was developed on 308 single-tooth images, and 77 anterior teeth from different cases served as an independent test set, with the clinician-recorded root canal filling length as the reference standard. In 5-fold cross-validation, the calibrated mean absolute error (MAE) was 0.986\,mm, the root mean square error (RMSE) was 1.256\,mm, the coefficient of determination ($R^2$) was 0.570, the proportion of errors within $\pm1.0$\,mm was 55.8\%, and the mean bias was $-0.408$\,mm. With the input features and regression model held fixed, nnU-Net achieved the best mask quality and the lowest length-estimation error on the independent test set compared with Mask2Former, MedSAM, PointRend, SAM2 and YOLO11n-seg. Additional morphological top-hat contrast enhancement increased the MAE to 1.021\,mm; the main pipeline therefore uses the original, unpreprocessed images.
+
+These results show that, without any physical calibration object, the proposed pipeline can automatically estimate the root canal filling length from preoperative periapical radiographs with an error of about 1\,mm, and its systematic short bias helps maintain clinical safety. However, the current evaluation covers only anterior teeth from a single medical center and uses the filling length as a surrogate for the working length; its clinical benefit remains to be validated in larger multicenter studies.
+\end{abstract}
+
+% \begin{keyword}
+% \tbd{keywords}
+% \end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+Root canal treatment is an important procedure for preserving the natural dentition, and correct determination of the working length is key to its success: extrusion of filling material beyond the apical foramen markedly increases the risk of subsequent tooth loss~\cite{Ng2011}, and an inadequate filling length is likewise a factor associated with poor retreatment prognosis~\cite{Sabeti2024}. In clinical practice, the working length is mostly determined during treatment with an electronic apex locator, supplemented by intraoperative periapical radiographs~\cite{Kaur2024}.
+
+Preoperative periapical radiographs are a routine examination before root canal treatment. If root length could be estimated from the image before treatment, it would help clinicians anticipate the range of the working length, select instrument lengths in advance, and identify anatomical variations early. However, measuring length on periapical radiographs faces two fundamental difficulties. First, clinically exported images often carry no pixel-to-millimeter scale, and different export settings cause the pixel scale to vary widely between images. Second, a periapical radiograph is a two-dimensional projection of a three-dimensional tooth; elongation or foreshortening caused by the projection angle and tooth inclination makes the ratio between image length and physical length differ from image to image.
+
+Deep learning has recently been widely applied to detection, segmentation and geometric measurement in dental radiographs; related studies are reviewed in Section~\ref{sec:related}. However, most studies involving length measurement assume a known pixel scale or rely on a physical calibration object, which is impractical for retrospective data in which only de-identified exported images are available.
+
+This study therefore proposes a calibration-free automated pipeline. A YOLO11n detector first crops the single target tooth from the full periapical radiograph; an nnU-Net segmentation model then produces the target-tooth mask, along whose principal axis the pixel length is measured; long-side normalization of the image then removes differences in export scale; and finally GPR incorporating age and sex converts the length to millimeters, from which a fixed safety offset is subtracted to follow the clinical principle of erring on the short side. Using the filling lengths of 77 root canal--treated anterior teeth as the reference standard, we evaluate the accuracy and clinical safety of this pipeline and analyze the contribution of image information relative to a tooth-position prior.
+
+% =====================================================================
+\section{Related Works}
+\label{sec:related}
+
+Deep learning has been widely applied to the automated interpretation of dental radiographs, covering tasks such as tooth detection and numbering and lesion detection and segmentation. Reviews indicate that convolutional neural networks can achieve detection performance on periapical and panoramic radiographs approaching or even exceeding that of expert readers~\cite{Aminoshariae2021,Fontenele2025}. For tooth segmentation, Nguyen et al.\ combined YOLO11 with a lightweight SAM to number and segment teeth on intraoral images, reaching a Dice score of up to 0.983~\cite{Nguyen2025}. For geometric measurement on periapical radiographs, Mao et al.\ localized implants with YOLO and combined this with image processing to automatically grade the severity of peri-implant bone loss~\cite{Mao2026}, and Lin et al.\ used a segmentation model together with a geometric algorithm to assess implant trajectories in edentulous regions, with a mean angular error of only 2.79$^\circ$~\cite{Lin2026}. These studies show that automated geometric measurement on periapical radiographs with single-stage detection/segmentation models is clinically feasible.
+
+Regarding working-length and tooth-length estimation, Saghiri et al.\ were the first to combine an artificial neural network with periapical image features to determine the position of the file tip relative to the apical foramen, achieving accuracies of 93\% on dry skulls and 96\% on cadavers, the latter exceeding the 76\% of endodontists~\cite{Saghiri2012a,Saghiri2012b}. More recently, Hsu et al.\ estimated tooth length on periapical radiographs by combining deep-learning segmentation with length conversion~\cite{Hsu2026}, which is the prior work closest to the present study.
+
+However, these length-related studies either determine the relative position of the instrument by classification rather than directly outputting a length in millimeters, or require a known pixel-to-millimeter scale and a physical reference object. For retrospectively collected clinical data in which only de-identified exported images are retained, the pixel scale is often missing and inconsistent across images, so millimeter-level length regression cannot be performed directly. Building on this, the present study proposes a calibration-free approach: long-side normalization of the image removes differences in export scale, GPR learns the mapping from normalized pixel length to the actual filling length, and a fixed safety offset implements the clinical principle of erring on the short side.
+
+% =====================================================================
+\section{Materials and Methods}
+\label{sec:methods}
+
+This study proposes a calibration-free pipeline for automatically estimating the root canal filling length. The overall architecture, shown in Figure~\ref{fig:pipeline}, consists of three stages: (A) dataset preparation, in which a YOLO11n detector extracts single target-tooth images from full periapical radiographs and the segmentation dataset and an independent length-evaluation dataset are built; (B) tooth segmentation, in which single-tooth images are size-standardized and passed directly to nnU-Net to predict the tooth mask, with no additional contrast enhancement in the main pipeline; and (C) filling-length estimation, in which the pixel length is measured along the long axis of the mask, normalized by the image long side to remove differences in export scale, converted to physical length by GPR incorporating age and sex, and reduced by a safety offset. Each image is processed independently; the parameters of all processing and measurement steps are fixed and are not jointly optimized with the segmentation network. The following subsections describe each stage in turn.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{pic/flowchart.png}
+\caption{Pipeline for automatic estimation of the root canal filling length. (A) Single-tooth extraction and dataset partitioning; (B) size standardization and nnU-Net segmentation; (C) long-axis measurement, long-side normalization and GPR length conversion.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Periapical Radiograph Dataset Collection and Annotation}
+\label{sec:data}
+
+Periapical radiographs were retrospectively collected from the Department of Dentistry, Linkou Chang Gung Memorial Hospital. All images are preoperative images acquired before treatment, and all were de-identified. The study protocol was approved by \tbd{IRB}, approval number \tbd{IRB No.}. The segmentation dataset was drawn from 179 full periapical radiographs in which none of the teeth had undergone root canal treatment. The single-tooth extraction procedure yielded 378 single-tooth images, of which 308 were annotated by three clinical dentists in Roboflow with polygon contours of a single class, \textit{tooth}, and used as development data for the segmentation model.
+
+\subsubsection*{A. Single-tooth extraction}
+Raw periapical radiographs usually contain multiple teeth, alveolar bone and surrounding structures; if fed directly into a segmentation network, the contours of adjacent teeth are easily confused with the target tooth. To restrict subsequent segmentation to a single target tooth, a tooth detector was first trained to localize each tooth on the full periapical radiograph and output a 2D bounding box; the image was then cropped to single-tooth images according to the bounding boxes, which serve as input to size standardization and segmentation, as shown in Figure~\ref{fig:pipeline}(A). The detector is Ultralytics YOLO11n with a single class, \textit{tooth}, initialized from the \texttt{yolo11n.pt} pretrained weights and trained on bounding-box annotations of the 179 full periapical radiographs. The 179 images were randomly split 8:2 with fixed seed 42 into 144 training and 35 validation images, and the weights with the best validation fitness were used as the cropping detector; the training settings are listed in Table~\ref{tab:hyper}.
+
+During cropping, each full image was inferred with a confidence threshold of 0.15, and two modes were used depending on whether the image had bounding-box annotations. For annotated images, the bounding box of each annotated tooth was matched against all detected boxes by intersection over union (IoU), and the detection with the highest IoU was taken as the match. If the maximum IoU was $\geq 0.3$, the detected box was used for cropping; conversely, if the maximum IoU was $<0.3$ or no tooth was detected in the image, the annotated box was used instead, ensuring that every annotated tooth had a corresponding single-tooth image and that no sample was lost due to detection failure. For unannotated images, all detected teeth were numbered from left to right by the horizontal coordinate of the box center and all were cropped. To prevent a tight bounding box from truncating the incisal edge or apex, the crop box was expanded outward by 1\% in both width and height and then clipped to the image boundary. Cropping also produced a log recording the crop pixel coordinates in the full image and, for each tooth, the matching IoU and whether the crop came from a detected or an annotated box, for manual quality control. Following this procedure, the 179 full periapical radiographs yielded 378 single-tooth images.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.55\columnwidth}
+\centering
+\includegraphics[height=4.2cm]{pic/crop_full.jpg}
+\caption{}
+\end{subfigure}
+\begin{subfigure}[b]{0.3\columnwidth}
+\centering
+\includegraphics[height=4.2cm]{pic/crop_single.jpg}
+\caption{}
+\end{subfigure}
+\caption{Single-tooth extraction: (a) full periapical radiograph; (b) cropped single-tooth image.}
+\label{fig:crop}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Characteristics of the length-evaluation dataset ($n = 77$).}
+\label{tab:cohort}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Characteristic & Category & Female & Male & Total \\
+ & & ($n=45$) & ($n=32$) & ($n=77$) \\
+\midrule
+\multirow{4}{*}{Tooth (FDI)} & Maxillary central incisor (11, 21) & 24 & 16 & 40 \\
+ & Maxillary lateral incisor (12, 22) & 12 & 9 & 21 \\
+ & Mandibular central incisor (31, 41) & 6 & 7 & 13 \\
+ & Mandibular lateral incisor (32, 42) & 3 & 0 & 3 \\
+\midrule
+Age (years) & Mean $\pm$ SD & 37.76 $\pm$ 15.62 & 44.78 $\pm$ 19.11 & 40.68 $\pm$ 17.39 \\
+\midrule
+\shortstack[l]{Filling length (mm)} & Mean $\pm$ SD & 20.88 $\pm$ 1.68 & 21.34 $\pm$ 1.99 & 21.07 $\pm$ 1.82 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsubsection*{B. Dataset partitioning}
+Of the 378 single-tooth images, 308 were selected for polygon annotation of the tooth contour as development data for the segmentation model, and were randomly split 8:2 with fixed seed 42 into a training set of 247 and a validation set of 61 images.
+
+\textit{Length-evaluation dataset.} To avoid information leakage between training and testing, the length-evaluation dataset was drawn from an independent cohort of cases different from the above 179 radiographs. After processing with the same detection and cropping procedure, a dentist manually selected the target tooth from the crops, yielding 77 single-tooth images. These 77 images have both tooth-contour annotations and clinician-recorded root canal filling lengths; they serve both as the independent test set for the segmentation model and as the sole data source for pixel-to-millimeter conversion. Their reference standard was likewise collected by clinical dentists and annotated with single-class \textit{tooth} polygons. The root canal filling length is the length of the filling material recorded by the clinician after treatment, in millimeters; the FDI tooth number, age and sex were also recorded. The length-evaluation dataset was never used for training, validation or hyperparameter selection of the segmentation model, and the pixel-to-millimeter conversion does not use the 308 images of the segmentation dataset; the two cohorts do not overlap. The length-evaluation dataset comprises 77 anterior teeth, 45 from women and 32 from men, with maxillary central incisors being the most common, at tooth positions 11 and 21. Ages ranged from 10 to 79 years; the mean age of men was 44.78 years, higher than the 37.76 years of women. The postoperative filling length was $21.07 \pm 1.82$\,mm, mostly within 19--23\,mm. The characteristics are summarized in Table~\ref{tab:cohort}.
+
+% 原Table 1 所在地
+
+\subsection{Tooth Segmentation}
+\label{sec:seg}
+
+The tooth segmentation stage, shown in Figure~\ref{fig:pipeline}(B), comprises size standardization and nnU-Net segmentation. This stage uses the 308-image segmentation dataset, of which 247 images form the training set and 61 the validation set, and the 77-image length-evaluation dataset; the former is used for training and validation of the segmentation model, and the latter only for inference. The cropped single-tooth images receive no additional contrast enhancement and go directly to size standardization. All images are processed with the same parameters, without differentiation between the training, validation and test phases. The effect of contrast enhancement on the pipeline is evaluated separately in a controlled experiment in Section~\ref{sec:results}.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.3\columnwidth}
+\centering
+\includegraphics[height=4cm]{pic/pre_original.jpg}
+\caption{}
+\end{subfigure}
+\begin{subfigure}[b]{0.3\columnwidth}
+\centering
+\includegraphics[height=4cm]{pic/pre_clahe.jpg}
+\caption{}
+\end{subfigure}
+\begin{subfigure}[b]{0.3\columnwidth}
+\centering
+\includegraphics[height=4cm]{pic/pre_tophat.jpg}
+\caption{}
+\end{subfigure}
+\caption{The three image variants compared in the preprocessing experiment: (a) original image; (b) CLAHE; (c) morphological top-hat.}
+\label{fig:preproc}
+\end{figure}
+
+\subsubsection*{A. Size standardization}
+Each cropped single-tooth image is padded with black borders of 10\% of the image height at the top and bottom, then resized with aspect-preserving letterboxing to $640\times640$, with the polygon annotation coordinates transformed accordingly. Compared with stretching directly to a fixed size, aspect-preserving resizing avoids geometric distortion of the root and provides spatially consistent segmentation input. The scaling factor of each image is recorded so that pixel lengths can later be mapped back to the original pixel space. The standardized image is the unified input for training and inference, and no further augmentation is applied at this step.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.25\columnwidth}
+\centering
+\includegraphics[height=3.5cm]{pic/std_crop.jpg}
+\caption{}
+\end{subfigure}
+\begin{subfigure}[b]{0.5\columnwidth}
+\centering
+\includegraphics[height=3.5cm]{pic/std_letterbox.jpg}
+\caption{}
+\end{subfigure}
+\caption{Size standardization: (a) cropped image; (b) top/bottom padding and letterboxing to $640\times640$.}
+\label{fig:letterbox}
+\end{figure}
+
+\subsubsection*{B. nnU-Net segmentation}
+Tooth segmentation uses the 2D configuration of nnU-Net v2; the network architecture is shown in Figure~\ref{fig:nnunet}. nnU-Net is not a single fixed network but an automated segmentation framework: it extracts a dataset fingerprint from the image size, resolution and intensity distribution, and accordingly determines the preprocessing, network depth, patch size, batch size and training schedule. The network itself is an encoder--decoder U-Net. In Figure~\ref{fig:nnunet}, each bar represents a set of feature maps; the number above the bar is the number of channels and the number to its left is the spatial size of that level. The encoder progressively downsamples to extract semantic features, reducing the spatial size while increasing the number of channels; the decoder progressively upsamples to restore spatial resolution, and skip connections copy the encoder features of the same level and concatenate them with the upsampled features, i.e., the white bars in Figure~\ref{fig:nnunet}, preserving edge detail at the apex and incisal edge. Because nnU-Net performs semantic segmentation, the masks of adjacent teeth would merge and individual teeth could not be distinguished. We therefore converted the annotations into three classes: background as 0, tooth interior as 1, and a boundary band extending 3 pixels inward from each tooth contour as 2, so that a separating band remains between adjacent teeth. The network is trained with deep supervision, and a final $1\times1$ convolution outputs per-pixel probabilities for the three classes at the input resolution. Training minimizes the sum of Dice and cross-entropy losses; mirroring augmentation is disabled to preserve the physiological orientation of the teeth, and the remaining augmentations follow the framework's default pipeline. nnU-Net was chosen because, among the six candidate segmentation models, it achieved the best mask quality and length-estimation error on the independent test set.
+
+Inference is performed only on the 77 images of the length-evaluation dataset, which were not involved in training, as shown in Figure~\ref{fig:pipeline}(B). Let $F_\Theta$ denote the segmentation network with parameters $\Theta$; for a standardized input image $R$ it outputs per-pixel class probabilities $M = F_\Theta(R)$, and taking the most probable class yields a three-class label map. For class 1, which represents the tooth interior, 8-connected components are extracted, and components smaller than 50 pixels are discarded as noise. Each remaining component is dilated outward by 3 pixels, constrained to the foreground formed by the union of classes 1 and 2, to restore the contour removed by the boundary band; the component is then treated as one tooth instance, and the mean foreground probability serves as the instance score. Only the largest connected component is retained as the target tooth to exclude segmentation fragments; its bounding box also serves as the predicted box when comparing with instance segmentation methods.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{pic/nnunet_arch.png}
+\caption{The 2D nnU-Net v2 architecture used in this study.}
+\label{fig:nnunet}
+\end{figure}
+
+\subsection{Root Canal Filling Length Estimation}
+\label{sec:length}
+
+The filling-length estimation stage, shown in Figure~\ref{fig:pipeline}(C), is performed only on the 77 test images of the length-evaluation dataset. It comprises, in order, pixel-length measurement along the long axis of the mask, spatial-resolution normalization, and conversion of the normalized length to physical length by GPR followed by subtraction of a safety offset.
+
+\subsubsection*{A. Long-axis measurement}
+Principal component analysis of the polygon vertices of the selected mask yields the centroid $\mathbf{c}$ and the unit vector $\mathbf{u}$ of the first principal axis. The vertices are projected onto the principal axis, and those with the minimum and maximum projections are taken as the two endpoints, the incisal end (A) and the apical end (B). The pixel length $L_{px}$ is computed by Eq.~(\ref{eq:lpx}) and multiplied by the scale recorded during preprocessing to map it back to the original pixel space. The orientation of A/B is determined by the FDI tooth number: maxillary crowns point downward and mandibular crowns upward. When no tooth number is available, the end whose mean width within 30\% of the length from that end is larger is taken as the crown.
+\begin{equation}
+\begin{aligned}
+L_{px} &= \lVert \mathbf{p}_B - \mathbf{p}_A \rVert,\\
+\mathbf{p}_{A,B} &= \mathbf{c} + \mathbf{u}\cdot \min_i / \max_i \bigl[(\mathbf{x}_i - \mathbf{c})\cdot \mathbf{u}\bigr]
+\end{aligned}
+\label{eq:lpx}
+\end{equation}
+
+\subsubsection*{B. Spatial-resolution normalization}
+Because the images come from export settings with different resolutions, the px/mm scale is inconsistent across images. Estimated on the 77 images with reference lengths, the overall coefficient of variation is 0.39, whereas within the same full-image size it is only 0.05--0.07. The pixel length is therefore normalized by Eq.~(\ref{eq:lnorm}) to an equivalent pixel length for a long side of 1200\,px, where $S$ is the number of pixels along the long side of the full image. This normalization uses only the image size and no millimeter reference value.
+\begin{equation}
+  L_{norm} = L_{px} \times 1200 / S
+  \label{eq:lnorm}
+\end{equation}
+
+\subsubsection*{C. GPR regression and safety offset}
+GPR is a nonparametric Bayesian regression model. Its model assumption is given in Eq.~(\ref{eq:gpr}), where $\mathbf{x}$ is the input feature vector and $\varepsilon$ is observation noise, and a Gaussian-process prior is placed on the latent function $f$, as in Eq.~(\ref{eq:gp}). We use the linear basis $h(\mathbf{x}) = [1, \mathbf{x}^\top]^\top$ as the mean function, so that the Gaussian process only needs to learn the residual beyond the linear trend. The covariance function is the squared exponential kernel in Eq.~(\ref{eq:kernel}), where $\sigma_L$ is the length scale and $\sigma_f$ is the signal standard deviation. Given the training data, the GPR predictive distribution has a closed form, and its posterior mean is used as the length estimate. Compared with neural networks, GPR requires no random initialization, and its hyperparameters can be estimated directly from the marginal likelihood, making it suitable for small-sample regression.
+\begin{align}
+  y &= f(\mathbf{x}) + \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, \sigma_n^2) \label{eq:gpr}\\
+  f(\mathbf{x}) &\sim \mathcal{GP}\bigl(h(\mathbf{x})^\top \boldsymbol{\beta},\, k(\mathbf{x}, \mathbf{x}')\bigr) \label{eq:gp}\\
+  k(\mathbf{x}, \mathbf{x}') &= \sigma_f^2 \exp\!\left(-\frac{\lVert \mathbf{x} - \mathbf{x}' \rVert^2}{2\sigma_L^2}\right) \label{eq:kernel}
+\end{align}
+
+The input feature vector $\mathbf{x}$ consists of $L_{norm}$, age and sex, with sex encoded as a binary variable, and the GPR model is trained with the clinician-recorded filling length as the target; a feedforward artificial neural network (ANN) serves as a comparison model. For clinical safety, following the principle of erring on the short side, the final estimate is the regression output minus a fixed offset of 0.5\,mm, as in Eq.~(\ref{eq:offset}).
+\begin{equation}
+  \hat{y} = f(\mathbf{x}) - 0.5~\text{mm}
+  \label{eq:offset}
+\end{equation}
+
+% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+This section describes the experimental setup used to evaluate the proposed pipeline for automatic estimation of the root canal filling length, including the hardware and software configuration, model training settings and hyperparameter choices to ensure reproducibility, and defines the evaluation protocol and performance metrics for tooth segmentation, length estimation and clinical safety.
+
+\subsection{Image Acquisition}
+\label{sec:acq}
+
+Periapical radiographs were acquired with a \tbd{manufacturer/model} dental X-ray unit at a tube voltage of \tbd{~} kVp, a tube current of \tbd{~} mA and an exposure time of \tbd{~} s. The image receptor was \tbd{sensor/PSP plate model}, using the \tbd{paralleling/bisecting-angle} technique. Images were exported via \tbd{imaging software} in \tbd{format}, with original resolutions ranging from \tbd{~} to \tbd{~} pixels.
+
+\subsection{Implementation and Training Details}
+\label{sec:impl}
+
+All experiments were conducted on a local workstation running 64-bit Microsoft Windows 11. The hardware comprised an AMD Ryzen 7 9700X processor with 8 cores at 3.80\,GHz, 32\,GB of memory, and an NVIDIA GeForce RTX 5070 Ti GPU with 16\,GB of VRAM for training and inference of deep-learning models. The software was implemented in Python 3.13.7, with PyTorch 2.14.1, CUDA 13.0 and cuDNN 9.20 as the deep-learning framework and GPU acceleration backend; Ultralytics 8.4.104 was used for training and inference of detection and segmentation models, and OpenCV 4.10.0 for image preprocessing, mask post-processing and geometric measurement. The detailed configuration is summarized in Table~\ref{tab:env}.
+
+\begin{table}[t]
+\centering
+\caption{Hardware and software configuration.}
+\label{tab:env}
+\small
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Component & Specification / Version \\
+\midrule
+Operating system & Microsoft Windows 11 \\
+GPU & NVIDIA GeForce RTX 5070 Ti \\
+CPU / Memory & AMD Ryzen 7 9700X (8 cores, 3.80 GHz) / 32 GB (5600 MT/s) \\
+Programming language & Python 3.13.7 \\
+Deep-learning framework & PyTorch 2.14.1 / CUDA 13.0 (cuDNN 9.20) \\
+Segmentation frameworks & nnU-Net v2 2.8.1 (segmentation) / Ultralytics 8.4.104 (detection and segmentation) \\
+Image processing & OpenCV 4.10.0.84 \\
+Numerical computing and statistics & MATLAB R2026a (Statistics and Machine Learning Toolbox, Deep Learning Toolbox) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The training hyperparameters are summarized in Table~\ref{tab:hyper}. The YOLO11n detector for single-tooth extraction was initialized from the \texttt{yolo11n.pt} pretrained weights and trained on the 179 full periapical radiographs for 150 epochs with an input size of 640, the AdamW optimizer, an initial learning rate of $1\times10^{-3}$ and a batch size of 8. Data augmentation included rotation of $\pm10^\circ$, translation of 0.1, scaling of 0.2, horizontal flipping with probability 0.5 and mosaic with probability 0.5; since the detection stage only localizes teeth and does not involve left--right interpretation, horizontal flipping was allowed. The segmentation model uses the 2D configuration of nnU-Net v2; dataset fingerprint extraction, preprocessing, network depth, patch size, batch size and training schedule were all determined automatically by the framework and were not further tuned. The optimizer and learning rate also follow the framework default, SGD, and the optimization objective is the sum of Dice and cross-entropy losses. The model was trained for 150 epochs, and the checkpoint with the best validation EMA pseudo-Dice was used as the final model. To keep the same training/validation split as the other segmentation models, the split described in Section~\ref{sec:data}-B was written to \texttt{splits\_final.json} as fold~0, and only that fold was trained. Among the comparison models, Mask2Former uses the Hugging Face Transformers 5.23.0 implementation initialized from \texttt{facebook/mask2former-swin-tiny-coco-instance} (Swin-T backbone); PointRend uses the official Detectron2 0.6 implementation (commit \texttt{247691a}) with an R50-FPN backbone; MedSAM is initialized from its officially released \texttt{medsam\_vit\_b.pth} (ViT-B); SAM2 uses \texttt{sam2.1\_hiera\_small.pt} (Hiera-Small, config \texttt{sam2.1\_hiera\_s.yaml}); and YOLO11n-seg uses \texttt{yolo11n-seg.pt} from Ultralytics 8.4.104. All five were fine-tuned on the same training/validation split and the same annotations as in this study, with all other hyperparameters at their official defaults.
+
+Pixel-to-millimeter conversion uses GPR with the long-side-normalized pixel length, age and sex as inputs, a squared exponential kernel and a linear basis mean function. The hyperparameters were estimated within each training fold by maximizing the log marginal likelihood, and the input features were standardized with the mean and standard deviation of the training fold before being applied to the test fold. Performance was evaluated by 5-fold cross-validation: with fixed seed 42, the 77 teeth were randomly divided into 5 folds of 15--16 teeth each, and all comparison settings were evaluated on the out-of-fold predictions of the same folds. GPR involves no random initialization and its results are deterministic for fixed folds, so it was run only once.
+
+The comparison experiments follow a single-variable design, with the input features fixed to long-side-normalized pixel length + age + sex. In the preprocessing comparison, with nnU-Net and GPR fixed, the unpreprocessed original images used in the main pipeline were compared with two common contrast enhancements: contrast limited adaptive histogram equalization (CLAHE), with a clip limit of 1.5 and an $8\times8$ tile grid; and morphological top-hat, which enhances bright structures with a white top-hat transform and suppresses dark background with a black top-hat transform, using a $31\times31$-pixel elliptical structuring element applied only to content regions with gray values above 10. Each of the three groups trained its own segmentation model with the same segmentation training settings and used the same folds. Because the preprocessing only changes pixel intensities and not geometry, all three groups reuse the same polygon annotations made on the CLAHE images, so that preprocessing is the only difference between groups. In the segmentation-model comparison, with the original images and GPR fixed, six segmentation models---Mask2Former, MedSAM, nnU-Net, PointRend, SAM2 and YOLO11n-seg---were compared; all six share the same training/validation split, the same polygon annotations, the same geometric measurement and the same cross-validation folds, so that the segmentation model is the only difference between groups. With the original images and nnU-Net fixed, GPR was compared with an ANN; because the ANN weights are randomly initialized, the ANN is reported as the mean over 10 repetitions. Ordinary least-squares linear regression with the same inputs serves as a baseline.
+
+\begin{table}[t]
+\centering
+\caption{Model training hyperparameters.}
+\label{tab:hyper}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.20\columnwidth}
+                                >{\raggedright\arraybackslash}p{0.27\columnwidth}
+                                >{\raggedright\arraybackslash}X@{}}
+\toprule
+Model & Parameter & Setting \\
+\midrule
+YOLO11n detector & Pretrained weights  & \texttt{yolo11n.pt} \\
+                 & Input size          & 640 \\
+                 & Epochs / batch size & 150 / 8 \\
+                 & Optimizer / initial LR & AdamW / $1\times10^{-3}$ \\
+\midrule
+nnU-Net v2 & Input size            & $640\times640$ (letterbox) \\
+           & Optimizer / initial LR & SGD (momentum 0.99) / $1\times10^{-2}$, poly decay (framework default) \\
+           & Batch size / patch size & Determined automatically by the framework \\
+           & Epochs                & 150 \\
+           & Data augmentation     & nnU-Net default pipeline, mirroring disabled \\
+\midrule
+GPR & Kernel / mean function    & Squared exponential / linear \\
+    & Hyperparameter estimation & Maximum log marginal likelihood in each training fold \\
+    & Validation                & 5-fold cross-validation, out-of-fold ($n=77$) \\
+    & Safety offset / tolerance & $-0.5$~mm / $\pm1.0$~mm \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Evaluation Protocol and Metrics}
+\label{sec:metrics}
+
+To quantitatively evaluate the proposed pipeline, we assessed three aspects: tooth segmentation, root canal filling length estimation and clinical safety. Segmentation performance was evaluated on the validation set and the independent test set; length-estimation and clinical-safety metrics were all computed from the out-of-fold predictions after subtraction of the 0.5\,mm offset.
+
+Let $y_i$ be the actual filling length of the $i$-th tooth, $\hat{y}_i$ the calibrated predicted length, and $n$ the number of test teeth. Length-estimation performance is evaluated by the MAE, RMSE, Pearson correlation coefficient ($R$) and $R^2$ in Eqs.~(\ref{eq:mae})--(\ref{eq:r2}), where $R^2$ is the square of $R$. Clinical safety is evaluated by the ideal rate in Eq.~(\ref{eq:ideal}) and the mean bias; the ideal rate is defined as the proportion of calibrated errors within $\pm1.0$\,mm. Segmentation performance is measured by the mean average precision (mAP) of boxes and masks, including mAP50 and mAP50--95. The per-image mask mAP50--95 on the independent test set was computed at the original image resolution from all predicted masks with confidence $\geq 0.001$, over IoU thresholds 0.50:0.05:0.95. The relationship between error and age was tested with Spearman correlation, and differences between sexes with the Wilcoxon rank-sum test.
+\begin{align}
+  \mathrm{MAE} &= \frac{1}{n}\sum_{i=1}^{n} \lvert \hat{y}_i - y_i \rvert \label{eq:mae}\\
+  \mathrm{RMSE} &= \sqrt{\frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2} \label{eq:rmse}\\
+  R &= \frac{\sum_{i=1}^{n} (\hat{y}_i - \bar{\hat{y}})(y_i - \bar{y})}
+           {\sqrt{\sum_{i=1}^{n} (\hat{y}_i - \bar{\hat{y}})^2}\,\sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}} \label{eq:r}\\
+  R^2 &= (R)^2 \label{eq:r2}\\
+  \text{Ideal rate} &= \frac{1}{n}\sum_{i=1}^{n} \mathbb{1}\bigl(\lvert \hat{y}_i - y_i \rvert \leq 1.0\bigr) \times 100\% \label{eq:ideal}
+\end{align}
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+This section evaluates the proposed pipeline from five perspectives. First, the detection performance of different detectors in the single-tooth extraction stage is compared to establish the reliability of the cropping stage. Second, the tooth segmentation performance of six segmentation models on the validation set and the independent test set is compared to justify the choice of nnU-Net. Next, with the input features and regression model fixed, the effect of the masks from each segmentation model on length estimation is compared, followed by a comparison with and without contrast enhancement. Finally, the effect of the input features on estimation performance is analyzed to select the final input setting, and the relationship of the estimation error with age and sex is examined.
+
+\subsection{Detection Performance for Single-Tooth Extraction}
+\label{sec:res-det}
+
+Table~\ref{tab:det} lists the single-tooth extraction performance of each detector on the 179 full periapical radiographs. Evaluation was performed on the 35 validation images not used for training, with a single class, \textit{tooth}, and a confidence threshold of 0.15. All models share the same bounding-box annotations and the same 144/35 training--validation split, so that the detector is the only variable between groups. The YOLO11n detector adopted in this study outperformed YOLOv8n and YOLO26n on all validation and test metrics except validation Precision, where it was slightly lower than YOLOv8n, and validation mAP50--95, where it was slightly lower than YOLO26n, at 0.859 versus 0.864. For cropping, however, Recall is the more critical metric: a missed detection directly leaves the tooth without a corresponding single-tooth image, whereas redundant boxes can be excluded by the IoU~$\geq 0.3$ matching mechanism and manual quality control. YOLO11n achieved the highest Recall and validation mAP50 of the three, as well as the best test-set metrics, and was therefore selected as the cropping detector.
+
+\begin{table*}[t]
+\centering
+\caption{Detection performance of different detectors for single-tooth extraction.}
+\label{tab:det}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Validation} & \multicolumn{3}{c}{Test} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+Detector & Precision & Recall & mAP@50 & mAP@50:95 & mAP@50:95 & mIoU & mDice \\
+\midrule
+    \textbf{YOLO11n (ours)} & \textbf{0.942} & \textbf{0.989} & \textbf{0.991} & \textbf{0.859} & \textbf{0.8313} & \textbf{0.8193} & \textbf{0.8643} \\
+YOLOv8n & 0.965 & 0.924 & 0.977 & 0.847 & 0.7951 & 0.7569 & 0.8139 \\
+YOLO26n & 0.899 & 0.924 & 0.971 & 0.864 & 0.7818 & 0.7804 & 0.8324 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Tooth Segmentation Performance and Model Selection}
+\label{sec:res-seg}
+
+Table~\ref{tab:seg} lists the tooth segmentation performance of the six segmentation models on the original images. On the validation set, the Box and Mask mAP50 of all models reached approximately 0.995 with very small differences, and the Mask mAP50--95 of nnU-Net was 0.7828. On the independent test set, which was not involved in training, nnU-Net achieved a per-image Mask mAP50--95 of 0.888, an IoU of 0.920 and a Dice of 0.957, the highest of the six models on all three metrics. The ranking on the validation set thus did not reflect generalization performance on the test set; we therefore based model selection on mask quality on the independent test set and adopted nnU-Net as the segmentation model of the main pipeline.
+
+\begin{table*}[t]
+\centering
+\caption{Tooth segmentation performance of different segmentation models.}
+\label{tab:seg}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Validation} & \multicolumn{3}{c}{Test} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Segmentation model & Mask mAP@50 & Mask mAP@50:95 & Mask mAP@50:95 & IoU & Dice \\
+\midrule
+Mask2Former & 0.994 & 0.8373 & 0.8793 & 0.9161 & 0.9551 \\
+MedSAM & 0.995 & 0.7478 & 0.7624 & 0.8438 & 0.9071 \\
+    \textbf{nnU-Net (ours)} & \textbf{0.995} & \textbf{0.7828} & \textbf{0.8877} & \textbf{0.9201} & \textbf{0.9569} \\
+PointRend & 0.995 & 0.7963 & 0.8852 & 0.9171 & 0.9549 \\
+SAM2 & 0.995 & 0.8026 & 0.8522 & 0.8995 & 0.9430 \\
+YOLO11n-seg & 0.995 & 0.7992 & 0.8671 & 0.9161 & 0.9551 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+
+\subsection{Scale Normalization and Root Canal Filling Length Estimation}
+\label{sec:res-len}
+
+Long-side normalization reduced the coefficient of variation of px/mm from 0.39 to 0.078 and increased the correlation between pixel length and actual length from $r = 0.073$ to 0.707; short-side normalization gave 0.083 and 0.689, slightly inferior to the long side. Table~\ref{tab:len-seg} compares the out-of-fold length-estimation performance of the six segmentation models on the original images, all with long-side-normalized pixel length + age + sex as input. The nnU-Net adopted in this study achieved a calibrated MAE of 0.986\,mm, RMSE of 1.256\,mm, $R^2$ of 0.570 and mean bias of $-0.408$\,mm, the best of the six on all four metrics, indicating the smallest short bias while maintaining the err-on-the-short-side principle; its ideal rate was 55.8\%. Mask2Former and PointRend ranked next, with MAEs of 1.027 and 1.038\,mm, respectively, followed by YOLO11n-seg at 1.040\,mm and SAM2 at 1.078\,mm; MedSAM performed worst, at 1.220\,mm.
+
+The effect of preprocessing is listed in Table~\ref{tab:len-pre}. With nnU-Net and GPR fixed, applying top-hat contrast enhancement before segmentation increased the MAE from 0.986\,mm to 1.021\,mm, and CLAHE increased it to 1.048\,mm; RMSE, $R$, $R^2$ and bias did not improve either, although the ideal rate rose to 59.7\% and 58.4\%, respectively. This indicates that additional contrast enhancement brought no benefit in overall error on this dataset, so the main pipeline uses the unpreprocessed original images. Figure~\ref{fig:results}(a) shows the scatter plot of calibrated predicted versus actual length.
+
+To compare the ability of different regression models to convert pixel length into physical length, we fixed the original images, nnU-Net segmentation and input features, used the same 5-fold cross-validation split, and compared five models---GPR, LSBoost, linear regression, ANN and SVR---with the results shown in Table~\ref{tab:len-reg}. GPR was best on all metrics, with an MAE of 0.986\,mm, RMSE of 1.256\,mm, $R^2$ of 0.570 and ideal rate of 55.8\%. The second-best LSBoost had an MAE of 1.098\,mm, 0.112\,mm higher than GPR; linear regression had an MAE of 1.118\,mm, and ANN and SVR had 1.151 and 1.153\,mm, respectively. The bias of all models was negative, reflecting that the 0.5\,mm safety offset shortens the estimates overall; GPR had the smallest absolute bias. GPR outperformed linear regression, suggesting that the relationship between the input features and the actual length cannot be fully described by a linear model; GPR also outperformed ANN, SVR and LSBoost, which may be related to its lower tendency to overfit with small samples.
+
+\begin{table}[t]
+\centering
+\caption{Root canal filling length estimation performance of different segmentation models.}
+\label{tab:len-seg}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Segmentation & MAE & RMSE & $R$ & $R^2$ & Bias & Ideal \\
+model & (mm) & (mm) & & & (mm) & rate (\%) \\
+\midrule
+Mask2Former & 1.027 & 1.303 & 0.736 & 0.542 & $-0.449$ & 61.0 \\
+MedSAM & 1.220 & 1.622 & 0.589 & 0.347 & $-0.547$ & 49.4 \\
+    \textbf{nnU-Net (ours)} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
+PointRend & 1.038 & 1.311 & 0.731 & 0.535 & $-0.432$ & 59.7 \\
+SAM2 & 1.078 & 1.492 & 0.647 & 0.419 & $-0.494$ & 55.8 \\
+YOLO11n-seg & 1.040 & 1.386 & 0.694 & 0.482 & $-0.464$ & 61.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Root canal filling length estimation performance with different preprocessing.}
+\label{tab:len-pre}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Preprocessing & MAE & RMSE & $R$ & $R^2$ & Bias & Ideal \\
+ & (mm) & (mm) & & & (mm) & rate (\%) \\
+\midrule
+    \textbf{Original (ours)} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
+Top-hat & 1.021 & 1.319 & 0.726 & 0.527 & $-0.439$ & 59.7 \\
+CLAHE & 1.048 & 1.302 & 0.733 & 0.537 & $-0.424$ & 58.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Root canal filling length estimation performance of different regression models.}
+\label{tab:len-reg}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Regression & MAE & RMSE & $R$ & $R^2$ & Bias & Ideal \\
+model & (mm) & (mm) & & & (mm) & rate (\%) \\
+\midrule
+    \textbf{GPR (ours)} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
+LSBoost & 1.098 & 1.380 & 0.738 & 0.545 & $-0.607$ & 50.6 \\
+Linear & 1.118 & 1.404 & 0.688 & 0.473 & $-0.496$ & 51.9 \\
+ANN & 1.151 & 1.434 & 0.672 & 0.451 & $-0.511$ & 51.9 \\
+SVR & 1.153 & 1.490 & 0.622 & 0.387 & $-0.434$ & 50.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\subsection{Contribution of Image Information and Error Analysis}
+\label{sec:res-input}
+
+Table~\ref{tab:input} compares the calibrated performance of different input settings with the original images, nnU-Net and GPR, from which the final input setting of this study was selected. The image-free tooth-position baseline and the crown-width scale had MAEs of 1.433 and 1.418\,mm and ideal rates of only 41.6\% and 40.3\%, respectively, indicating that tooth position or crown width alone cannot provide sufficient length information. Using the pixel length measured on the image as input, the unnormalized setting achieved an MAE of 1.170\,mm and an ideal rate of 49.4\%, whereas long-side normalization reduced the MAE to 1.061\,mm and raised the ideal rate to 57.1\%, showing that scale normalization itself yields a quantifiable improvement. On top of long-side normalization, adding age alone reduced the MAE to 1.005\,mm and raised the ideal rate to 59.7\%, and adding sex alone gave 1.057\,mm and 55.8\%. Including both age and sex yielded the lowest error, with an MAE of 0.986\,mm, RMSE of 1.256\,mm, $R$ of 0.755, $R^2$ of 0.570 and mean bias of $-0.408$\,mm, the best of all settings on these five metrics. Its ideal rate, however, was 55.8\%, slightly lower than the 59.7\% obtained with age alone, indicating that while this setting reduces the overall error, the proportion within $\pm1.0$\,mm does not increase accordingly. Because this study uses overall error as the primary criterion, the long-side-normalized pixel length together with age and sex was adopted as the final GPR input. Relative to the unnormalized pixel length alone, this setting reduced the MAE by 15.7\%, and relative to the image-free tooth-position baseline by 31.2\%, showing that even without any physical scale, the length information provided by the image makes a substantial contribution, and age and sex further explain individual differences in tooth size. The correlation between error and age was Spearman $\rho = 0.05$ with a $p$-value of 0.682, and the MAEs of women and men were 1.04 and 0.82\,mm, respectively, with a $p$-value of 0.262; neither reached statistical significance, as shown in Figure~\ref{fig:results}(c), indicating that after including age and sex, the residual error no longer varies systematically with age or sex.
+
+\begin{table*}[t]
+\centering
+\caption{Calibrated out-of-fold performance of different input settings.}
+\label{tab:input}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Input setting & MAE (mm) & RMSE (mm) & $R$ & $R^2$ & Bias (mm) & Ideal rate (\%) \\
+\midrule
+Tooth-position baseline (no image) & 1.433 & 1.770 & 0.341 & 0.116 & $-0.466$ & 41.6 \\
+Crown-width scale & 1.418 & 1.742 & 0.423 & 0.179 & $-0.528$ & 40.3 \\
+Unnormalized pixel length & 1.170 & 1.458 & 0.653 & 0.427 & $-0.480$ & 49.4 \\
+Long-side normalized & 1.061 & 1.323 & 0.738 & 0.545 & $-0.511$ & 57.1 \\
+Long-side normalized + age & 1.005 & 1.273 & 0.750 & 0.562 & $-0.430$ & 59.7 \\
+Long-side normalized + sex & 1.057 & 1.349 & 0.717 & 0.513 & $-0.482$ & 55.8 \\
+\textbf{Long-side normalized + age + sex (ours)} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{\columnwidth}
+\centering
+\includegraphics[width=0.75\columnwidth]{pic/scatter.png}
+\caption{}
+\label{fig:scatter}
+\end{subfigure}
+\begin{subfigure}[b]{\columnwidth}
+\centering
+\includegraphics[width=0.75\columnwidth]{pic/sorted.png}
+\caption{}
+\label{fig:sorted}
+\end{subfigure}
+\begin{subfigure}[b]{\columnwidth}
+\centering
+\includegraphics[width=0.75\columnwidth]{pic/error_age_sex.png}
+\caption{}
+\label{fig:error-age-sex}
+\end{subfigure}
+\caption{Calibrated out-of-fold predictions of the proposed pipeline: (a) scatter plot of predictions; (b) sorted-point plot; (c) error versus age and sex.}
+\label{fig:results}
+\end{figure}
+
+% =====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This study proposed a calibration-free automated pipeline that estimates the root canal filling length from preoperative periapical radiographs. Tooth masks are obtained by nnU-Net segmentation directly on the unpreprocessed original images; after principal-axis measurement and long-side normalization of the image, GPR incorporating age and sex converts the result to physical length, and a 0.5\,mm safety offset is subtracted.
+
+In the evaluation on 77 anterior teeth, the calibrated MAE was 0.986\,mm, RMSE 1.256\,mm, $R^2$ 0.570 and ideal rate 55.8\%, with an overall short bias of $-0.408$\,mm, consistent with the clinical principle of erring on the short side. Among the six segmentation models compared, nnU-Net was best in both mask quality and length-estimation error; among the input settings, using the long-side-normalized pixel length together with age and sex performed best, reducing the MAE by 31.2\% compared with the image-free tooth-position baseline, which shows that image information still contributes substantially without a physical scale. The Spearman correlation between the calibrated error and age was $\rho = 0.05$, $p = 0.682$, showing no significant correlation, and the MAEs of women and men were 1.04 and 0.82\,mm, respectively, $p = 0.262$, showing no significant difference, indicating that after including age and sex, the residual error no longer varies systematically with age or sex. Limitations of this study include the limited sample size, the inclusion of anterior teeth from a single medical center only, the use of filling length as a surrogate for working length, and the inability of a 2D projection to fully reflect the actual length of curved root canals. Future work will extend the range of tooth positions and the sample size, include multicenter data, and explore combining acquisition parameters or lightweight calibration information to further improve accuracy, moving toward application as a clinical preoperative assessment aid.
+
+% =====================================================================
+\section*{Acknowledgments}
+% \tbd{Acknowledgments}
+
+
+
+\bibliography{mybibfile}
+
+
 \end{document}
