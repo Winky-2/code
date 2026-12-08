@@ -1,5 +1,5 @@
-function C1x_modelCompare_v1()
-%% C1x_modelCompare_v1.m
+function C1x_modelCompare_v2()
+%% C1x_modelCompare_v2.m
 % ============================================================
 % 以 C1_pixelToMmPredictor_v6 為底，把「模型」變成一個參數。
 % 一次 run 會用「完全同一組摺、同一組種子、同一組標準化」
@@ -17,13 +17,13 @@ function C1x_modelCompare_v1()
 
     %% ---------------- 輸入設定區（與 C1 v6 相同）----------------
     METHOD   = 'mask幾何_長邊正規化';   % 'mask幾何_長邊正規化' | '冠寬比例尺'
-    filename = ['根管填充物像素長度_已配對_11n_noCLAHE_reMask_' METHOD '.xlsx'];
+    filename = ['根管填充物像素長度_已配對_nnunet_' METHOD '.xlsx'];
 
     FOLD_COLUMN  = '折數fold';
 
     %% ---------------- 特徵設定區 ----------------
     USE_AGE = true;
-    USE_SEX = false;
+    USE_SEX = true;
     AGE_COLUMN = '年齡';
     SEX_COLUMN = '性別';
 
@@ -173,36 +173,45 @@ function C1x_modelCompare_v1()
     end
 
     %% --- 5. 對照總表 ---
+    % 六項指標：MAE / RMSE / Bias 用「校正後」(減 offset)，R / R² 不受 offset 影響
+    % 每項都是 N_REPEATS 次重複的 mean 與 SD
     base = Mall.(BASELINE_MODEL).offMae;      % 逐重複配對比較
-    rows = cell(nM,1);
-    offMae_m = nan(nM,1); offMae_s = nan(nM,1);
-    mae_m = nan(nM,1); rmse_m = nan(nM,1); bias_m = nan(nM,1);
-    r_m = nan(nM,1); r2_m = nan(nM,1); ideal_m = nan(nM,1);
+    METRIC_HDR = {'MAE (mm)','RMSE (mm)','R','R²','Bias (mm)','理想比率(%)'};
+    METRIC_DIG = [3 3 3 3 3 1];
+    rows = cell(nM,1); usedFeat = cell(nM,1);
+    Mmean = nan(nM,6); Msd = nan(nM,6); Mtxt = strings(nM,6);
     dmae_m = nan(nM,1); dmae_s = nan(nM,1); spread = nan(nM,1);
-    usedFeat = cell(nM,1);
     for i = 1:nM
         m = MODEL_LIST{i}; S = Mall.(m);
         rows{i}     = modelLabel(m);
-        offMae_m(i) = mean(S.offMae,'omitnan');  offMae_s(i) = std(S.offMae,'omitnan');
-        mae_m(i)    = mean(S.mae,'omitnan');     rmse_m(i)   = mean(S.rmse,'omitnan');
-        bias_m(i)   = mean(S.offBias,'omitnan');
-        r_m(i)      = mean(S.r,'omitnan');       r2_m(i)     = mean(S.r2,'omitnan');
-        ideal_m(i)  = mean(S.ideal,'omitnan');
-        d = S.offMae - base;
-        dmae_m(i)   = mean(d,'omitnan');         dmae_s(i)   = std(d,'omitnan');
-        spread(i)   = S.foldSpread;
         usedFeat{i} = usesFeatures(m, featDesc);
+        V = {S.offMae, S.offRmse, S.r, S.r2, S.offBias, S.ideal};
+        for j = 1:6
+            Mmean(i,j) = round(mean(V{j},'omitnan'), METRIC_DIG(j));
+            Msd(i,j)   = round(std(V{j},'omitnan'),  METRIC_DIG(j));
+            Mtxt(i,j)  = fmtMS(Mmean(i,j), Msd(i,j), METRIC_DIG(j));
+        end
+        d = S.offMae - base;
+        dmae_m(i) = mean(d,'omitnan'); dmae_s(i) = std(d,'omitnan');
+        spread(i) = S.foldSpread;
     end
 
-    CompareTable = table(string(MODEL_LIST(:)), string(rows), string(usedFeat), ...
-        round(offMae_m,3), round(offMae_s,3), round(mae_m,3), round(rmse_m,3), ...
-        round(bias_m,3), round(r_m,3), round(r2_m,3), round(ideal_m,1), ...
-        round(dmae_m,3), round(dmae_s,3), round(spread,3), ...
-        'VariableNames', {'模型','說明','用到的特徵', ...
-        '校正後MAE_mm','校正後MAE_SD','未校正MAE_mm','未校正RMSE_mm', ...
-        '校正後Bias_mm','R_Pearson','R_Square','理想比率_pct', ...
-        ['ΔMAE_vs_' BASELINE_MODEL], 'ΔMAE_SD', '摺間MAE_SD'});
-    CompareTable = sortrows(CompareTable, '校正後MAE_mm');
+    % 數值版（每項 mean 與 SD 分兩欄，方便再運算/畫圖）
+    numHdr = reshape([METRIC_HDR; strcat(METRIC_HDR, '_SD')], 1, []);
+    numVal = reshape(permute(cat(3, Mmean, Msd), [1 3 2]), nM, []);
+    CompareTable = [ ...
+        table(string(MODEL_LIST(:)), string(rows), string(usedFeat), ...
+              'VariableNames', {'模型','說明','用到的特徵'}), ...
+        array2table(numVal, 'VariableNames', numHdr), ...
+        table(round(dmae_m,3), round(dmae_s,3), round(spread,3), ...
+              'VariableNames', {['ΔMAE_vs_' BASELINE_MODEL], 'ΔMAE_SD', '摺間MAE_SD'})];
+    [~, ord] = sort(Mmean(:,1));               % 依校正後 MAE 排序（NaN 排最後）
+    CompareTable = CompareTable(ord,:);
+
+    % 論文表格版（mean ± SD 字串，欄名即最終表頭）
+    PaperTable = [table(string(rows), 'VariableNames', {'模型'}), ...
+                  array2table(Mtxt, 'VariableNames', METRIC_HDR)];
+    PaperTable = PaperTable(ord,:);
 
     %% --- 6. 逐筆預測（每個模型取各自的代表性重複）---
     Per = table(ids, X, Y, foldId, 'VariableNames', ...
@@ -219,20 +228,21 @@ function C1x_modelCompare_v1()
     SettingsTable = table( ...
         ["量測方法";"輸入特徵";"n";"摺數";"重複次數";"offset_mm";"理想容忍_mm";"基準模型";"腳本"], ...
         [string(METHOD); string(featDesc); string(n); string(K); string(N_REPEATS); ...
-         string(OFFSET_MM); string(IDEAL_TOLERANCE_MM); string(BASELINE_MODEL); "C1x_v1"], ...
+         string(OFFSET_MM); string(IDEAL_TOLERANCE_MM); string(BASELINE_MODEL); "C1x_v2"], ...
         'VariableNames', {'項目','值'});
 
     %% --- 7. 匯出 ---
     outName = sprintf('模型對照_kfold_%s%s.xlsx', METHOD, FEAT_TAG);
     if isfile(outName), delete(outName); end
+    writetable(PaperTable,    outName, 'Sheet', '論文表格');
     writetable(CompareTable,  outName, 'Sheet', '模型對照總表');
     writetable(Per,           outName, 'Sheet', '逐筆預測');
     writetable(SettingsTable, outName, 'Sheet', '設定');
 
     fprintf('\n已匯出：%s\n\n', outName);
-    disp('=== 模型對照（依校正後 MAE 排序）===');
-    disp(CompareTable(:, {'模型','校正後MAE_mm','校正後MAE_SD', ...
-        ['ΔMAE_vs_' BASELINE_MODEL],'ΔMAE_SD','R_Square','理想比率_pct'}));
+    fprintf('=== 各模型指標（mean ± SD，%d 次重複；依校正後 MAE 排序）===\n', N_REPEATS);
+    disp(PaperTable);
+    disp(CompareTable(:, {'模型', ['ΔMAE_vs_' BASELINE_MODEL], 'ΔMAE_SD', '摺間MAE_SD'}));
     fprintf(['判讀：ΔMAE 為負才代表贏過 %s；若 |ΔMAE| 小於 ΔMAE_SD，\n' ...
              '      這個差距就落在重複間的雜訊裡，不要當成實質改善。\n'], BASELINE_MODEL);
 end
@@ -355,6 +365,15 @@ function S = accumMetrics(S, r, Yp, Y, offset, tol)
     S.offRmse(r) = sqrt(mean(offRes.^2));
     S.offBias(r) = mean(offRes);
     S.ideal(r)   = mean(abs(offRes) <= tol) * 100;
+end
+
+function s = fmtMS(mu, sd, dig)
+% mean ± SD 字串；常數均值的 R/R² 為 NaN → 顯示 —
+    if isnan(mu)
+        s = "—";
+    else
+        s = string(sprintf('%.*f ± %.*f', dig, mu, dig, sd));
+    end
 end
 
 function tag = featTag(useAge, useSex)
