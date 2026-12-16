@@ -78,10 +78,6 @@
 \address[add1]{Department of Electronic Engineering, Feng Chia University, Taichung, Taiwan 407102}
 \address[add2]{Department of Information Management, National United University, Miaoli, Taiwan 36063}
 
-
-\begin{frontmatter}
-\title{Root Apex Localization and Root Length Prediction: Application to Preoperative Assessment of Root Canal Treatment}
-
   %   \author[add1,add2]{Yueh-Chi Tsai}
   %     \ead{vxv7315@gmail.com}
   %     \author[add3]{Tsung-Yi Chen}
@@ -152,7 +148,7 @@ Preoperative periapical radiographs are a routine examination before root canal 
 
 Deep learning has recently been widely applied to detection, segmentation and geometric measurement in dental radiographs; related studies are reviewed in Section~\ref{sec:related}. However, most studies involving length measurement assume a known pixel scale or rely on a physical calibration object, which is difficult to apply to retrospective data in which only de-identified exported images are available.
 
-This study therefore proposes a calibration-free automated pipeline: a YOLO11n detector first crops the single target tooth from the full periapical radiograph; an nnU-Net segmentation model then produces the target-tooth mask, along whose principal axis the pixel length is measured; long-side normalization of the image then removes differences in export scale; and finally GPR incorporating age and sex converts the length to millimeters, from which a fixed safety offset is subtracted to follow the clinical principle of erring on the short side. Using the filling lengths of 77 root canal--treated anterior teeth as the reference standard, this study evaluates the accuracy and clinical safety of the pipeline and analyzes the contribution of image information relative to a tooth-position prior.
+This study therefore proposes a calibration-free automated pipeline: a YOLO11n detector~\cite{Khanam2024} first crops the single target tooth from the full periapical radiograph; an nnU-Net segmentation model then produces the target-tooth mask, along whose principal axis the pixel length is measured; long-side normalization of the image then removes differences in export scale; and finally GPR incorporating age and sex converts the length to millimeters, from which a fixed safety offset is subtracted to follow the clinical principle of erring on the short side. Using the filling lengths of 77 root canal--treated anterior teeth as the reference standard, this study evaluates the accuracy and clinical safety of the pipeline and analyzes the contribution of image information relative to a tooth-position prior.
 
 In summary, the contributions of this study are threefold:
 \begin{enumerate}[leftmargin=*]
@@ -175,7 +171,7 @@ Tooth segmentation is a prerequisite for geometric measurement. Common architect
 
 \subsection{Geometric and Length Measurement on Periapical Radiographs}
 
-For automated geometric measurement on periapical radiographs, Mao et al.\ localized implants with YOLOv8 and combined image processing with an alveolar crest localization algorithm to automatically grade the severity of peri-implant bone loss, achieving a detection precision of 98.1\% and a classification accuracy of 95.8\% on 780 images with 1210 implants~\cite{Mao2026}. Lin et al.\ used a segmentation model with the GeoPath geometric algorithm to assess implant pathways in edentulous regions, achieving a precision of 96.73\% and a mean angular error of only 2.79$^\circ$ on 1200 images~\cite{Lin2026}. Tsoromokos et al.\ used a convolutional neural network to identify the cemento-enamel junction, alveolar crest and root apex on periapical radiographs and estimate the percentage of alveolar bone loss, with an intraclass correlation coefficient of 0.601 against manual annotation~\cite{Tsoromokos2022}. These studies show that automated geometric measurement on periapical radiographs with single-stage detection or segmentation models is clinically feasible. However, their outputs are severity grades or angles, and none involves conversion of absolute length to millimeters.
+For automated geometric measurement on periapical radiographs, Mao et al.\ localized implants with YOLOv8~\cite{Terven2023} and combined image processing with an alveolar crest localization algorithm to automatically grade the severity of peri-implant bone loss, achieving a detection precision of 98.1\% and a classification accuracy of 95.8\% on 780 images with 1210 implants~\cite{Mao2026}. Lin et al.\ used a segmentation model with the GeoPath geometric algorithm to assess implant pathways in edentulous regions, achieving a precision of 96.73\% and a mean angular error of only 2.79$^\circ$ on 1200 images~\cite{Lin2026}. Tsoromokos et al.\ used a convolutional neural network to identify the cemento-enamel junction, alveolar crest and root apex on periapical radiographs and estimate the percentage of alveolar bone loss, with an intraclass correlation coefficient of 0.601 against manual annotation~\cite{Tsoromokos2022}. These studies show that automated geometric measurement on periapical radiographs with single-stage detection or segmentation models is clinically feasible. However, their outputs are severity grades or angles, and none involves conversion of absolute length to millimeters.
 
 For working-length and tooth-length estimation, Saghiri et al.\ were the first to combine an artificial neural network with periapical image features to determine the position of the file tip relative to the apical foramen, achieving an accuracy of 93\% on 50 single-rooted teeth in dry skulls~\cite{Saghiri2012a}. They subsequently achieved 96\% on 50 single-rooted teeth in a cadaver model, outperforming the 76\% of endodontists~\cite{Saghiri2012b}. More recently, Hsu et al.\ performed multitask detection on periapical radiographs with YOLO11 and quantified the root canal filling length and filling ratio with pixel accumulation and landmark localization algorithms, classifying the filling length as adequate or inadequate, with an overall mAP50 of 99.6\% and intraclass correlation coefficients above 0.96 for all tasks~\cite{Hsu2026}; this is the prior work closest to the present study.
 
@@ -186,23 +182,20 @@ For working-length and tooth-length estimation, Saghiri et al.\ were the first t
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}
-                                >{\raggedright\arraybackslash}p{0.11\textwidth}
-                                >{\raggedright\arraybackslash}X
-                                >{\raggedright\arraybackslash}X
-                                >{\raggedright\arraybackslash}p{0.12\textwidth}
-                                >{\raggedright\arraybackslash}X
-                                >{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=0.80\hsize}X
+                                >{\raggedright\arraybackslash\hsize=1.10\hsize}X
+                                >{\raggedright\arraybackslash\hsize=1.15\hsize}X
+                                >{\raggedright\arraybackslash\hsize=1.00\hsize}X
+                                >{\raggedright\arraybackslash\hsize=0.95\hsize}X@{}}
 \toprule
-Study & Image type & Task & Method & Data size & Main performance & Output \\
+Study & Task & Method & Data size & Main performance \\
 \midrule
-Saghiri 2012~\cite{Saghiri2012a} & Periapical radiograph (dry skull) & Position of the file tip relative to the apical foramen & Image features + ANN & 50 single-rooted teeth & Accuracy 93\% & Three relative positions \\
-Saghiri 2012~\cite{Saghiri2012b} & Periapical radiograph (cadaver) & Same as above & Image features + ANN & 50 single-rooted teeth & Accuracy 96\% & Three relative positions \\
-Mao 2026~\cite{Mao2026} & Periapical radiograph & Grading of peri-implant bone loss severity & YOLOv8 + image processing + alveolar crest localization & 780 images / 1210 implants & Detection precision 98.1\%, classification accuracy 95.8\% & Severity grade \\
-Lin 2026~\cite{Lin2026} & Periapical radiograph & Implant pathway assessment & Segmentation model + GeoPath geometric algorithm & 1200 images & Precision 96.73\%, mean angular error 2.79$^\circ$ & Angle \\
-Tsoromokos 2022~\cite{Tsoromokos2022} & Periapical radiograph & Estimation of alveolar bone loss percentage & CNN identifying CEJ, alveolar crest and apex & 54 subjects / 1546 proximal sites & ICC 0.601 with manual annotation & Percentage \\
-Hsu 2026~\cite{Hsu2026} & Periapical radiograph & Multitask detection and root canal filling assessment & YOLO11 + pixel accumulation and landmark localization & 1060 patients, 160 images for independent testing & mAP50 99.6\%, ICC $>$ 0.96 & Adequate or inadequate filling, filling ratio \\
-\textbf{This study} & \textbf{Periapical radiograph} & \textbf{Preoperative root canal filling length estimation} & \textbf{YOLO11n + nnU-Net + long-side normalization + GPR} & \textbf{308 images + 77 anterior teeth} & \textbf{MAE 0.986 mm} & \textbf{Length in millimeters} \\
+Saghiri 2012~\cite{Saghiri2012b} & Same as above & Image features + ANN & 50 single-rooted teeth & Accuracy 96\% \\
+Mao 2026~\cite{Mao2026} & Grading of peri-implant bone loss severity & YOLOv8 + image processing + alveolar crest localization & 780 images / 1210 implants & Detection precision 98.1\%, classification accuracy 95.8\% \\
+Lin 2026~\cite{Lin2026} & Implant pathway assessment & Segmentation model + GeoPath geometric algorithm & 1200 images & Precision 96.73\%, mean angular error 2.79$^\circ$ \\
+Tsoromokos 2022~\cite{Tsoromokos2022} & Estimation of alveolar bone loss percentage & CNN identifying CEJ, alveolar crest and apex & 54 subjects / 1546 proximal sites & ICC 0.601 with manual annotation \\
+Hsu 2026~\cite{Hsu2026} & Multitask detection and root canal filling assessment & YOLO11 + pixel accumulation and landmark localization & 1060 patients, 160 images for independent testing & mAP50 99.6\%, ICC $>$ 0.96 \\
+\textbf{This study} & \textbf{Preoperative root canal filling length estimation} & \textbf{YOLO11n + nnU-Net + long-side normalization + GPR} & \textbf{308 images + 77 anterior teeth} & \textbf{MAE 0.986 mm} \\
 \bottomrule
 \end{tabularx}
 
@@ -257,7 +250,32 @@ Age (years) & Mean $\pm$ SD & 37.76 $\pm$ 15.62 & 44.78 $\pm$ 19.11 & 40.68 $\pm
 \subsection{Single-Tooth Extraction}
 \label{sec:crop}
 
-Raw periapical radiographs usually contain multiple teeth, alveolar bone and surrounding structures; if fed directly into a segmentation network, the contours of adjacent teeth are easily confused with the target tooth. To restrict subsequent segmentation to a single target tooth, a tooth detector was first trained to localize each tooth on the full periapical radiograph and output a 2D bounding box; the image was then cropped to single-tooth images according to the bounding boxes, which serve as input to size standardization and segmentation, as shown in Figure~\ref{fig:pipeline}(A). The detector adopts the single-stage architecture of the YOLO family~\cite{Redmon2016,Terven2023}, implemented as YOLO11n in Ultralytics 8.4.104 with a single class, \textit{tooth}, initialized from the \texttt{yolo11n.pt} pretrained weights and trained on the tooth bounding-box annotations of the 179 full periapical radiographs; the weights with the best validation fitness were used as the cropping detector, and the training settings are listed in Table~\ref{tab:hyper}. During cropping, each full image was inferred with a confidence threshold of 0.15, and two modes were used depending on whether the image had bounding-box annotations. For annotated images, the bounding box of each annotated tooth was matched against all detected boxes by intersection over union (IoU), and the detection with the highest IoU was taken as the match; if the maximum IoU was $\geq 0.3$, the detected box was used for cropping. Conversely, if the maximum IoU was $<0.3$ or no tooth was detected in the image, the annotated box was used instead, ensuring that every annotated tooth had a corresponding single-tooth image and that no sample was lost due to detection failure. For unannotated images, all detected teeth were numbered from left to right by the horizontal coordinate of the box center and all were cropped. To prevent a tight bounding box from truncating the incisal edge or apex, the crop box was expanded outward by 1\% in both width and height and then clipped to the image boundary. Cropping also produced a log recording the crop pixel coordinates in the full image and, for each tooth, the matching IoU and whether the crop came from a detected or an annotated box, for manual quality control. Following this procedure, the 179 full periapical radiographs yielded 378 single-tooth images.
+Raw periapical radiographs usually contain multiple teeth, alveolar bone and surrounding structures; if fed directly into a segmentation network, the contours of adjacent teeth are easily confused with the target tooth. To restrict subsequent segmentation to a single target tooth, a tooth detector was first trained to localize each tooth on the full periapical radiograph and output a 2D bounding box; the image was then cropped to single-tooth images according to the bounding boxes, which serve as input to size standardization and segmentation, as shown in Figure~\ref{fig:pipeline}(A). The detector adopts the single-stage architecture of the YOLO family~\cite{Redmon2016,Terven2023}, implemented as YOLO11n~\cite{Khanam2024} in Ultralytics 8.4.104 with a single class, \textit{tooth}, initialized from the \texttt{yolo11n.pt} pretrained weights and trained on the tooth bounding-box annotations of the 179 full periapical radiographs; the weights with the best validation fitness were used as the cropping detector, and the training settings are listed in Table~\ref{tab:hyper}. During cropping, each full image was inferred with a confidence threshold of 0.15, and two modes were used depending on whether the image had bounding-box annotations. For annotated images, the bounding box $b_g$ of each annotated tooth was matched against the set of detected boxes $\mathcal{D}$ by the intersection over union (IoU) in Eq.~(\ref{eq:iou}), where $\lvert\cdot\rvert$ denotes box area.
+\begin{equation}
+  \mathrm{IoU}(b_g, b_d) = \frac{\lvert b_g \cap b_d \rvert}{\lvert b_g \cup b_d \rvert}
+  \label{eq:iou}
+\end{equation}
+The detection with the highest IoU was taken as the match, and the crop box $b_{\mathrm{crop}}$ was chosen by Eq.~(\ref{eq:match}): if the maximum IoU was $\geq 0.3$, the detected box was used for cropping; if the maximum IoU was $<0.3$ or no tooth was detected in the image ($\mathcal{D}=\emptyset$), the annotated box was used instead, ensuring that every annotated tooth had a corresponding single-tooth image and that no sample was lost due to detection failure.
+\begin{equation}
+\begin{aligned}
+  d^{*} &= \arg\max_{b_d \in \mathcal{D}} \mathrm{IoU}(b_g, b_d),\\
+  b_{\mathrm{crop}} &=
+  \begin{cases}
+    d^{*}, & \mathcal{D}\neq\emptyset \text{ and } \mathrm{IoU}(b_g, d^{*}) \geq 0.3,\\
+    b_g,   & \text{otherwise}
+  \end{cases}
+\end{aligned}
+\label{eq:match}
+\end{equation}
+For unannotated images, all detected teeth were numbered from left to right by the horizontal coordinate of the box center and all were cropped. To prevent a tight bounding box from truncating the incisal edge or apex, each side of the crop box $(x_0, y_0, x_1, y_1)$, with width $w$ and height $h$, was expanded outward by 1\% of the box width or height and then clipped to the image of width $W_I$ and height $H_I$, as in Eq.~(\ref{eq:expand}), where $\max$ and $\min$ are taken element-wise.
+\begin{equation}
+\begin{aligned}
+  (x_0', y_0') &= \max\bigl((0, 0),\, (x_0 - 0.01w,\; y_0 - 0.01h)\bigr),\\
+  (x_1', y_1') &= \min\bigl((W_I, H_I),\, (x_1 + 0.01w,\; y_1 + 0.01h)\bigr)
+\end{aligned}
+\label{eq:expand}
+\end{equation}
+Cropping also produced a log recording the crop pixel coordinates in the full image and, for each tooth, the matching IoU and whether the crop came from a detected or an annotated box, for manual quality control. Following this procedure, the 179 full periapical radiographs yielded 378 single-tooth images.
 
 \begin{figure}[t]
 \centering
@@ -281,7 +299,15 @@ Raw periapical radiographs usually contain multiple teeth, alveolar bone and sur
 The tooth segmentation stage, shown in Figure~\ref{fig:pipeline}(B), comprises size standardization and nnU-Net segmentation. This stage uses the 308-image segmentation dataset, of which 247 images form the training set and 61 the validation set, and the 77-image length-evaluation dataset; the former is used for training and validation of the segmentation model, and the latter only for inference. All images are processed with the same parameters, without differentiation between the training, validation and test phases.
 
 \subsubsection*{A. Size standardization}
-Each cropped single-tooth image is padded with black borders of 10\% of the image height at the top and bottom, then resized with aspect-preserving letterboxing to $640\times640$, with the polygon annotation coordinates transformed accordingly. Compared with stretching directly to a fixed size, aspect-preserving resizing avoids geometric distortion of the root and provides spatially consistent segmentation input. The scaling factor of each image is recorded so that pixel lengths can later be mapped back to the original pixel space. The standardized image is the unified input for training and inference, and no further augmentation is applied at this step.
+Each cropped single-tooth image of width $W$ and height $H$ is padded with black borders of 10\% of the image height at the top and bottom, then resized with aspect-preserving letterboxing to $640\times640$, with the polygon annotation coordinates transformed accordingly. The padding $p$, the scaling factor $s$ and the mapping of a point $(x, y)$ in the cropped image to $(X, Y)$ in the standardized image are given in Eq.~(\ref{eq:letterbox}), where $o_x$ and $o_y$ are the left and top offsets that center the resized image on the $640\times640$ canvas.
+\begin{equation}
+\begin{aligned}
+  p &= \operatorname{round}(0.1H), \qquad s = \frac{640}{\max(W,\, H + 2p)},\\
+  X &= s\,x + o_x, \qquad Y = s\,(y + p) + o_y
+\end{aligned}
+\label{eq:letterbox}
+\end{equation}
+Compared with stretching directly to a fixed size, aspect-preserving resizing avoids geometric distortion of the root and provides spatially consistent segmentation input. The scaling factor of each image is recorded so that pixel lengths can later be mapped back to the original pixel space. The standardized image is the unified input for training and inference, and no further augmentation is applied at this step.
 
 \begin{figure}[t]
 \centering
@@ -300,7 +326,29 @@ Each cropped single-tooth image is padded with black borders of 10\% of the imag
 \end{figure}
 
 \subsubsection*{B. nnU-Net segmentation}
-Tooth segmentation uses the 2D configuration of nnU-Net v2~\cite{Isensee2021}; the network architecture is shown in Figure~\ref{fig:nnunet}. nnU-Net is not a single fixed network but an automated segmentation framework: it extracts a dataset fingerprint from the image size, resolution and intensity distribution of the dataset, and accordingly determines the preprocessing, network depth, patch size, batch size and training schedule. The network itself is an encoder--decoder U-Net~\cite{Ronneberger2015}. In Figure~\ref{fig:nnunet}, each bar represents a set of feature maps; the number above the bar is the number of channels and the number to its left is the spatial size of that level. The encoder progressively downsamples to extract semantic features, reducing the spatial size while increasing the number of channels; the decoder progressively upsamples to restore spatial resolution, and skip connections copy the encoder features of the same level and concatenate them with the upsampled features, i.e., the white bars in Figure~\ref{fig:nnunet}, preserving edge detail at the apex and incisal edge. Because nnU-Net performs semantic segmentation, the masks of adjacent teeth would merge and individual teeth could not be distinguished. We therefore converted the annotations into three classes: background as 0, tooth interior as 1, and a boundary band extending 3 pixels inward from each tooth contour as 2, so that a separating band remains between adjacent teeth. The network is trained with deep supervision, and a final $1\times1$ convolution outputs per-pixel probabilities for the three classes at the input resolution. Training minimizes the sum of Dice and cross-entropy losses; mirroring augmentation is disabled to preserve the physiological orientation of the teeth, and the remaining augmentations follow the framework's default pipeline. nnU-Net was chosen because, among the six candidate segmentation models, it achieved the best mask quality and length-estimation error on the independent test set.
+Tooth segmentation uses the 2D configuration of nnU-Net v2~\cite{Isensee2021}; the network architecture is shown in Figure~\ref{fig:nnunet}. nnU-Net is not a single fixed network but an automated segmentation framework: it extracts a dataset fingerprint from the image size, resolution and intensity distribution of the dataset, and accordingly determines the preprocessing, network depth, patch size, batch size and training schedule. The network itself is an encoder--decoder U-Net~\cite{Ronneberger2015}. In Figure~\ref{fig:nnunet}, each bar represents a set of feature maps; the number above the bar is the number of channels and the number to its left is the spatial size of that level. The encoder progressively downsamples to extract semantic features, reducing the spatial size while increasing the number of channels; the decoder progressively upsamples to restore spatial resolution, and skip connections copy the encoder features of the same level and concatenate them with the upsampled features, i.e., the white bars in Figure~\ref{fig:nnunet}, preserving edge detail at the apex and incisal edge. Because nnU-Net performs semantic segmentation, the masks of adjacent teeth would merge and individual teeth could not be distinguished. We therefore converted the annotations into three classes: background as 0, tooth interior as 1, and a boundary band extending 3 pixels inward from each tooth contour as 2, so that a separating band remains between adjacent teeth. For the annotated tooth masks $T_1, \dots, T_K$ of an image, the label of pixel $q$ is defined by Eq.~(\ref{eq:label}), where $\ominus$ denotes morphological erosion with a disk $B_3$ of radius 3 pixels and $\mathcal{O}$ is the set of pixels covered by two or more masks, which are also assigned to the boundary band $\mathcal{E}$.
+\begin{equation}
+\begin{aligned}
+  \mathcal{E} &= \textstyle\bigcup_{k} \bigl(T_k \setminus (T_k \ominus B_3)\bigr) \cup \mathcal{O},\\
+  Y(q) &=
+  \begin{cases}
+    2, & q \in \mathcal{E},\\
+    1, & q \in \textstyle\bigcup_{k} T_k \setminus \mathcal{E},\\
+    0, & \text{otherwise}
+  \end{cases}
+\end{aligned}
+  \label{eq:label}
+\end{equation}
+The network is trained with deep supervision, and a final $1\times1$ convolution outputs per-pixel probabilities for the three classes at the input resolution. Training minimizes the sum of Dice and cross-entropy losses in Eq.~(\ref{eq:loss}), where $P_{q,c}$ is the predicted probability of class $c$ at pixel $q$, $G_{q,c}$ is the one-hot label, $N$ is the number of pixels and $\mathcal{C}$ is the set of classes;
+\begin{equation}
+\begin{aligned}
+  \mathcal{L} &= \mathcal{L}_{\mathrm{Dice}} + \mathcal{L}_{\mathrm{CE}},\\
+  \mathcal{L}_{\mathrm{Dice}} &= -\frac{2}{\lvert\mathcal{C}\rvert}\sum_{c\in\mathcal{C}}\frac{\sum_{q} P_{q,c}\,G_{q,c}}{\sum_{q} P_{q,c} + \sum_{q} G_{q,c}},\\
+  \mathcal{L}_{\mathrm{CE}} &= -\frac{1}{N}\sum_{q}\sum_{c\in\mathcal{C}} G_{q,c}\log P_{q,c}
+\end{aligned}
+  \label{eq:loss}
+\end{equation}
+mirroring augmentation is disabled to preserve the physiological orientation of the teeth, and the remaining augmentations follow the framework's default pipeline. nnU-Net was chosen because, among the six candidate segmentation models, it achieved the best mask quality and length-estimation error on the independent test set.
 
 \begin{figure}[t]
 \centering
@@ -309,7 +357,13 @@ Tooth segmentation uses the 2D configuration of nnU-Net v2~\cite{Isensee2021}; t
 \label{fig:nnunet}
 \end{figure}
 
-Inference is performed only on the 77 images of the length-evaluation dataset, which were not involved in training, as shown in Figure~\ref{fig:pipeline}(B). Let $F_\Theta$ denote the segmentation network with parameters $\Theta$; for a standardized input image $R$ it outputs per-pixel class probabilities $M = F_\Theta(R)$, and taking the most probable class yields a three-class label map. For class 1, which represents the tooth interior, 8-connected components are extracted, and components smaller than 50 pixels are discarded as noise. Each remaining component is dilated outward by 3 pixels, constrained to the foreground formed by the union of classes 1 and 2, to restore the contour removed by the boundary band; the component is then treated as one tooth instance, and the mean foreground probability serves as the instance score. Only the largest connected component is retained as the target tooth to exclude segmentation fragments; its bounding box also serves as the predicted box when comparing with other instance segmentation methods. The images before and after segmentation are compared in Figure~\ref{fig:segment}.
+Inference is performed only on the 77 images of the length-evaluation dataset, which were not involved in training, as shown in Figure~\ref{fig:pipeline}(B). Let $F_\Theta$ denote the segmentation network with parameters $\Theta$; for a standardized input image $R$ it outputs per-pixel class probabilities $M = F_\Theta(R)$, and taking the most probable class yields a three-class label map. For class 1, which represents the tooth interior, 8-connected components are extracted, and components smaller than 50 pixels are discarded as noise. Each remaining component $C_k$ is dilated outward by 3 pixels, constrained to the foreground $\mathcal{F}$ formed by the union of classes 1 and 2, to restore the contour removed by the boundary band; the result $I_k$ is treated as one tooth instance, and the mean foreground probability serves as the instance score $\mathrm{sc}_k$, as in Eq.~(\ref{eq:instance}), where $\oplus$ denotes morphological dilation.
+\begin{equation}
+  I_k = (C_k \oplus B_3) \cap \mathcal{F}, \qquad
+  \mathrm{sc}_k = \frac{1}{\lvert I_k\rvert}\sum_{q\in I_k}\bigl(M_{q,1} + M_{q,2}\bigr)
+  \label{eq:instance}
+\end{equation}
+Only the largest connected component is retained as the target tooth to exclude segmentation fragments; its bounding box also serves as the predicted box when comparing with other instance segmentation methods. The images before and after segmentation are compared in Figure~\ref{fig:segment}.
 
 \begin{figure}[t]
 \centering
@@ -385,7 +439,32 @@ Periapical radiographs were acquired with a \tbd{manufacturer/model} dental X-ra
 \subsection{Dataset Partitioning}
 \label{sec:split}
 
-The detector for single-tooth extraction was trained on the tooth bounding-box annotations of the 179 full periapical radiographs, randomly split 8:2 with fixed seed 42 into a training set of 144 and a validation set of 35 images. The development data for the segmentation model are the 308 images selected and annotated from the 378 single-tooth images, likewise randomly split 8:2 with fixed seed 42 into a training set of 247 and a validation set of 61 images. The 77 images of the length-evaluation dataset come from different cases and were never used for training, validation or hyperparameter selection of the segmentation model; they serve only as the independent test set for the segmentation model and as the data source for pixel-to-millimeter conversion, and the pixel-to-millimeter conversion does not use the 308 images of the segmentation dataset, so the two cohorts do not overlap.
+The detector for single-tooth extraction was trained on the tooth bounding-box annotations of the 179 full periapical radiographs, randomly split 8:2 with fixed seed 42 into a training set of 144 and a validation set of 35 images. The development data for the segmentation model are the 308 images selected and annotated from the 378 single-tooth images, likewise randomly split 8:2 with fixed seed 42 into a training set of 247 and a validation set of 61 images. The 77 images of the length-evaluation dataset come from different cases and were never used for training, validation or hyperparameter selection of the segmentation model; they serve only as the independent test set for the segmentation model and as the data source for pixel-to-millimeter conversion, and the pixel-to-millimeter conversion does not use the 308 images of the segmentation dataset, so the two cohorts do not overlap. The partitioning is summarized in Table~\ref{tab:split}.
+
+\begin{table}[t]
+\centering
+\caption{Dataset partitioning for each stage.}
+\label{tab:split}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X
+                                >{\raggedright\arraybackslash}p{0.22\columnwidth}
+                                ccc@{}}
+\toprule
+Stage & Data & Train & Val & Test \\
+\midrule
+Single-tooth detection (YOLO11n) & 179 full radiographs & 144 & 35 & \tbd{?} \\
+Tooth segmentation (nnU-Net) & 308 single-tooth images & 247 & 61 & 77 \\
+Pixel-to-mm conversion (GPR) & 77 anterior teeth & \multicolumn{3}{c}{\makecell{5-fold CV,\\ 15--16 per fold}} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\footnotesize Splits use fixed seed 42 with an 8:2 ratio; the 77 test teeth come from cases different from the 179 radiographs.
+\end{minipage}
+\end{table}
 
 \subsection{Implementation and Training Details}
 \label{sec:impl}
@@ -408,7 +487,7 @@ Programming language & Python 3.13.7 \\
 Deep-learning framework & PyTorch 2.14.1 / CUDA 13.0 (cuDNN 9.20) \\
 Segmentation frameworks & nnU-Net v2 2.8.1 (segmentation) / Ultralytics 8.4.104 (detection and segmentation) \\
 Image processing & OpenCV 4.10.0.84 \\
-Numerical computing and statistics & MATLAB R2026a (Statistics and Machine Learning Toolbox, Deep Learning Toolbox) \\
+Numerical computing and statistics & MATLAB R2026a \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -439,7 +518,7 @@ YOLO11n detector & Pretrained weights  & \texttt{yolo11n.pt} \\
 \midrule
 nnU-Net v2 & Input size            & $640\times640$ (letterbox) \\
            & Optimizer / initial LR & SGD (momentum 0.99) / $1\times10^{-2}$, poly decay (framework default) \\
-           & Batch size / patch size & Determined automatically by the framework \\
+           & Batch size & 4 \\
            & Epochs                & 150 \\
            & Data augmentation     & nnU-Net default pipeline, mirroring disabled \\
 \midrule
@@ -487,9 +566,9 @@ Table~\ref{tab:det} lists the single-tooth extraction performance of each detect
 \cmidrule(lr){2-5}\cmidrule(l){6-8}
 Detection model & Precision & Recall & mAP50 & mAP50--95 & mAP50--95 & mIoU & mDice \\
 \midrule
-\textbf{YOLO11n~\cite{Redmon2016,Terven2023} (ours)} & \textbf{0.942} & \textbf{0.989} & \textbf{0.991} & \textbf{0.859} & \textbf{0.8313} & \textbf{0.8193} & \textbf{0.8643} \\
 YOLOv8n~\cite{Terven2023} & 0.965 & 0.924 & 0.977 & 0.847 & 0.7951 & 0.7569 & 0.8139 \\
 YOLO26n~\cite{Jocher2026} & 0.899 & 0.924 & 0.971 & 0.864 & 0.7818 & 0.7804 & 0.8324 \\
+\textbf{this work} & \textbf{0.942} & \textbf{0.989} & \textbf{0.991} & \textbf{0.859} & \textbf{0.8313} & \textbf{0.8193} & \textbf{0.8643} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -511,10 +590,10 @@ Segmentation model & Mask mAP50 & Mask mAP50--95 & Mask mAP50--95 & IoU & Dice \
 \midrule
 Mask2Former~\cite{Cheng2022} & 0.994 & 0.8373 & 0.8793 & 0.9161 & 0.9551 \\
 MedSAM~\cite{Ma2024} & 0.995 & 0.7478 & 0.7624 & 0.8438 & 0.9071 \\
-\textbf{nnU-Net~\cite{Isensee2021} (ours)} & \textbf{0.995} & \textbf{0.7828} & \textbf{0.8877} & \textbf{0.9201} & \textbf{0.9569} \\
 PointRend~\cite{Kirillov2020} & 0.995 & 0.7963 & 0.8852 & 0.9171 & 0.9549 \\
 SAM2~\cite{Ravi2025} & 0.995 & 0.8026 & 0.8522 & 0.8995 & 0.9430 \\
-YOLO11n-seg~\cite{Redmon2016,Terven2023} & 0.995 & 0.7992 & 0.8671 & 0.9161 & 0.9551 \\
+YOLO11n-seg~\cite{Khanam2024} & 0.995 & 0.7992 & 0.8671 & 0.9161 & 0.9551 \\
+\textbf{this work} & \textbf{0.995} & \textbf{0.7828} & \textbf{0.8877} & \textbf{0.9201} & \textbf{0.9569} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -539,10 +618,10 @@ model & (mm) & (mm) & & & (mm) & rate (\%) \\
 \midrule
 Mask2Former~\cite{Cheng2022} & 1.027 & 1.303 & 0.736 & 0.542 & $-0.449$ & 61.0 \\
 MedSAM~\cite{Ma2024} & 1.220 & 1.622 & 0.589 & 0.347 & $-0.547$ & 49.4 \\
-\textbf{nnU-Net~\cite{Isensee2021} (ours)} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
 PointRend~\cite{Kirillov2020} & 1.038 & 1.311 & 0.731 & 0.535 & $-0.432$ & 59.7 \\
 SAM2~\cite{Ravi2025} & 1.078 & 1.492 & 0.647 & 0.419 & $-0.494$ & 55.8 \\
-YOLO11n-seg~\cite{Redmon2016,Terven2023} & 1.040 & 1.386 & 0.694 & 0.482 & $-0.464$ & 61.0 \\
+YOLO11n-seg~\cite{Khanam2024} & 1.040 & 1.386 & 0.694 & 0.482 & $-0.464$ & 61.0 \\
+\textbf{this work} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -558,11 +637,11 @@ YOLO11n-seg~\cite{Redmon2016,Terven2023} & 1.040 & 1.386 & 0.694 & 0.482 & $-0.4
 Regression & MAE & RMSE & $R$ & $R^2$ & Bias & Ideal \\
 model & (mm) & (mm) & & & (mm) & rate (\%) \\
 \midrule
-\textbf{GPR~\cite{Williams1995} (ours)} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
 LSBoost~\cite{Friedman2001} & 1.098 & 1.380 & 0.738 & 0.545 & $-0.607$ & 50.6 \\
 Linear & 1.118 & 1.404 & 0.688 & 0.473 & $-0.496$ & 51.9 \\
 ANN~\cite{Rumelhart1986} & 1.151 & 1.434 & 0.672 & 0.451 & $-0.511$ & 51.9 \\
 SVR~\cite{Smola2004} & 1.153 & 1.490 & 0.622 & 0.387 & $-0.434$ & 50.6 \\
+\textbf{this work} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -587,7 +666,7 @@ Unnormalized pixel length & 1.170 & 1.458 & 0.653 & 0.427 & $-0.480$ & 49.4 \\
 Long-side normalized & 1.061 & 1.323 & 0.738 & 0.545 & $-0.511$ & 57.1 \\
 Long-side normalized + age & 1.005 & 1.273 & 0.750 & 0.562 & $-0.430$ & 59.7 \\
 Long-side normalized + sex & 1.057 & 1.349 & 0.717 & 0.513 & $-0.482$ & 55.8 \\
-\textbf{Long-side normalized + age + sex (ours)} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
+\textbf{this work} & \textbf{0.986} & \textbf{1.256} & \textbf{0.755} & \textbf{0.570} & $\mathbf{-0.408}$ & \textbf{55.8} \\
 \bottomrule
 \end{tabular}
 \end{table*}
