@@ -1,0 +1,276 @@
+\documentclass[3p]{elsarticle}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb} % define this before the line numbering.
+\usepackage{color}
+\usepackage{amsmath,mathtools,physics}
+\usepackage[table]{xcolor}
+\usepackage{multirow}
+\usepackage{soul}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{bm}
+\hyphenation{op-tical net-works semi-conduc-tor}
+\biboptions{super,sort&compress} % IDJ: superscript numbered citations
+\usepackage{epstopdf}
+\usepackage{lineno}
+\usepackage[hidelinks]{hyperref}
+\usepackage{arydshln} % dashline
+\usepackage{setspace}
+\usepackage{caption} 
+\usepackage{soul}
+\usepackage{comment}
+\DeclareMathOperator*{\argmax}{argmax}
+\journal{International Dental Journal}
+\usepackage{array}
+\usepackage{comment}
+\usepackage{float}
+\bibliographystyle{idj-vancouver} % Vancouver list with DOI, as required by IDJ
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{makecell}
+
+\newcolumntype{K}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+ \newcommand{\christy}[1]{\textcolor{magenta}{#1}}
+  \newcommand{\ys}[1]{\textcolor{red}{#1}}
+\definecolor{mulberry}{RGB}{162, 25, 255}
+\newcommand{\christyy}[1]{\textcolor{mulberry}{#1}}
+  \newcommand{\junhui}[1]{\textcolor{blue}{#1}}
+  \newcommand{\kevin}[1]{\textcolor{orange}{#1}}
+ 
+\definecolor{mulberry}{RGB}{162, 25, 255}
+\newcommand{\Rone}[1]{\textcolor{black}{#1}}
+\definecolor{green}{RGB}{0,120,0}
+\newcommand{\Rtwo}[1]{\textcolor{black}{#1}}
+\newcommand{\Rfour}[1]{\textcolor{black}{#1}}
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary Material\\ Root Apex Localization and Root Length Prediction: Application to Preoperative Assessment of Root Canal Treatment}
+\end{frontmatter}
+
+\begin{table}[H]
+\centering
+\caption{Comparison of studies on automated measurement on periapical radiographs.}
+\label{tab:lit}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\hsize=0.80\hsize}X
+                                >{\raggedright\arraybackslash\hsize=1.10\hsize}X
+                                >{\raggedright\arraybackslash\hsize=1.15\hsize}X
+                                >{\raggedright\arraybackslash\hsize=1.00\hsize}X
+                                >{\raggedright\arraybackslash\hsize=0.95\hsize}X@{}}
+\toprule
+Study & Task & Method & Data size & Main performance \\
+\midrule
+\c{C}elik 2025 & Assessment of root canal filling length on post-treatment images & Segmentation of the filling + distance to a clinician-marked apex & Not stated in the abstract \tbd{fill in} & Accuracy 88\%, IoU 79\%, Dice 88\% \\
+Chang 2026 & Root canal curvature measurement & YOLOv12-seg + GeoAngle geometric algorithm & \tbd{fill in} & Classification accuracy 94.34\% \\
+Mao 2026 & Grading of peri-implant bone loss severity & YOLOv8 + image processing + alveolar crest localization & 780 images / 1210 implants & Detection precision 98.1\%, classification accuracy 95.8\% \\
+Lin 2026 & Implant pathway assessment & Segmentation model + GeoPath geometric algorithm & 1200 images & Precision 96.73\%, mean angular error 2.79$^\circ$ \\
+Tsoromokos 2022 & Estimation of alveolar bone loss percentage & CNN identifying CEJ, alveolar crest and apex & 54 subjects / 1546 proximal sites & ICC 0.601 with manual annotation \\
+Hsu 2026 & Multitask detection and root canal filling assessment & YOLO11 + pixel accumulation and landmark localization & 1060 patients, 160 images for independent testing & mAP50 99.6\%, ICC $>$ 0.96 \\
+This study & Preoperative root canal filling length estimation & YOLO11n + nnU-Net + long-side normalization + GPR & 308 images + 77 anterior teeth & MAE 0.986\,mm \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize Note: The performance metrics and datasets differ across studies; the comparison is qualitative only and the values should not be compared directly.
+\end{minipage}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\caption{Model training hyperparameters.}
+\label{tab:hyper}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.20\columnwidth}
+                                >{\raggedright\arraybackslash}p{0.27\columnwidth}
+                                >{\raggedright\arraybackslash}X@{}}
+\toprule
+Model & Parameter & Setting \\
+\midrule
+YOLO11n detector & Pretrained weights  & \texttt{yolo11n.pt} \\
+                 & Input size          & 640 \\
+                 & Epochs / batch size & 150 / 8 \\
+                 & Optimizer / initial LR & AdamW / $1\times10^{-3}$ \\
+\midrule
+nnU-Net v2 & Input size            & $640\times640$ (letterbox) \\
+           & Optimizer / initial LR & SGD (momentum 0.99) / $1\times10^{-2}$, poly decay (framework default) \\
+           & Batch size & 4 \\
+           & Epochs                & 150 \\
+           & Data augmentation     & See Table~\ref{tab:aug} \\
+\midrule
+GPR & Kernel / mean function    & Squared exponential / linear \\
+    & Hyperparameter estimation & Maximum log marginal likelihood in each training fold \\
+    & Validation                & 5-fold cross-validation, out-of-fold ($n=77$) \\
+    & Fixed offset / tolerance & $-0.5$~mm / $\pm1.0$~mm \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Dataset partitioning for each stage.}
+\label{tab:split}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X
+                                >{\raggedright\arraybackslash}p{0.22\columnwidth}
+                                ccc@{}}
+\toprule
+Stage & Data & Train & Val & Test \\
+\midrule
+Single-tooth detection (YOLO11n) & 179 full radiographs & 144 & 35 & \tbd{?} \\
+Tooth segmentation (nnU-Net) & 308 single-tooth images & 247 & 61 & 77 \\
+Pixel-to-mm conversion (GPR) & 77 anterior teeth & \multicolumn{3}{c}{\makecell{5-fold CV,\\ 15--16 per fold}} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\footnotesize Splits use fixed seed 42 with an 8:2 ratio; the 77 test teeth come from cases different from the 179 radiographs.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Hardware and software configuration.}
+\label{tab:env}
+\small
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Component & Specification / Version \\
+\midrule
+Operating system & Microsoft Windows 11 \\
+GPU & NVIDIA GeForce RTX 5070 Ti \\
+CPU / Memory & AMD Ryzen 7 9700X (8 cores, 3.80 GHz) / 32 GB (5600 MT/s) \\
+Programming language & Python 3.13.7 \\
+Deep-learning framework & PyTorch 2.14.1 / CUDA 13.0 (cuDNN 9.20) \\
+Segmentation frameworks & nnU-Net v2 2.8.1 (segmentation) / Ultralytics 8.4.104 (detection and segmentation) \\
+Image processing & OpenCV 4.10.0.84 \\
+Numerical computing and statistics & MATLAB R2026a \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Data augmentation settings of nnU-Net v2.}
+\label{tab:aug}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.40\columnwidth}
+                                >{\raggedright\arraybackslash}X@{}}
+\toprule
+Augmentation & Setting \\
+\midrule
+Rotation                    & $\pm15^\circ$, $p=0.2$ \\
+Scaling                     & 0.7--1.4, $p=0.2$ \\
+Elastic deformation         & Disabled \\
+Gaussian noise              & Variance 0--0.1, $p=0.1$ \\
+Gaussian blur               & $\sigma$ 0.5--1, $p=0.2$ \\
+Brightness (multiplicative) & 0.75--1.25, $p=0.15$ \\
+Contrast                    & 0.75--1.25, $p=0.15$ \\
+Low-resolution simulation   & Scale 0.5--1, $p=0.25$ \\
+Gamma                       & 0.7--1.5, $p=0.1$ (inverted) / $p=0.3$ \\
+Mirroring                   & Disabled \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\footnotesize Values are the defaults of \texttt{nnUNetTrainer}; $p$ is the probability of applying each transform. Mirroring was disabled via \texttt{nnUNetTrainerNoMirroring}.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Single-tooth extraction performance of different detection models.}
+\label{tab:det}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Validation} & \multicolumn{3}{c}{Test} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+Detection model & Precision & Recall & mAP50 & mAP50--95 & mAP50--95 & mIoU & mDice \\
+\midrule
+YOLOv8n & 0.965 & 0.924 & 0.977 & 0.847 & 0.7951 & 0.7569 & 0.8139 \\
+YOLO26n & 0.899 & 0.924 & 0.971 & 0.864 & 0.7818 & 0.7804 & 0.8324 \\
+\textbf{YOLO11n (this work)} & \textbf{0.942} & \textbf{0.989} & \textbf{0.991} & \textbf{0.859} & \textbf{0.8313} & \textbf{0.8193} & \textbf{0.8643} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.55\columnwidth}
+\centering
+\includegraphics[height=4.2cm]{pic/full.jpg}
+\caption{}
+\end{subfigure}
+\begin{subfigure}[b]{0.3\columnwidth}
+\centering
+\includegraphics[height=4.2cm]{pic/cropped.jpg}
+\caption{}
+\end{subfigure}
+\caption{Single-tooth extraction: (a) full periapical radiograph; (b) cropped single-tooth image.}
+\label{fig:crop}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.25\columnwidth}
+\centering
+\includegraphics[height=3.5cm]{pic/cropped.jpg}
+\caption{}
+\end{subfigure}
+\begin{subfigure}[b]{0.5\columnwidth}
+\centering
+\includegraphics[height=3.5cm]{pic/letterbox.jpg}
+\caption{}
+\end{subfigure}
+\caption{Size standardization: (a) cropped image; (b) top/bottom padding and letterboxing to $640\times640$.}
+\label{fig:letterbox}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\columnwidth]{pic/nnunet.png}
+\caption{The 2D nnU-Net v2 architecture used in this study.}
+\label{fig:nnunet}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.45\columnwidth}
+\centering
+\includegraphics[width=\textwidth]{pic/letterbox.jpg}
+\caption{}
+\end{subfigure}
+\hspace{0.5em}
+\begin{subfigure}[b]{0.45\columnwidth}
+\centering
+\includegraphics[width=\textwidth]{pic/segment.png}
+\caption{}
+\end{subfigure}
+\caption{Comparison before and after nnU-Net segmentation: (a) single-tooth image before segmentation; (b) tooth mask after segmentation.}
+\label{fig:segment}
+\end{figure}
+
+\end{document}
