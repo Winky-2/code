@@ -1,0 +1,256 @@
+% 請用 XeLaTeX 編譯（Overleaf：Menu → Compiler → XeLaTeX）
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=2cm,bottom=2cm,left=2.7cm,right=2.7cm,footskip=1cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\definecolor{christypink}{RGB}{210,55,125}
+\newcommand{\christy}[1]{{\color{christypink}#1}}
+\usepackage{xeCJK}
+\setmainfont{TeX Gyre Termes}
+\IfFontExistsTF{AR PL UKai TW}{\setCJKmainfont[AutoFakeBold=2.5]{AR PL UKai TW}}{\setCJKmainfont[AutoFakeBold=2.5]{Noto Serif CJK TC}}
+\xeCJKsetup{CJKecglue={\hskip 0.15em plus 0.05em}}
+\usepackage{graphicx,array,booktabs,multirow,makecell,enumitem,xurl}
+\usepackage[export]{adjustbox}
+\usepackage{amsmath,amssymb}
+\usepackage{subcaption}
+\usepackage{indentfirst}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\usepackage{titlesec}
+\usepackage{zhnumber}
+% Automatic section/subsection counters; subsections reset at each section.
+\usepackage{refcount}
+% Keep reference values numeric; format Chinese numerals only when displayed.
+% Expand the counter/reference to digits before passing it to zhnumber.
+\newcommand{\financialnumber}[1]{%
+  \begingroup
+  \edef\sectiondigits{\number\numexpr#1\relax}%
+  \ifnum\sectiondigits=3 參\else
+    \edef\printsectionnumber{\noexpand\zhnumber[style={Traditional,Financial}]{\sectiondigits}}%
+    \printsectionnumber
+  \fi
+  \endgroup
+}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\usepackage[backend=biber,style=numeric,sorting=none,giveninits=true,maxbibnames=99]{biblatex}
+\addbibresource{references.bib}
+\linespread{1.1}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\titleformat{\section}{\fontsize{14pt}{18pt}\selectfont\bfseries}{\financialnumber{\value{section}}、}{0pt}{}
+\titleformat{\subsection}{\fontsize{12pt}{16pt}\selectfont\bfseries}{（\zhnum[style=Traditional]{subsection}）}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+
+% ---------- 圖表標題：置中粗體「圖一、」「表一、」，表標題在上、圖標題在下 ----------
+\newcounter{zhfig}
+\newcounter{zhtab}
+\newcommand{\figcaption}[2]{% #1 = label, #2 = 標題文字
+  \refstepcounter{zhfig}\label{#1}%
+  \begin{center}\textbf{圖\zhnum[style=Traditional]{zhfig}、#2}\end{center}}
+\newcommand{\tabcaption}[2]{%
+  \refstepcounter{zhtab}\label{#1}%
+  \begin{center}\textbf{表\zhnum[style=Traditional]{zhtab}、#2}\end{center}}
+% 引用圖表：\figref{fig:pipeline} → 圖一；\tabref{tab:dataset} → 表一
+\newcommand{\figref}[1]{圖\zhnumber[style=Traditional]{\getrefnumber{#1}}}
+\newcommand{\tabref}[1]{表\zhnumber[style=Traditional]{\getrefnumber{#1}}}
+% 表格內文字
+\newcommand{\tabsetup}{\fontsize{10.5pt}{12.6pt}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\captionsetup[sub]{labelformat=parens,labelsep=space,font=normalsize}
+\renewcommand{\thesubfigure}{\alph{subfigure}}
+\newcommand{\ind}{\mathbf{1}}  % 指示函數
+\usepackage{colortbl}  % 甘特圖儲存格底色
+\definecolor{ganttgray}{RGB}{166,166,166}
+\newcommand{\gc}{\cellcolor{ganttgray}}
+% 各階段標題與執行說明
+\newcommand{\stage}[2]{\par\vspace{4pt}\noindent\textbf{#1}\par\noindent 執行時間：#2\par}
+\newcommand{\how}[1]{\begin{list}{}{\leftmargin=2em\rightmargin=0pt}\item[]執行方式：#1\end{list}}
+
+\begin{document}
+\begin{center}{\fontsize{18pt}{27pt}\selectfont\textbf{國家科學及技術委員會}}\end{center}
+\begin{center}{\fontsize{16pt}{24pt}\selectfont\textbf{116年度大專學生研究計畫申請書}}\end{center}
+
+\begin{center}\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|p{3.4cm}|p{11.0cm}|}\hline
+{\fontsize{14pt}{18pt}\selectfont\textbf{計畫名稱}} & {\fontsize{14pt}{18pt}\selectfont 根尖定位與牙根長度預測：應用於根管治療術前評估} \\ \hline
+{\fontsize{14pt}{18pt}\selectfont\textbf{就讀學校科系}} & {\fontsize{14pt}{18pt}\selectfont 國立聯合大學資訊管理學系三年級} \\ \hline
+{\fontsize{14pt}{18pt}\selectfont\textbf{研究學門}} & {\fontsize{14pt}{18pt}\selectfont 醫工／生醫影像} \\ \hline
+\end{tabular}\end{center}
+
+\section*{二、研究計畫內容（以10頁為限）}
+
+% ============================================================
+\subsection{摘要}
+
+根管治療是牙科臨床上很常見的治療，當蛀牙、外傷或裂紋讓牙髓受到感染時，醫師會清除根管內的感染組織並緊密充填，把自然牙保留下來。以芬蘭赫爾辛基的公共牙科服務為例，16年間完成的非手術根管治療就有135,287顆，其中臼齒佔49.4\%、小臼齒佔32.4\%、前牙佔18.2\% \cite{vaisanen2026nonsurgical}，如\figref{fig:rct}所示。根管治療要成功，其中一個關鍵是「工作長度」有沒有抓對，充填長度不足是再治療預後不佳的因子之一 \cite{sabeti2024outcome}。目前臨床上大多要到治療進行中，才用電子根尖定位儀搭配術中拍攝的根尖X光片來決定工作長度 \cite{kaur2024efficacy}，沒有辦法在治療前就先知道大概的長度。\par
+
+術前根尖X光片是根管治療前的常規檢查，如果能在術前就從影像估出牙齒長度，醫師就可以先預估工作長度的範圍、預先選好器械長度。但是醫院匯出的影像常常沒有附上像素和毫米的對應刻度，每張影像的匯出尺度也不一樣，所以沒辦法直接在影像上量出實際長度。因此我們想要開發一套不需要實體校正物的自動化流程，只要輸入術前根尖X光片，就能估測出以毫米為單位的根管充填長度。\par
+
+有鑑於此，本專題與林口長庚紀念醫院牙科合作，由醫院提供去識別化的術前根尖X光片，以及醫師記錄的根管充填長度作為比對的標準。在計畫執行上，首先以 YOLO11n 從整張根尖X光片裁切出單顆牙，再以 nnU-Net 分割出牙齒輪廓並沿著牙齒主軸量測像素長度，接著用影像長邊做正規化來消除匯出尺度的差異，最後透過高斯過程迴歸（GPR）結合年齡與性別換算成毫米長度，並扣除 0.5\,mm 的安全偏移。專題研發成果預計可作為醫師術前規劃的參考，一來可以減少醫師術前評估的負擔，二來也可以作為實習醫師判讀的輔助。\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=7.4cm]{pic/rct_distribution.png}\end{center}
+\figcaption{fig:rct}{非手術根管治療的牙位分布 \cite{vaisanen2026nonsurgical}}
+\end{minipage}\par
+
+% ============================================================
+\subsection{研究動機與研究問題}
+
+根管治療的工作長度如果抓得太長，器械或充填材料可能會超出根尖；抓得太短，則可能讓根管的清創與充填不完整。合作的牙醫師告訴我們，實際充填時不會真的做到牙根尖，而是會比根尖短一點點，也就是臨床上「寧短勿長」的原則。另外，術前評估也有助於預先判斷治療的難度，研究指出中高難度的病例發生治療失誤的比例明顯較高 \cite{almohaimede2022significance}，所以如果在術前就能掌握牙齒長度，對醫師安排治療會很有幫助。\par
+
+然而，要在根尖X光片上量出實際長度有兩個根本的困難。第一，醫院匯出的影像通常不附像素與毫米的對應刻度，不同的匯出設定讓每張影像的像素尺度差異很大，而且根尖X光片的影像品質容易受到感測器與儲存壓縮的影響 \cite{peng2026validating}，影像解析度不同也會改變人工智慧判讀的準確度 \cite{mayer2026image}。第二，根尖X光片是把立體的牙齒投影成平面影像，拍攝角度與牙齒傾斜會讓影像被拉長或縮短。如\figref{fig:pa}所示，一張根尖X光片裡通常同時有好幾顆牙齒，目標牙的實際長度沒辦法直接從影像讀出來。\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\setlength{\tabcolsep}{12pt}\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}cc@{}}
+\includegraphics[height=5.4cm]{pic/periapical_full.jpg} & \includegraphics[height=5.4cm]{pic/tooth_crop.jpg} \\
+(a) & (b) \\
+\end{tabular}
+\end{center}
+\figcaption{fig:pa}{(a) 整張根尖X光片　(b) 裁切後的單顆牙影像}
+\end{minipage}\par
+
+因此，本計畫想探討以下三個問題：
+\begin{enumerate}[label=\arabic*.,leftmargin=4em,itemsep=0pt]
+  \item 在沒有刻度也沒有實體校正物的情況下，能不能只靠影像本身的資訊，把牙齒的像素長度換算成毫米？
+  \item 在偵測、分割與迴歸各個階段，哪一種模型的組合最適合用來估測根管充填長度？
+  \item 估測結果能不能維持在偏短的安全方向，符合臨床上寧短勿長的原則？
+\end{enumerate}
+
+% ============================================================
+\subsection{文獻回顧與探討}
+
+近年來深度學習已經被廣泛應用在牙科放射影像的自動判讀 \cite{samaranayake2025transformative}，包含牙齒偵測與編號、齲齒與根尖病灶的偵測與分割等，在牙髓病領域也有回顧文獻整理了人工智慧在影像診斷與治療上的應用 \cite{fontenele2025unveiling}。不過這類研究的輸出大多是類別或病灶位置，而不是可以直接拿來做治療決策的長度數值。\par
+
+要量測長度，第一步是把牙齒從影像中分割出來。nnU-Net 是一套專為生物醫學影像分割設計的自動化框架，網路本體是編碼器與解碼器組成的 U 型架構，如\figref{fig:nnunet}。編碼階段逐層下採樣提取特徵，解碼階段逐層上採樣恢復影像的解析度，並透過跳接保留邊緣細節；它會依照資料集的影像尺寸與解析度，自動決定前處理、網路深度與訓練設定。除此之外，也有以提示為基礎的通用分割模型被應用到醫學影像上，例如 MedSAM \cite{ma2024segment}。在牙科方面，Nguyen 等人以 YOLO11 搭配輕量化 SAM 在口內照片上完成牙齒編號與分割，上顎咬合面的 Dice 最高達 0.983 \cite{nguyen2025segmentanytooth}，但是它的影像是口內照片而不是X光片，輸出也只到遮罩，沒有進一步換算成長度。\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=9.4cm]{pic/nnunet.png}\end{center}
+\figcaption{fig:nnunet}{nnU-Net 二維架構}
+\end{minipage}\par
+
+在根尖X光片的自動量測方面，Mao 等人以 YOLOv8 定位植體並結合影像處理，自動分級植體周圍骨喪失的嚴重度，偵測精確度達 98.1\%、分類準確率達 95.8\% \cite{mao2026automated}；Lin 等人以分割模型搭配幾何演算法評估植牙路徑，精確度達 96.73\%、平均角度誤差僅 2.79$^\circ$ \cite{lin2026visualized}；Tsoromokos 等人以卷積神經網路估算齒槽骨喪失的百分比，與人工標註的組內相關係數為 0.601 \cite{tsoromokos2022estimation}。這些研究顯示在根尖X光片上做自動幾何量測是可行的，但輸出是嚴重度分級、角度或百分比，都沒有換算成毫米的絕對長度。\par
+
+與本計畫最接近的是 Hsu 等人的研究，他們以 YOLO11 在根尖X光片上做多任務偵測，並量化根管充填長度與充填率，整體 mAP50 達 99.6\% \cite{hsu2026artificial}。不過該研究的對象是治療後的影像，結果是以充填足夠或不足來表示，沒辦法在術前提供以毫米為單位的長度。此外，多數量測長度的研究都假設像素刻度是已知的，或是需要影像中有實體校正物，對於只有去識別化匯出影像、每張刻度都不一樣的回溯資料很難直接套用。為了解決這個問題，本專題採用影像長邊正規化加上 GPR 迴歸的流程，在沒有實體校正物的情況下，直接由術前根尖X光片估測根管充填長度。\par
+
+% ============================================================
+\subsection{研究方法及步驟}
+
+\noindent\textbf{本計畫所提出之研究方法及步驟：}\par
+\noindent\textbf{透過單顆牙擷取、牙齒分割與長度迴歸三個階段，開發出一個只要輸入術前根尖X光片，就能自動估測根管充填長度的系統。}\par
+
+\noindent 步驟：
+\begin{enumerate}[label=\arabic*.,leftmargin=4em,itemsep=0pt]
+  \item 討論方向、確定主題並且跟教授探討
+  \item 查詢根管治療與牙科影像相關資料
+  \item 建立根尖X光影像資料庫並完成標註
+  \item 程式撰寫與除錯
+  \item 訓練單顆牙擷取與牙齒分割模型
+  \item 量測像素長度並換算成毫米
+  \item 以獨立的測試影像驗證
+  \item 成果資料統整
+  \item 討論實驗結果
+  \item 撰寫成果報告與最後檢查
+\end{enumerate}
+
+\noindent\textbf{本計畫所提出之創新設計與應用：}\par
+\noindent\textbf{將 AI 影像分割與長度迴歸結合，在治療前就提供根管充填長度的參考值。}
+\begin{enumerate}[label=\arabic*.,leftmargin=4em,itemsep=0pt]
+  \item 拍攝時不需要放置實體校正物，只靠影像長邊正規化就能消除匯出尺度的差異，讓醫院既有的去識別化影像也能直接使用。
+  \item 估測值固定扣除 0.5\,mm 的安全偏移，讓整體結果偏向較短的方向，符合臨床上寧短勿長的原則，可作為醫師術前選擇器械長度的參考，也可以作為實習醫師的教學輔助。
+\end{enumerate}
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=15.2cm,max width=\linewidth]{pic/flowchart.png}\end{center}
+\figcaption{fig:flow}{本計畫預計執行之流程圖}
+\end{minipage}\par
+
+\stage{計畫開始前：}{2個月}
+\how{收集並研讀根管治療工作長度與牙科影像深度學習的相關文獻，了解其原理及應用。學習 Python、PyTorch 以及 MATLAB 軟體，並預先將影像裁切與尺寸標準化的程式撰寫完畢，以利後續使用。}
+
+\stage{第一階段：根尖X光影像資料庫的建立}{1個月}
+\how{將醫院提供的去識別化術前根尖X光片統整及分類，分成兩個互不重疊的資料集。分割資料集用於訓練模型，並標註牙齒輪廓；長度評估資料集來自不同的病例，除了牙齒輪廓之外，另外登錄醫師記錄的根管充填長度、牙位、年齡與性別。本計畫預計先以單根且形態較一致的前牙為對象，再視資料收集情形擴充到其他牙位。}
+
+\stage{第二階段：開發單顆牙擷取模型（YOLO11n）}{1個月}
+\how{一張根尖X光片通常包含多顆牙齒，如果直接送進分割模型，鄰牙的輪廓容易和目標牙混在一起。我們預計訓練 YOLO11n 偵測器，在整張根尖X光片上框出每一顆牙齒，再依照邊界框裁切成單顆牙影像，並與 YOLOv8n、YOLO26n 比較偵測效能。}
+
+\stage{第三階段：開發牙齒分割模型（nnU-Net）}{2個月}
+\how{裁切後的單顆牙影像先上下補邊，再等比例縮放到 $640 \times 640$，避免牙根被拉伸變形，接著以 nnU-Net 分割出牙齒遮罩，預期的效果如\figref{fig:seg}。另外也會以相同的訓練資料與標註訓練 Mask2Former、MedSAM、PointRend、SAM2 與 YOLO11n-seg 等模型做比較，找出最適合的分割模型。}
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\setlength{\tabcolsep}{10pt}\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}cc@{}}
+\includegraphics[width=3.8cm]{pic/seg_before.jpg} & \includegraphics[width=3.8cm]{pic/seg_after.png} \\
+(a) & (b) \\
+\end{tabular}
+\end{center}
+\figcaption{fig:seg}{牙齒分割示意：(a) 分割前的單顆牙影像　(b) 分割後的牙齒遮罩}
+\end{minipage}\par
+
+\stage{第四階段：開發長度量測與毫米換算方法}{2個月}
+\how{對分割出的牙齒遮罩做主成分分析找出牙齒主軸，取主軸方向上最遠的兩個端點作為切端（A）與根尖端（B），兩點的距離就是像素長度，如\figref{fig:axis}。接著將像素長度依整張影像的長邊像素數做正規化，消除不同匯出尺度造成的差異。最後利用 MATLAB 撰寫迴歸程式，以正規化後的像素長度、年齡與性別為輸入，換算成毫米長度並扣除 0.5\,mm 的安全偏移。加入年齡與性別是因為牙齒在放射影像上的特徵會隨年齡與性別而不同，已有研究能由全景片自動估計年齡與性別 \cite{sributsayakarn2025automated}。}
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=4.3cm]{pic/axis_norm.png}\end{center}
+\figcaption{fig:axis}{長軸量測與長邊正規化示意圖}
+\end{minipage}\par
+
+\stage{第五階段：進行比較與加強並且記錄結果}{1個月}
+\how{以 5 折交叉驗證比較 GPR、線性迴歸、ANN、SVR 與 LSBoost 等迴歸模型，以及不同輸入特徵的組合，每次只改變一個變因，並以 MAE、RMSE、相關係數 $R$、$R^2$ 與理想比率，也就是誤差落在 $\pm 1.0$\,mm 內的比例評估，利用 EXCEL 記錄結果，找出最好的組合。}
+
+\stage{第六階段：製作成果報告及相關資料}{1個月}
+\how{將整個流程整合成操作介面，並撰寫出本計畫的成果報告，用 MATLAB 與 EXCEL 呈現誤差比對結果。}
+
+\stage{持續學習（計畫結束後）：將寫好的成果內容去參加各個論文比賽}{持續進行}
+\how{由老師指導撰寫論文技巧，將本專題撰寫成期刊論文發表。持續在老師的指導下參與國內外相關專題競賽。}
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\tabsetup
+\begin{tabular}{|p{4.1cm}|*{10}{C{0.85cm}|}}
+\hline
+\textbf{工作項目} & \textbf{5月} & \textbf{6月} & \textbf{7月} & \textbf{8月} & \textbf{9月} & \textbf{10月} & \textbf{11月} & \textbf{12月} & \textbf{1月} & \textbf{2月} \\ \hline
+文獻蒐集與工具學習         & \gc & \gc &     &     &     &     &     &     &     &     \\ \hline
+第一階段：資料庫建立       &     &     & \gc &     &     &     &     &     &     &     \\ \hline
+第二階段：單顆牙擷取模型   &     &     &     & \gc &     &     &     &     &     &     \\ \hline
+第三階段：牙齒分割模型     &     &     &     &     & \gc & \gc &     &     &     &     \\ \hline
+第四階段：長度量測與換算   &     &     &     &     &     &     & \gc & \gc &     &     \\ \hline
+第五階段：比較與記錄結果   &     &     &     &     &     &     &     &     & \gc &     \\ \hline
+第六階段：成果報告         &     &     &     &     &     &     &     &     &     & \gc \\ \hline
+\end{tabular}
+\end{center}
+\figcaption{fig:gantt}{本計畫執行預計之甘特圖（計畫開始前2個月與執行期間8個月）}
+\end{minipage}\par
+
+% ============================================================
+\subsection{預期結果}
+
+本計畫預計採用 YOLO11n、nnU-Net 與 GPR 建立根管充填長度的自動估測流程，並透過比較不同的偵測模型、分割模型、迴歸模型與輸入特徵，挑出估測誤差最小的組合。文獻 \cite{hsu2026artificial} 的方法是將治療後的充填長度判定為足夠或不足，本計畫則希望在術前就直接給出以毫米為單位的長度，目標是讓平均絕對誤差（MAE）在 1\,mm 以內，並讓整體估測結果維持在偏短的安全方向，符合臨床上寧短勿長的原則。\par
+
+完成前牙的驗證之後，預計再擴充牙位與樣本數，讓方法能應用到小臼齒與臼齒。本研究計畫將持續優化模型性能，並將研究成果投入學術界，預計撰寫論文並投稿於國內外學術研討會以及 IDJ 期刊，藉此推廣此技術，促進其在牙科影像術前評估領域的應用與發展。\par
+
+% ============================================================
+\subsection{需要指導教授指導內容}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=4em,itemsep=0pt]
+  \item 學習根尖X光片與根管治療紀錄的解讀
+  \item 牙齒輪廓標註與根尖位置的判斷
+  \item YOLO 與 nnU-Net 模型的使用與參數設置、調整
+  \item 像素長度量測與尺度正規化方法
+  \item 迴歸模型的使用與統計分析
+  \item 開發應用程式的介面
+\end{enumerate}
+
+% ============================================================
+\subsection{參考文獻}
+
+\begingroup
+\sloppy
+\printbibliography[heading=none]
+\endgroup
+
+\end{document}
