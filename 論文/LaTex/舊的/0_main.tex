@@ -2,7 +2,7 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{graphicx}
-\usepackage{amsmath,amssymb} % define this before the line numbering.
+\usepackage{amsmath,amssymb}
 \usepackage{color}
 \usepackage{amsmath,mathtools,physics}
 \usepackage[table]{xcolor}
@@ -12,7 +12,7 @@
 \usepackage{tabularx}
 \usepackage{bm}
 \hyphenation{op-tical net-works semi-conduc-tor}
-\biboptions{super,sort&compress} % IDJ: superscript numbered citations
+\usepackage[numbers]{natbib} 
 \usepackage{epstopdf}
 \usepackage{lineno}
 \usepackage[hidelinks]{hyperref}
@@ -22,11 +22,12 @@
 \usepackage{soul}
 \usepackage{comment}
 \DeclareMathOperator*{\argmax}{argmax}
-\journal{International Dental Journal}
+\journal{xx}
 \usepackage{array}
 \usepackage{comment}
 \usepackage{float}
-\bibliographystyle{idj-vancouver} % Vancouver list with DOI, as required by IDJ
+\bibliographystyle{elsarticle-num}
+%\biboptions{sort&compress}
 \usepackage{subcaption}
 \usepackage{enumitem}
 \usepackage{array}
@@ -55,13 +56,10 @@
 \begin{document}  
 
 \begin{frontmatter}
-% Short title (max 45 characters): Preoperative root canal length estimation
 \title{Root Apex Localization and Root Length Prediction: Application to Preoperative Assessment of Root Canal Treatment}
-
 
 \author[add1]{Tsung-Yi Chen}
 \ead{tsungychen@fcu.edu.tw}
-
 
 \author[add2]{Wen-Chi Chuang}
 \ead{U1333023@o365.nuu.edu.tw}
@@ -80,7 +78,7 @@
 
 
 \begin{abstract}
-\textbf{Introduction and aims:} Preoperative periapical radiographs often lack a pixel-to-millimeter scale, which limits their use for anticipating root canal length. This study aimed to develop and evaluate a computer-assisted pipeline that estimates the root canal filling length from these radiographs without a physical calibration object.
+\textbf{Introduction:} Preoperative periapical radiographs often lack a pixel-to-millimeter scale, which limits their use for anticipating root canal length. This study aimed to develop and evaluate a computer-assisted pipeline that estimates the root canal filling length from these radiographs without a physical calibration object.
 
 \textbf{Methods:} A YOLO11n detector cropped single teeth from full radiographs, nnU-Net segmented the tooth, and the pixel length was measured along the principal axis. After normalization by the image long side, Gaussian process regression with age and sex converted the length to millimeters, and a 0.5\,mm offset was subtracted. Segmentation was developed on 308 single-tooth images from one medical center. Length estimation was evaluated by 5-fold cross-validation on 77 anterior teeth from different cases, with the clinician-recorded filling length as the reference.
 
@@ -92,14 +90,13 @@
 \end{abstract}
 
 \begin{keyword}
-Artificial intelligence \sep Deep learning \sep Endodontics \sep Periapical radiography \sep Root canal therapy \sep Tooth segmentation \sep Working length
+Artificial intelligence \sep Endodontics \sep Periapical radiography \sep Root canal therapy \sep Tooth segmentation \sep Working length
 \end{keyword}
 
 \end{frontmatter}
 
 \section{Introduction}
 \label{sec:intro}
-
 When caries, trauma or cracks lead to infection of the pulp and periapical tissues, root canal treatment aims to remove the infected tissue, seal the root canal and preserve the natural tooth; it is a common procedure in clinical dentistry. In the public dental service of Helsinki, Finland, for example, 135,287 teeth received non-surgical root canal treatment over 16 years, of which molars accounted for 49.4\%, premolars for 32.4\% and anterior teeth for 18.2\%.\cite{Vaisanen2026} Treatment outcomes depend on several patient-, procedure- and restoration-related factors,\cite{Gulabivala2023,Makanjuola2022} and an adequate root filling length has been associated with better outcomes of nonsurgical retreatment.\cite{Sabeti2024} In a micro-computed tomography study, the apical constriction was located on average 0.33\,mm coronal to the apical foramen.\cite{Jo2026} This anatomical relationship is in line with the clinical preference for ending slightly short of the apex, and is the reason this study subtracts a fixed offset from the estimate. In clinical practice, the working length is mostly determined during treatment with an electronic apex locator and intraoperative periapical radiographs; a recent meta-analysis found only very low-certainty evidence when comparing the two.\cite{Kaur2024} Both are applied during treatment and are not designed to provide a length estimate beforehand.
 
 Preoperative periapical radiographs are a routine examination before root canal treatment. An estimate of root length from these images might help clinicians anticipate the range of the working length and select instrument lengths in advance. Preoperative assessment also helps anticipate treatment difficulty; in a retrospective study of cases treated by undergraduate students, mishaps were more frequent in moderate- to high-difficulty cases.\cite{Almohaimede2022} Predicting the technical result from preoperative information nevertheless remains challenging: machine learning based on preoperative risk factors showed limited ability to predict the achieved root filling length.\cite{Herbst2023} Measuring length on periapical radiographs faces two further difficulties. First, clinically exported images often carry no pixel-to-millimeter scale, and different export settings make the pixel scale vary between images. Image quality may also be affected by sensor limitations and storage compression,\cite{Peng2026} is among the factors that dentists associate with interpretive errors,\cite{Hegde2024} and image resolution can influence the diagnostic accuracy of both artificial intelligence (AI) and human readers.\cite{Mayer2026} Second, a periapical radiograph is a two-dimensional projection of a three-dimensional tooth, and the elongation or foreshortening caused by the projection angle and tooth inclination makes the ratio between image length and actual length differ from image to image.
@@ -118,7 +115,6 @@ The contributions of this study are threefold:
 % =====================================================================
 \section{Related Works}
 \label{sec:related}
-
 \subsection{Clinical Applications of Artificial Intelligence in Dental Imaging}
 
 AI has been studied for a wide range of dental tasks, including diagnosis, treatment planning and workflow support,\cite{Samaranayake2025,Tuygunov2025,Sitaras2025} and endodontic applications have been reviewed specifically.\cite{Aminoshariae2021} Reported radiographic applications include caries detection,\cite{Esmaeilyfard2024} tooth detection and numbering,\cite{Maganur2024} tooth restorability assessment~\cite{Alshenaiber2026} and prediction of root canal retreatment outcome~\cite{Cheng2026}; automated charting has also been explored from intraoral video.\cite{Moufti2025} Performance varies between tasks: in one system, tooth detection was highly effective, whereas the classification of disease-related findings was less so.\cite{vanNistelrooij2026} Several commercial platforms have been cleared for dental imaging, although some still lack independent clinical validation.\cite{Shujaat2026}
@@ -155,7 +151,7 @@ This study proposes a computer-assisted pipeline for estimating the root canal f
 \subsection{Periapical Radiograph Dataset Collection and Annotation}
 \label{sec:data}
 
-Periapical radiographs were retrospectively collected from the Department of Dentistry, Linkou Chang Gung Memorial Hospital. All images are preoperative images acquired before treatment, and all were de-identified. The study was conducted in accordance with the Declaration of Helsinki, and the protocol was approved by \tbd{IRB name} (approval number \tbd{IRB No.}, date \tbd{approval date}); \tbd{informed consent obtained / waived by the committee, including for patients under 18 years}. The segmentation dataset was drawn from 179 full periapical radiographs in which none of the teeth had undergone root canal treatment. The single-tooth extraction procedure yielded 378 single-tooth images, of which 308 were annotated by three clinical dentists in Roboflow with polygon contours of a single class, \textit{tooth}, and used as development data for the segmentation model.
+Periapical radiographs were retrospectively collected from the Department of Dentistry, Linkou Chang Gung Memorial Hospital. All images are preoperative images acquired before treatment, and all were de-identified. The study was conducted in accordance with the Declaration of Helsinki, and the protocol was approved by \tbd{IRB name} (approval number \tbd{IRB No.}, date \tbd{approval date}). The segmentation dataset was drawn from 179 full periapical radiographs in which none of the teeth had undergone root canal treatment. The single-tooth extraction procedure yielded 378 single-tooth images, of which 308 were annotated by three clinical dentists in Roboflow with polygon contours of a single class, \textit{tooth}, and used as development data for the segmentation model.
 
 The length-evaluation dataset was drawn from an independent cohort of cases different from the above 179 radiographs. After processing with the same detection and cropping procedure, a dentist manually selected the target tooth from the crops, yielding 77 single-tooth images. These 77 images have both tooth-contour annotations and clinician-recorded root canal filling lengths; the root canal filling length is the length of the filling material recorded by the clinician after treatment, in millimeters, and the FDI tooth number, age and sex were also recorded. All 77 teeth are anterior teeth, with maxillary central incisors being the most common; 45 are from female and 32 from male patients; sex refers to the sex recorded in the patient record. Ages ranged from 10 to 79 years, with a mean of 44.78 years for male and 37.76 years for female patients. The filling length was $21.07 \pm 1.82$\,mm, mostly within 19--23\,mm. The characteristics of this dataset are shown in Table~\ref{tab:cohort}.
 
@@ -449,14 +445,15 @@ Long-side normalized + sex & 1.057 & 1.349 & 0.717 & 0.513 & $-0.482$ & 55.8 \\
 \caption{Calibrated predicted versus actual filling length: (a) scatter plot; (b) sorted-point plot.}
 \label{fig:results}
 \end{figure}
-
 % =====================================================================
 \section{Discussion}
 \label{sec:discussion}
 
 In this study, a computer-assisted pipeline without a physical calibration object estimated the root canal filling length of 77 anterior teeth from preoperative periapical radiographs with a calibrated MAE of 0.986\,mm and a mean bias toward the short side. The error was lower than that of the tooth-position baseline and of the unnormalized pixel length. Previous AI studies on working length have relied largely on non-clinical datasets,\cite{Khanagar2026} and studies on root canal filling have assessed post-treatment images.\cite{Celik2025,Hsu2026} The present approach instead provides a preliminary length in millimeters before treatment, which may offer complementary information for treatment planning.
 
-Clinically exported periapical radiographs often lack a pixel scale, and their resolution and quality vary.\cite{Peng2026,Mayer2026} The marked decrease in the variability of the px/mm ratio after long-side normalization suggests that much of the scale difference between images in this dataset came from the export size rather than from the tooth itself. Age contributed more than sex when each was added alone. One possible explanation is the age-related apposition of cementum, whose incremental lines correlate with chronological age~\cite{Pinto2022}; radiographic features have also been used to estimate age and sex.\cite{Sributsayakarn2025,Oliveira2026,Dashti2025} These explanations were not examined directly in the present study.
+Clinically exported periapical radiographs often lack a pixel scale, and their resolution and quality vary.\cite{Peng2026,Mayer2026} The marked decrease in the variability of the px/mm ratio after long-side normalization suggests that much of the scale difference between images in this dataset came from the export size rather than from the tooth itself. Age contributed more than sex when each was added alone. One possible explanation is the age-related apposition of cementum, whose incremental lines correlate with chronological age~\cite{Pinto2022}, radiographic features have also been used to estimate age and sex.\cite{Sributsayakarn2025,Oliveira2026,Dashti2025} These explanations were not examined directly in the present study.
+
+The $R^2$ of 0.570 should be interpreted in the light of the narrow range of the reference lengths. Because $R^2$ expresses the residual error relative to the variance of the reference, it is bounded by how much the true lengths differ from one another; the filling lengths in this sample were $21.07 \pm 1.82$\,mm, and the bias-corrected error had a standard deviation of approximately 1.2\,mm, so a modest $R^2$ follows even though the MAE was below 1.0\,mm. The same absolute error would yield a considerably higher $R^2$ in a sample with a wider length range, for example one that included posterior teeth, which is why the MAE, rather than $R^2$, was used as the primary criterion. Part of the remaining error is likely attributable to residual scale variation: after long-side normalization, the coefficient of variation of the px/mm ratio was still 0.078, which corresponds to roughly 1.6\,mm at the mean filling length and is comparable to the spread of the reference lengths themselves. In addition, the reference was the filling-material length, whose distance from the radiographic apex varies between cases according to the operator's judgment, and this case-specific difference cannot be recovered from the preoperative image.
 
 The comparison of segmentation models suggested that mask quality influences the length estimate: MedSAM had both the lowest Dice and the highest MAE. GPR and nnU-Net showed the most favorable descriptive performance, but differences between models were not formally tested for statistical significance.
 
@@ -471,27 +468,12 @@ This study has several limitations. First, pixel-to-millimeter conversion was bu
 Combining nnU-Net segmentation, long-side normalization and GPR with age and sex provided a preliminary estimate of the root canal filling length from preoperative periapical radiographs without a physical calibration object, with an MAE of 0.986\,mm and a mean bias toward the short side in 77 anterior teeth. The estimate may assist clinicians in preoperative planning, but it does not replace working-length determination during treatment. Larger multicenter studies that include posterior teeth and comparison with electronic apex locators are needed to clarify its clinical value.
 
 % =====================================================================
-\section*{Ethics statement}
-This retrospective study was approved by \tbd{IRB name} (approval number \tbd{IRB No.}, date \tbd{approval date}) and conducted in accordance with the Declaration of Helsinki. \tbd{Informed consent was obtained / the requirement was waived by the committee.} All images were de-identified before analysis.
-
-\section*{CRediT authorship contribution statement}
-\textbf{Tsung-Yi Chen:} \tbd{roles}. \textbf{Wen-Chi Chuang:} \tbd{roles}. \textbf{Hung-Hua Chen:} \tbd{roles}. \textbf{Sze-Teng Liong:} \tbd{roles}. \tbd{Confirm: all authors approved the final version of the manuscript.}
-
-\section*{Funding}
-\tbd{Choose one: This work was supported by ... [grant number ...]. / This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.}
-
-\section*{Declaration of competing interests}
-\tbd{Confirm: The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.}
-
-\section*{Data availability}
-\tbd{Confirm: The radiographs cannot be shared publicly because of patient privacy and institutional restrictions. State whether code and model weights are available and where.}
-
-\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-\tbd{Confirm and complete:} During the preparation of this work the authors used Claude (Anthropic) to \tbd{revise the wording and structure of the manuscript and to assist in the literature search}. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
-
 \section*{Acknowledgments}
-\tbd{e.g., the three dentists who annotated the images, if they are not authors}
+% \tbd{Acknowledgments}
+
+
 
 \bibliography{mybibfile}
+
 
 \end{document}
