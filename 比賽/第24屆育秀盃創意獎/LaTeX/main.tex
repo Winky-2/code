@@ -1,0 +1,289 @@
+% 請用 XeLaTeX 編譯（Overleaf：Menu → Compiler → XeLaTeX）
+% 聯華神通集團 第24屆育秀盃創意獎 初賽作品企劃書（數位應用類）
+% 版型沿用 main.tex（全國AI專題創意競賽作品說明書）：字型、版面、圖表標題、三線表
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=2cm,bottom=2cm,left=2.7cm,right=2.7cm,footskip=1cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{xeCJK}
+\setmainfont{TeX Gyre Termes}
+\IfFontExistsTF{AR PL UKai TW}{\setCJKmainfont[AutoFakeBold=2.5]{AR PL UKai TW}}{\setCJKmainfont[AutoFakeBold=2.5]{Noto Serif CJK TC}}
+\xeCJKsetup{CJKecglue={\hskip 0.15em plus 0.05em}}
+\xeCJKDeclareCharClass{CJK}{`①->`⑩}  % 圈號改用 CJK 字型
+\usepackage{graphicx,array,booktabs,multirow,makecell,enumitem,xurl}
+\usepackage[export]{adjustbox}
+\usepackage{amsmath,amssymb}
+\usepackage{subcaption}
+\usepackage{indentfirst}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\usepackage{titlesec}
+\usepackage{zhnumber}
+\usepackage{refcount}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\linespread{1.1}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+% 章節編號：育秀盃企劃書範本為「1. 2. 3.」與「3.1 3.2」
+% 若想改回 main.tex 的「一、」「（一）」，把下面兩行 \titleformat 的編號部分換成：
+%   section:    {\zhnum[style=Traditional]{section}、}
+%   subsection: {（\zhnum[style=Traditional]{subsection}）}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\fontsize{14pt}{18pt}\selectfont\bfseries}{\arabic{section}.}{0.5em}{}
+\titleformat{\subsection}{\fontsize{12pt}{16pt}\selectfont\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+
+% ---------- 圖表標題：置中粗體「圖一、」「表一、」，表標題在上、圖標題在下 ----------
+\newcounter{zhfig}
+\newcounter{zhtab}
+\newcommand{\figcaption}[2]{% #1 = label, #2 = 標題文字
+  \refstepcounter{zhfig}\label{#1}%
+  \begin{center}\textbf{圖\zhnum[style=Traditional]{zhfig}、#2}\end{center}}
+\newcommand{\tabcaption}[2]{%
+  \refstepcounter{zhtab}\label{#1}%
+  \begin{center}\textbf{表\zhnum[style=Traditional]{zhtab}、#2}\end{center}}
+% 引用圖表：\figref{fig:pipeline} → 圖一；\tabref{tab:compare} → 表一
+\newcommand{\figref}[1]{圖\zhnumber[style=Traditional]{\getrefnumber{#1}}}
+\newcommand{\tabref}[1]{表\zhnumber[style=Traditional]{\getrefnumber{#1}}}
+% 表格內文字
+\newcommand{\tabsetup}{\fontsize{10.5pt}{12.6pt}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\captionsetup[sub]{labelformat=parens,labelsep=space,font=normalsize}
+\renewcommand{\thesubfigure}{\alph{subfigure}}
+% 範本中的黃底提示文字（繳件前可自行刪除）
+\newcommand{\notebox}[1]{\par\noindent\colorbox{yellow}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #1}}\par}
+
+\begin{document}
+\pagestyle{plain}
+% ============================================================ 標題與基本資料
+\begin{center}
+\includegraphics[height=1.4cm]{pic/logo.jpeg}\\[4pt]
+{\fontsize{18pt}{27pt}\selectfont\textbf{聯華神通集團【第24屆育秀盃創意獎】}}\\
+{\fontsize{16pt}{24pt}\selectfont\textbf{初賽作品企劃書 (數位應用類)}}
+\end{center}
+
+\begin{center}\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{2.2cm}|p{4.6cm}|p{2.2cm}|>{\raggedright\arraybackslash}p{4.6cm}|}\hline
+\textbf{參賽編號(ID)} & SA242034 & \textbf{隊伍名稱} & \textbf{智測根基} \\ \hline
+\textbf{作品名稱}\newline\textbf{(中文)} & \textbf{根管充填長度智慧估測：以根尖X光輔助術前評估} &
+\textbf{作品名稱}\newline\textbf{(英文)} & \textbf{Intelligent Estimation of Root Canal Filling Length: A Periapical Radiograph--Assisted Preoperative Assessment} \\ \hline
+\end{tabular}\end{center}
+
+% ============================================================
+\section{作品說明介紹(中英文合計500字)}
+
+\notebox{*請同步上傳於官網初賽繳件頁面，如有持續修正，官網部份可更新至決賽。}
+
+根管治療的工作長度若判定不準確，容易造成充填不足或超出根尖，影響預後。臨床上常以根尖X光片估計牙長，但人工量測耗時且具主觀差異，不同設備匯出的影像解析度也不一，像素無法直接換算為毫米。本作品開發「根管工作長度智慧估測系統」：醫師上傳整張根尖X光、點選目標牙並輸入年齡，系統即以YOLO11裁切目標牙，經頂帽（top-hat）形態學增強後以YOLO11n-seg分割牙齒輪廓，沿主成分長軸量測像素長度，並以整張影像長邊正規化解析度，再以結合年齡的高斯過程迴歸（Gaussian Process Regression, GPR）換算為實際長度，扣除0.5\,mm後輸出建議充填長度與95\%預測區間。以林口長庚紀念醫院67顆前牙之根管充填長度進行五摺交叉驗證，平均絕對誤差為0.993\,mm。系統可於本機離線執行，作為術前長度預估的輔助工具。\par
+
+Inaccurate working-length determination in root canal treatment may cause under-filling or over-extension beyond the apex. Dentists usually estimate tooth length on periapical radiographs, but manual measurement is time-consuming and subjective, and pixels cannot be converted to millimetres directly because image resolution differs between devices. We developed an intelligent working-length estimation system. After a dentist uploads a full periapical radiograph, selects the target tooth and enters the patient's age, the system crops the tooth with YOLO11, enhances it by top-hat morphology, segments it with YOLO11n-seg, measures its pixel length along the principal axis, normalizes resolution by the long side of the full image, and converts the length to millimetres with age-aware Gaussian process regression (GPR). After a 0.5\,mm clinical offset, it reports a suggested filling length with a 95\% prediction interval. Five-fold cross-validation on 67 anterior teeth from Linkou Chang Gung Memorial Hospital gave a mean absolute error of 0.993\,mm. The system runs offline on a local computer as a preoperative decision aid.\par
+
+% ============================================================
+\section{創新構想}
+
+\textbf{要解決的問題}：根管治療的充填終點必須落在根尖狹窄處附近。目前術前多靠醫師在根尖X光片上目測估算，費時且因人而異；電子根尖定位器雖準確，卻要開髓、器械進入根管後才能使用，無法在術前提供長度。更關鍵的是X光影像以像素為單位，我們發現測試影像的每毫米像素數（px/mm）全體變異係數高達0.41，同一種整張影像尺寸內卻只有0.05--0.10，顯示不同解析度匯出才是像素換算毫米時誤差的主要來源。\par
+
+\textbf{本作品的創新構想}：從一張術前根尖X光片，一路自動輸出以毫米為單位的建議充填長度，並由醫師全程掌控目標牙與結果檢核。主要創新如下：\par
+
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=2pt]
+\item \textbf{術前可用、直接輸出毫米}：整合目標牙偵測、影像增強、實例分割、長軸量測與迴歸換算，現有牙科AI研究多只輸出病灶類別或位置，少有直接給出臨床單位長度者。
+\item \textbf{免校正物的解析度正規化}：只用整張X光的長邊尺寸做正規化（$X_{\mathrm{norm}} = X \times 1200 / \max(W, H)$），不需在口內放置校正物，也不使用任何真實長度，不會造成資料洩漏。
+\item \textbf{top-hat 形態學增強}：強化牙根與牙周膜之間的細長邊界並抑制曝光不均。在相同GPR換算下，MAE由原圖的1.163\,mm降至0.993\,mm，約降14.6\%，也低於常用的CLAHE。
+\item \textbf{小樣本適用的GPR，且附預測區間}：僅67筆資料時，GPR的MAE低於ANN、線性迴歸、SVR與隨機森林，並同時輸出95\%預測區間，讓醫師看見估值的可信程度。
+\item \textbf{醫師在迴路的離線系統}：醫師點選目標牙並檢視分割輪廓，系統負責量測、換算並可自動建立病例紀錄。全程於本機離線執行，病患影像不離開該台電腦。
+\end{itemize}
+
+\par\noindent\begin{minipage}{\linewidth}
+\tabcaption{tab:compare}{本作品與同質性做法之比較}
+\begin{center}
+\tabsetup
+\begin{tabular}{C{2.4cm}C{2.9cm}C{2.6cm}C{3.0cm}C{3.4cm}}
+\toprule
+\textbf{比較項目} & \textbf{人工X光量測} & \textbf{電子根尖定位器} & \textbf{既有牙科AI研究} & \textbf{本作品} \\
+\midrule
+使用時機 & 術前／術中 & 術中 & 術前 & 術前 \\
+主要輸出 & 醫師目測估算之長度 & 根尖位置讀值 & 病灶類別或位置 & 建議充填長度（mm）、95\%預測區間 \\
+額外器材或校正 & 需考量放大率與解析度 & 需專用器材 & --- & 不需，以整張影像長邊正規化 \\
+判讀主觀差異 & 高，依醫師經驗 & 儀器讀值 & 低 & 低 \\
+提供可信程度 & 否 & 否 & 依模型而定 & 是 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+
+% ============================================================
+\section{功能介紹、系統架構、操作介面、規格說明}
+
+\subsection{功能介紹}
+
+使用者在網頁介面上傳整張根尖X光後，系統自動偵測影像中的牙齒，醫師點選目標牙並輸入年齡，即可得到下列輸出，介面見\figref{fig:gui}：\par
+
+\begin{center}
+\tabsetup
+\begin{tabular}{C{3.2cm}L{11.4cm}}
+\toprule
+\textbf{輸出項目} & \multicolumn{1}{c}{\textbf{說明}} \\
+\midrule
+建議充填長度 & GPR預測值扣除0.5\,mm臨床校正後的長度（mm），為主要輸出 \\
+95\%預測區間 & 以預測平均值 $\pm$ 1.96倍預測標準差計算，並畫出預測分布曲線，供判斷估測可信程度 \\
+分割與長軸量測圖 & 在增強影像上疊加目標牙遮罩與長軸，標示切端（A）與根尖（B），供醫師確認分割是否合理 \\
+前處理對照 & 以滑桿即時比較裁切原圖與top-hat增強影像 \\
+量測明細與警示 & 像素長度、正規化特徵、預測標準差、影像尺寸，特徵或年齡超出訓練範圍時提出警示 \\
+結果輸出 & 下載標註後的結果圖，一鍵產生A4估測報告供列印或存檔 \\
+自動化病例紀錄 & 醫師確認後按「存入紀錄」，系統自動將病例代號、年齡、估測長度、95\%預測區間等寫入Excel病例紀錄表，每筆新增一列，並存下對應結果圖。僅記錄去識別化代號，不存姓名與病歷號 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{系統架構}
+
+系統架構如\figref{fig:pipeline}，分為三部分：(A) 資料集準備，以YOLO11n偵測器自整張X光擷取單顆牙，並切分分割與長度評估資料；(B) 牙齒實例分割，影像經top-hat增強並補邊（letterbox）至$640 \times 640$後，以YOLO11n-seg預測牙齒遮罩；(C) 充填長度估測，沿遮罩長軸量測像素長度，經長邊正規化後由結合年齡的GPR換算為毫米。偵測器、分割模型與GPR皆為離線訓練完成，由GUI依序串接偵測、裁切、前處理、分割、長軸量測與GPR推估六個步驟。每張影像獨立處理，各前處理與量測步驟的參數固定，不與分割網路聯合最佳化。\par
+
+\subsection{核心技術與規格參數}
+
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=2pt]
+\item \textbf{目標牙偵測與裁切}：臨床根尖X光片常含二至四顆牙。以179張整張X光訓練YOLO11n偵測器框出目標牙並裁切，使分割模型專注於單顆牙。
+\item \textbf{top-hat前處理}：以$31 \times 31$像素橢圓結構元素計算白頂帽與黑頂帽，增強影像 = 原圖 + 白頂帽 $-$ 黑頂帽，僅於灰階值大於5的內容區域施作，黑邊維持原樣。另以CLAHE作為對照組。
+\item \textbf{YOLO11n-seg分割}：以預訓練權重微調，單一類別（tooth）。輸入$640 \times 640$、150 epochs、AdamW、初始學習率0.001、batch size 4；增強採旋轉$\pm 10^\circ$、平移5\%、縮放10\%、mosaic 0.3，並關閉左右翻轉以保留牙齒的生理方向性。
+\item \textbf{長軸量測與正規化}：信心值門檻0.15，遮罩做$3 \times 3$開運算並保留最大連通區域。對輪廓點做主成分分析（PCA），取第一主成分為長軸，兩端極值點的投影距離即為像素長度，再依式\eqref{eq:norm}以整張影像長邊正規化，其中 $W$、$H$ 為整張影像寬高，1200 為使數值易讀的常數。
+\begin{equation}
+X_{\mathrm{norm}} = \frac{X \times 1200}{\max(W, H)} \label{eq:norm}
+\end{equation}
+\item \textbf{GPR換算}：輸入為正規化像素長度與年齡，因為不同年齡層牙根發育程度不同，加入年齡作為第二特徵，輸出為充填長度（mm）。平均函數採線性基底，共變異函數採平方指數核，超參數由最大化邊際對數概似估計，不需隨機初始化。
+\item \textbf{臨床校正與評估}：依合作醫師建議，充填終點略短於影像根尖，故將輸出扣除0.5\,mm。以重複十次的五摺交叉驗證評估，指標為MAE、RMSE、$R$、$R^2$與理想比率（誤差 $\le \pm 1.0$\,mm的比例）。
+\end{itemize}
+
+\subsection{操作介面}
+
+介面為三欄式，如\figref{fig:gui}：左欄為輸入區，中欄為流程進度與影像檢視，右欄為估測結果與量測明細。操作步驟如下：① 將整張根尖X光拖曳至上傳區，系統自動以YOLO11偵測牙齒並以框線標示；② 醫師直接點選影像上的框或下方編號選定目標牙，避免全自動選牙出錯；③ 輸入病患年齡作為GPR的第二個輸入特徵；④ 點選開始分析，上方流程列即時顯示六個步驟的狀態與耗時；⑤ 完成後右欄顯示建議充填長度、95\%預測區間與預測分布曲線，中欄可切換檢視分割與長軸量測、前處理對照，並可下載結果圖或列印A4報告；⑥ 醫師確認結果合理後輸入病例代號並點選存入紀錄，系統才將該筆結果寫入Excel病例紀錄表，不會自動寫入未經確認的結果。\par
+
+\subsection{規格說明}
+
+\begin{center}
+\tabsetup
+\begin{tabular}{C{2.6cm}L{12.0cm}}
+\toprule
+\textbf{項目} & \multicolumn{1}{c}{\textbf{規格}} \\
+\midrule
+輸入 & 整張根尖X光影像、病患年齡。目標牙由醫師點選，不需輸入牙位 \\
+輸出 & 建議充填長度（mm）、95\%預測區間、分割遮罩與長軸圖、量測明細、A4估測報告、Excel病例紀錄 \\
+模型 & 以YOLO11n偵測牙齒；以YOLO11n-seg分割牙齒輪廓；以GPR模型將px值換算成毫米值 \\
+軟體架構 & 後端Python（Flask），前端為瀏覽器網頁。僅於本機127.0.0.1提供服務，可完全離線執行 \\
+執行環境 & 僅需一般CPU電腦，不需GPU。範例影像在CPU上，偵測約0.28秒、點選後裁切至GPR推估合計約0.49秒 \\
+資料集 & 偵測器訓練179張整張X光；分割268張單顆牙（訓練215、驗證53）；長度評估67顆牙（女40／男27，年齡11--78歲，皆為前牙），參考標準為治療後病歷記錄之根管充填長度 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{實驗成果}
+
+在分割方面，top-hat前處理下測試集Mask mAP50-95為0.885，預測遮罩與人工標註輪廓量得的像素長度MAE為7.556\,px，平均相對誤差1.50\%。在長度估測方面，\tabref{tab:preproc}、\tabref{tab:models}為重複十次五摺交叉驗證、校正後的結果，top-hat結合GPR之MAE為0.993\,mm，理想比率為62.7\%，即約六成牙齒的預測值與實際充填長度相差在1\,mm以內。\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\tabcaption{tab:preproc}{不同前處理結合GPR之長度估測結果}
+\begin{center}
+\tabsetup
+\begin{tabular}{C{2.9cm}C{2.6cm}C{2.6cm}C{2.0cm}C{2.0cm}}
+\toprule
+\textbf{前處理} & \textbf{MAE (mm)} & \textbf{RMSE (mm)} & \textbf{R} & $\mathbf{R^2}$ \\
+\midrule
+\textbf{top-hat} & \textbf{0.993} & \textbf{1.320} & \textbf{0.727} & \textbf{0.529} \\
+Original & 1.163 & 1.477 & 0.635 & 0.403 \\
+CLAHE & 1.038 & 1.336 & 0.722 & 0.521 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\tabcaption{tab:models}{top-hat前處理結合不同迴歸模型之長度估測結果}
+\begin{center}
+\tabsetup
+\begin{tabular}{C{2.9cm}C{2.6cm}C{2.6cm}C{2.0cm}C{2.0cm}}
+\toprule
+\textbf{迴歸模型} & \textbf{MAE (mm)} & \textbf{RMSE (mm)} & \textbf{R} & $\mathbf{R^2}$ \\
+\midrule
+\textbf{GPR} & \textbf{0.993} & \textbf{1.320} & \textbf{0.727} & \textbf{0.529} \\
+ANN & 1.094 & 1.407 & 0.669 & 0.448 \\
+線性迴歸 & 1.153 & 1.455 & 0.641 & 0.411 \\
+SVR & 1.081 & 1.455 & 0.712 & 0.507 \\
+隨機森林 & 1.090 & 1.415 & 0.699 & 0.488 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par
+
+$R^2$反映預測值對參考值變異的解釋程度，其上限取決於真實長度之間的差異大小。本研究樣本的充填長度約為21\,mm、標準差約1.8\,mm，術後的填充長度資料的分布範圍很窄，而預測誤差的RMSE為1.320\,mm，因此即使MAE低於1.0\,mm，最佳組合的$R^2$也只有0.529，屬中等程度。相同大小的絕對誤差若出現在長度範圍較廣的樣本$R^2$會明顯較高，這也是本研究以MAE而非$R^2$作為主要評估指標的原因。剩餘誤差有一部分可能來自殘留的尺度變異，經長邊正規化後，px/mm比值的變異係數仍有0.078，在平均充填長度下約相當於1.6\,mm，與參考長度本身的分散程度相當。此外，參考值為充填材料的長度，其與影像根尖的距離會依操作者的判斷而因個案不同，這種個案間的差異無法從術前影像還原。\par
+
+% ============================================================
+\section{其它(商業或服務模式...有助了解作品之說明)}
+
+\subsection{使用者與使用情境}
+
+主要使用者為一般牙科與牙髓病科醫師。醫師於根管治療開始前取得術前根尖X光片，即可在診間電腦上取得目標牙的預估充填長度，作為器械長度設定的初始值，並與術中電子根尖定位器的量測結果互相對照。若術前預估與實際長度接近，可望減少術中反覆量測與拍攝確認X光片的次數。對經驗較少的住院醫師與牙醫學系學生，系統輸出的分割輪廓與長軸量測結果，也可作為判讀根尖X光片的教學輔助。系統於本機離線執行，病患影像不需上傳網路，可降低個資外流疑慮。\par
+
+\subsection{服務模式構想（規劃階段）}
+
+\begin{itemize}[leftmargin=2em,itemsep=2pt,topsep=2pt]
+\item \textbf{定位}：術前初估工具，與電子根尖定位器搭配而非取代——術前以本系統取得預估長度，術中再以定位器確認。
+\item \textbf{病例紀錄自動化}：預測結果可一鍵存入Excel，累積成可檢索的個人病例資料庫，免去手抄長度與整理影像。日後也可回頭比對預估長度與實際充填長度，作為驗證與模型更新的資料來源（此為後續用途，尚未實作比對功能）。
+\item \textbf{部署}：以診所或院內單機本機部署為起點，主打離線、免雲端；後續評估與院內影像系統串接，省去手動匯出與上傳影像的步驟，並邀請臨床醫師試用以蒐集操作回饋。
+\item \textbf{延伸}：開放教學模式，供牙醫學系學生對照分割輪廓與長軸量測結果練習判讀。
+\item \textbf{收費與授權}：目前尚未規劃收費方式。系統使用Ultralytics YOLO11（AGPL-3.0授權），若日後商業化或封閉散布，需先評估授權方式，如商業授權或改用其他授權模型。
+\end{itemize}
+
+\subsection{目前限制與後續規劃}
+
+本作品資料來自單一醫學中心，長度評估僅67顆前牙，且GPR的交叉驗證與訓練使用同一批67筆資料，屬內部驗證，尚不能等同整套流程的外部測試。參考標準為根管充填長度而非解剖學真實牙長，目標牙仍需醫師人工點選。此外分割誤差集中於根尖區域，Mask mAP高不代表根尖位置必然準確。後續將擴充多中心與後牙、多根管牙資料，改以質心位置等方式自動挑選目標牙，並以未參與訓練的資料檢驗預測區間的實際涵蓋率、與電子根尖定位器的量測結果比較。\par
+
+% ============================================================
+\newpage
+\section{作品圖}
+
+\notebox{*可含程式設計流程圖、程式介面圖等}
+\notebox{*如僅有海報和作品圖，請直接將圖檔上傳於官網初賽繳件頁面。A3尺寸、JPEG檔，300dpi，勿超過5MB。}
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=15.40cm,max width=\linewidth]{pic/flowchart.png}\end{center}
+\figcaption{fig:pipeline}{本作品之牙齒長度自動估測流程}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}C{1.4cm}C{1.4cm}C{1.4cm}C{4.0cm}C{4.0cm}@{}}
+\includegraphics[height=3.8cm]{pic/original.png} & \includegraphics[height=3.8cm]{pic/clahe.png} & \includegraphics[height=3.8cm]{pic/tophat.png} & \includegraphics[height=3.8cm]{pic/letterbox.png} & \includegraphics[height=3.8cm]{pic/seg.png} \\
+(a) & (b) & (c) & (d) & (e) \\
+\end{tabular}
+\end{center}
+\figcaption{fig:preproc}{前處理與分割範例：(a) Original；(b) CLAHE；(c) top-hat；(d) 等比例補邊至$640 \times 640$；(e) YOLO11n-seg遮罩預測}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\includegraphics[width=12.5cm]{pic/gui_detect.png}\\
+(a)\\[4pt]
+\includegraphics[width=12.5cm]{pic/gui_result.png}\\
+(b)
+\end{center}
+\figcaption{fig:gui}{根管工作長度智慧估測系統介面：(a) 偵測與點選目標牙；(b) 目標牙分割與建議充填長度}
+\end{minipage}\par
+
+% ============================================================
+\section{專利、版權...(無，則不需要填寫)}
+
+專利：無。\par
+
+版權與授權：本作品之程式為團隊自行開發，使用開源套件Ultralytics YOLO11（AGPL-3.0）、Flask等；X光影像來自林口長庚紀念醫院一般牙科已完成根管治療之病例，已去識別化。\par
+
+% ============================================================
+\section{參與其它競賽、修改舊作說明...(無，則不需要填寫)}
+
+\noindent$\blacksquare$\,本專案開發之作品未使用團隊曾獲競賽獎勵之作品。\par
+
+\noindent$\square$\,本專案開發之作品採用團隊曾獲競賽獎勵之作品，至少應有50\%差異，請說明。\par
+
+\end{document}
