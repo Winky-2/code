@@ -1,0 +1,27 @@
+「用不到的檔案」說明（2026-12-31 整理）
+==========================================
+這個資料夾裡的東西執行 GUI 時都用不到，不用搬到 Jetson。沒有刪除任何檔案。
+
+舊專案_yolo11n-seg\
+    舊版系統（YOLO11n-seg 分割 + top-hat 前處理）的東西。
+    gpr_model.json            舊 GPR（用 11n_tophat 的量測值訓練，特徵：像素長度 + 年齡）
+    C1_export_final_gpr.m     舊 GPR 的 MATLAB 匯出腳本
+    jetson_engine.json        舊模型在板子上跑 TensorRT 的對照結果
+    records_舊模型的紀錄\     舊模型產生的病例紀錄與結果圖
+    改動前的原始檔\           這次改成 nnU-Net 之前的 pipeline.py、server.py、records.py、
+                              compare_run.py、README.md、requirements.txt、setup_jetson.sh、index.html
+
+新專案_GPR來源與訓練紀錄\
+    nnU-Net 版會用到的來源，但執行時不需要。
+    根管填充物像素長度_已配對_nnunet_…xlsx    GPR 的訓練資料
+    預測結果與評估指標_kfold_GPR_nnunet_…xlsx  MATLAB 的 5 摺結果
+    C1_export_final_gpr.m     nnU-Net 版的 GPR 匯出腳本（MATLAB，尚未實機跑過）
+    fit_gpr.py                用 Python 產生 gpr_model.json（目前 GUI 用的那份就是它產生的）
+    B1a_train_nnunet.py       nnU-Net 訓練腳本（推論部分已逐字抽到 nnunet_seg.py）
+    nnUNetTrainer_segx_e250.py  250 epoch 的 trainer，和這份 150 epoch 的權重不符，用不到
+    nnUNet訓練紀錄\           訓練 log、驗證集預測、progress.png 等
+
+其他\
+    segment.pt                與 nnUNet_results\…\fold_0\checkpoint_best.pth 內容完全相同的重複檔
+    setup_log.txt             之前在板子上跑 setup_jetson.sh 的紀錄
+    整理檔案.ps1               搬檔用的腳本

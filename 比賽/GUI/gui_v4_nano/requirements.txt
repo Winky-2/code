@@ -1,0 +1,8 @@
+flask
+ultralytics
+nnunetv2
+opencv-python
+numpy
+scipy
+pandas
+openpyxl
