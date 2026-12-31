@@ -1,6 +1,5 @@
 % 請用 XeLaTeX 編譯（Overleaf：Menu → Compiler → XeLaTeX）
 % 聯華神通集團 第24屆育秀盃創意獎 初賽作品企劃書（數位應用類）
-% 版型沿用 main.tex（全國AI專題創意競賽作品說明書）：字型、版面、圖表標題、三線表
 \documentclass[12pt,a4paper]{article}
 \usepackage[top=2cm,bottom=2cm,left=2.7cm,right=2.7cm,footskip=1cm]{geometry}
 \usepackage{fontspec}
@@ -84,7 +83,17 @@ Inaccurate working-length determination in root canal treatment may cause under-
 % ============================================================
 \section{創新構想}
 
-\textbf{要解決的問題}：根管治療的充填終點必須落在根尖狹窄處附近。目前術前多靠醫師在根尖X光片上目測估算，費時且因人而異；電子根尖定位器雖準確，卻要開髓、器械進入根管後才能使用，無法在術前提供長度。更關鍵的是X光影像以像素為單位，我們發現測試影像的每毫米像素數（px/mm）全體變異係數高達0.41，同一種整張影像尺寸內卻只有0.05--0.10，顯示不同解析度匯出才是像素換算毫米時誤差的主要來源。\par
+\textbf{要解決的問題}：根管治療的充填終點必須落在根尖狹窄處附近。目前術前多靠醫師在根尖X光片上目測估算，費時且因人而異；電子根尖定位器雖準確，卻要開髓、器械進入根管後才能使用，無法在術前提供長度。更關鍵的是X光影像以像素為單位，我們發現測試影像的每毫米像素數（px/mm）全體變異係數高達0.41，同一種整張影像尺寸內卻只有0.05--0.10，顯示不同解析度匯出才是像素換算毫米時誤差的主要來源。\figref{fig:problem}以示意圖對照現行做法的問題與本作品的解決方式。\par
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=14.8cm,max width=\linewidth]{pic/problem_solution.png}\end{center}
+\figcaption{fig:problem}{問題背景與本作品解決方案示意圖}%（示意圖，箱形圖為示意，非實測資料）}
+\end{minipage}\par
+
+
+\vspace{1cm}
+
 
 \textbf{本作品的創新構想}：從一張術前根尖X光片，一路自動輸出以毫米為單位的建議充填長度，並由醫師全程掌控目標牙與結果檢核。主要創新如下：\par
 
@@ -95,6 +104,8 @@ Inaccurate working-length determination in root canal treatment may cause under-
 \item \textbf{小樣本適用的GPR，且附預測區間}：僅67筆資料時，GPR的MAE低於ANN、線性迴歸、SVR與隨機森林，並同時輸出95\%預測區間，讓醫師看見估值的可信程度。
 \item \textbf{醫師在迴路的離線系統}：醫師點選目標牙並檢視分割輪廓，系統負責量測、換算並可自動建立病例紀錄。全程於本機離線執行，病患影像不離開該台電腦。
 \end{itemize}
+
+\tabref{tab:compare}將本作品與人工X光量測、電子根尖定位器及既有牙科AI研究比較，差異在於使用時機、主要輸出、是否需額外校正、判讀主觀差異與是否提供可信程度。\par
 
 \par\noindent\begin{minipage}{\linewidth}
 \tabcaption{tab:compare}{本作品與同質性做法之比較}
@@ -113,14 +124,15 @@ Inaccurate working-length determination in root canal treatment may cause under-
 \end{tabular}
 \end{center}
 \end{minipage}\par
-
 % ============================================================
 \section{功能介紹、系統架構、操作介面、規格說明}
 
 \subsection{功能介紹}
 
-使用者在網頁介面上傳整張根尖X光後，系統自動偵測影像中的牙齒，醫師點選目標牙並輸入年齡，即可得到下列輸出，介面見\figref{fig:gui}：\par
+使用者在網頁介面上傳整張根尖X光後，系統自動偵測影像中的牙齒，醫師點選目標牙並輸入年齡，即可得到\tabref{tab:output}所列之輸出，介面見\figref{fig:gui}：\par
 
+\par\noindent\begin{minipage}{\linewidth}
+\tabcaption{tab:output}{系統輸出項目說明}
 \begin{center}
 \tabsetup
 \begin{tabular}{C{3.2cm}L{11.4cm}}
@@ -137,10 +149,29 @@ Inaccurate working-length determination in root canal treatment may cause under-
 \bottomrule
 \end{tabular}
 \end{center}
+\end{minipage}\par
+
+如\figref{fig:interval}所示，系統輸出的建議充填長度為預測平均值扣除0.5\,mm，並附95\%預測區間；區間越窄表示估值越可信，若區間偏寬或出現警示，建議醫師人工複核。\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=13.5cm,max width=\linewidth]{pic/interval_demo.png}\end{center}
+\figcaption{fig:interval}{建議充填長度與95\%預測區間之閱讀示意}
+\end{minipage}\par
 
 \subsection{系統架構}
 
-系統架構如\figref{fig:pipeline}，分為三部分：(A) 資料集準備，以YOLO11n偵測器自整張X光擷取單顆牙，並切分分割與長度評估資料；(B) 牙齒實例分割，影像經top-hat增強並補邊（letterbox）至$640 \times 640$後，以YOLO11n-seg預測牙齒遮罩；(C) 充填長度估測，沿遮罩長軸量測像素長度，經長邊正規化後由結合年齡的GPR換算為毫米。偵測器、分割模型與GPR皆為離線訓練完成，由GUI依序串接偵測、裁切、前處理、分割、長軸量測與GPR推估六個步驟。每張影像獨立處理，各前處理與量測步驟的參數固定，不與分割網路聯合最佳化。\par
+系統架構如\figref{fig:pipeline}，分為三部分：(A) 資料集準備，以YOLO11n偵測器自整張X光擷取單顆牙，並切分分割與長度評估資料，資料集組成與用途如\figref{fig:datasplit}，共179張整張X光供偵測器訓練、268張單顆牙供分割、67顆前牙供長度評估；(B) 牙齒實例分割，影像經top-hat增強並補邊（letterbox）至$640 \times 640$後，以YOLO11n-seg預測牙齒遮罩；(C) 充填長度估測，沿遮罩長軸量測像素長度，經長邊正規化後由結合年齡的GPR換算為毫米。偵測器、分割模型與GPR皆為離線訓練完成，由GUI依序串接偵測、裁切、前處理、分割、長軸量測與GPR推估六個步驟。每張影像獨立處理，各前處理與量測步驟的參數固定，不與分割網路聯合最佳化。\par
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=15.40cm,max width=\linewidth]{pic/flowchart.png}\end{center}
+\figcaption{fig:pipeline}{本作品之牙齒長度自動估測流程}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=14.0cm,max width=\linewidth]{pic/data_split.png}\end{center}
+\figcaption{fig:datasplit}{資料集組成與用途示意}
+\end{minipage}\par
 
 \subsection{核心技術與規格參數}
 
@@ -156,12 +187,34 @@ X_{\mathrm{norm}} = \frac{X \times 1200}{\max(W, H)} \label{eq:norm}
 \item \textbf{臨床校正與評估}：依合作醫師建議，充填終點略短於影像根尖，故將輸出扣除0.5\,mm。以重複十次的五摺交叉驗證評估，指標為MAE、RMSE、$R$、$R^2$與理想比率（誤差 $\le \pm 1.0$\,mm的比例）。
 \end{itemize}
 
+前處理與分割結果範例如\figref{fig:preproc}，依序為原圖、CLAHE、top-hat增強、補邊至$640 \times 640$的輸入影像，以及YOLO11n-seg預測的牙齒遮罩。\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1}
+\begin{tabular}{@{}C{1.4cm}C{1.4cm}C{1.4cm}C{4.0cm}C{4.0cm}@{}}
+\includegraphics[height=3.8cm]{pic/original.png} & \includegraphics[height=3.8cm]{pic/clahe.png} & \includegraphics[height=3.8cm]{pic/tophat.png} & \includegraphics[height=3.8cm]{pic/letterbox.png} & \includegraphics[height=3.8cm]{pic/seg.png} \\
+(a) & (b) & (c) & (d) & (e) \\
+\end{tabular}
+\end{center}
+\figcaption{fig:preproc}{前處理與分割範例：(a) Original；(b) CLAHE；(c) top-hat；(d) 等比例補邊至$640 \times 640$；(e) YOLO11n-seg遮罩預測}
+\end{minipage}\par
+
 \subsection{操作介面}
 
-介面為三欄式，如\figref{fig:gui}：左欄為輸入區，中欄為流程進度與影像檢視，右欄為估測結果與量測明細。操作步驟如下：① 將整張根尖X光拖曳至上傳區，系統自動以YOLO11偵測牙齒並以框線標示；② 醫師直接點選影像上的框或下方編號選定目標牙，避免全自動選牙出錯；③ 輸入病患年齡作為GPR的第二個輸入特徵；④ 點選開始分析，上方流程列即時顯示六個步驟的狀態與耗時；⑤ 完成後右欄顯示建議充填長度、95\%預測區間與預測分布曲線，中欄可切換檢視分割與長軸量測、前處理對照，並可下載結果圖或列印A4報告；⑥ 醫師確認結果合理後輸入病例代號並點選存入紀錄，系統才將該筆結果寫入Excel病例紀錄表，不會自動寫入未經確認的結果。\par
+介面為三欄式，如\figref{fig:gui}，左欄為輸入區，中欄為流程進度與影像檢視，右欄為估測結果與量測明細。操作步驟如\figref{fig:usage}，首先將整張根尖X光拖曳至上傳區，系統自動以YOLO11偵測牙齒並以框線標示，醫師直接點選影像上的框或下方編號選定目標牙，接著輸入病患年齡作為GPR的第二個輸入特徵，點選開始分析後，上方流程列即時顯示六個步驟的狀態，完成後右欄即顯示建議充填長度、95\%預測區間與預測分布曲線，中欄可切換檢視影像前處理前後對照、牙齒輪廓分割與長軸量測，並可下載結果圖或列印A4報告。醫師確認結果合理後輸入病例代號並點選存入紀錄，系統就將該筆結果寫入Excel病例紀錄表，實現自動化病例，不用手動抄寫紀錄也不會自動寫入未經確認的結果。\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=14.5cm,max width=\linewidth]{pic/usage_steps.png}\end{center}
+\figcaption{fig:usage}{系統操作步驟示意}
+\end{minipage}\par
 
 \subsection{規格說明}
 
+\tabref{tab:spec}彙整系統規格，包含輸入輸出、使用模型、軟體架構、執行環境與資料集。\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\tabcaption{tab:spec}{系統規格}
 \begin{center}
 \tabsetup
 \begin{tabular}{C{2.6cm}L{12.0cm}}
@@ -177,10 +230,18 @@ X_{\mathrm{norm}} = \frac{X \times 1200}{\max(W, H)} \label{eq:norm}
 \bottomrule
 \end{tabular}
 \end{center}
+\end{minipage}\par
 
 \subsection{實驗成果}
 
-在分割方面，top-hat前處理下測試集Mask mAP50-95為0.885，預測遮罩與人工標註輪廓量得的像素長度MAE為7.556\,px，平均相對誤差1.50\%。在長度估測方面，\tabref{tab:preproc}、\tabref{tab:models}為重複十次五摺交叉驗證、校正後的結果，top-hat結合GPR之MAE為0.993\,mm，理想比率為62.7\%，即約六成牙齒的預測值與實際充填長度相差在1\,mm以內。\par
+在分割方面，top-hat前處理下測試集Mask mAP50-95為0.885，預測遮罩與人工標註輪廓量得的像素長度MAE為7.556\,px，平均相對誤差1.50\%。在長度估測方面，\figref{fig:mae}以長條圖比較不同前處理與不同迴歸模型的MAE，完整指標見\tabref{tab:preproc}與\tabref{tab:models}，皆為重複十次五摺交叉驗證、校正後的結果。\tabref{tab:preproc}顯示在相同GPR換算下，top-hat的MAE為0.993\,mm，低於原圖（1.163\,mm）與CLAHE（1.038\,mm）；\tabref{tab:models}顯示在top-hat前處理下，GPR的MAE、RMSE、$R$與$R^2$均優於ANN、線性迴歸、SVR與隨機森林。top-hat結合GPR之理想比率為62.7\%，即約六成牙齒的預測值與實際充填長度相差在1\,mm以內。\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=14cm,max width=\linewidth]{pic/mae_compare.png}\end{center}
+\figcaption{fig:mae}{長度估測誤差（MAE）比較：(a) 不同前處理；(b) 不同迴歸模型}
+\end{minipage}\par
+
+\vspace{1cm}
 
 \par\noindent\begin{minipage}{\linewidth}
 \tabcaption{tab:preproc}{不同前處理結合GPR之長度估測結果}
@@ -197,6 +258,8 @@ CLAHE & 1.038 & 1.336 & 0.722 & 0.521 \\
 \end{tabular}
 \end{center}
 \end{minipage}\par
+
+\vspace{1cm}
 
 \par\noindent\begin{minipage}{\linewidth}
 \tabcaption{tab:models}{top-hat前處理結合不同迴歸模型之長度估測結果}
@@ -223,7 +286,13 @@ $R^2$反映預測值對參考值變異的解釋程度，其上限取決於真實
 
 \subsection{使用者與使用情境}
 
-主要使用者為一般牙科與牙髓病科醫師。醫師於根管治療開始前取得術前根尖X光片，即可在診間電腦上取得目標牙的預估充填長度，作為器械長度設定的初始值，並與術中電子根尖定位器的量測結果互相對照。若術前預估與實際長度接近，可望減少術中反覆量測與拍攝確認X光片的次數。對經驗較少的住院醫師與牙醫學系學生，系統輸出的分割輪廓與長軸量測結果，也可作為判讀根尖X光片的教學輔助。系統於本機離線執行，病患影像不需上傳網路，可降低個資外流疑慮。\par
+主要使用者為一般牙科與牙髓病科醫師。醫師於根管治療開始前取得術前根尖X光片，即可在診間電腦上取得目標牙的預估充填長度，作為器械長度設定的初始值，並與術中電子根尖定位器的量測結果互相對照。若術前預估與實際長度接近，可望減少術中反覆量測與拍攝確認X光片的次數。對經驗較少的住院醫師與牙醫學系學生，系統輸出的分割輪廓與長軸量測結果，也可作為判讀根尖X光片的教學輔助。系統於本機離線執行，病患影像不需上傳網路，可降低個資外流疑慮。\figref{fig:service}以示意圖呈現使用情境與服務流程：醫師取得術前X光片後交由系統分析，再參考系統提供的預估長度進行治療，並可存入病例紀錄；其中跨院紀錄查詢等屬後續規劃。\par
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=15.6cm,max width=\linewidth]{pic/service_flow.png}\end{center}
+\figcaption{fig:service}{使用情境與服務流程示意圖}
+\end{minipage}\par
 
 \subsection{服務模式構想（規劃階段）}
 
@@ -237,36 +306,27 @@ $R^2$反映預測值對參考值變異的解釋程度，其上限取決於真實
 
 \subsection{目前限制與後續規劃}
 
-本作品資料來自單一醫學中心，長度評估僅67顆前牙，且GPR的交叉驗證與訓練使用同一批67筆資料，屬內部驗證，尚不能等同整套流程的外部測試。參考標準為根管充填長度而非解剖學真實牙長，目標牙仍需醫師人工點選。此外分割誤差集中於根尖區域，Mask mAP高不代表根尖位置必然準確。後續將擴充多中心與後牙、多根管牙資料，改以質心位置等方式自動挑選目標牙，並以未參與訓練的資料檢驗預測區間的實際涵蓋率、與電子根尖定位器的量測結果比較。\par
+本作品資料來自單一醫學中心，長度評估僅67顆前牙，且GPR的交叉驗證與訓練使用同一批67筆資料，屬內部驗證，尚不能等同整套流程的外部測試。參考標準為根管充填長度而非解剖學真實牙長，目標牙仍需醫師人工點選。此外分割誤差集中於根尖區域，Mask mAP高不代表根尖位置必然準確。後續將擴充多中心與後牙、多根管牙資料，改以質心位置等方式自動挑選目標牙，並以未參與訓練的資料檢驗預測區間的實際涵蓋率、與電子根尖定位器的量測結果比較。\figref{fig:roadmap}整理現況與後續規劃的路線。\par
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}\includegraphics[width=16.5cm,max width=\linewidth]{pic/roadmap.png}\end{center}
+\figcaption{fig:roadmap}{現況與後續規劃路線圖}
+\end{minipage}\par
 
 % ============================================================
-\newpage
 \section{作品圖}
 
 \notebox{*可含程式設計流程圖、程式介面圖等}
 \notebox{*如僅有海報和作品圖，請直接將圖檔上傳於官網初賽繳件頁面。A3尺寸、JPEG檔，300dpi，勿超過5MB。}
 
-\par\noindent\begin{minipage}{\linewidth}
-\begin{center}\includegraphics[width=15.40cm,max width=\linewidth]{pic/flowchart.png}\end{center}
-\figcaption{fig:pipeline}{本作品之牙齒長度自動估測流程}
-\end{minipage}\par
+
 
 \par\noindent\begin{minipage}{\linewidth}
 \begin{center}
-\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1}
-\begin{tabular}{@{}C{1.4cm}C{1.4cm}C{1.4cm}C{4.0cm}C{4.0cm}@{}}
-\includegraphics[height=3.8cm]{pic/original.png} & \includegraphics[height=3.8cm]{pic/clahe.png} & \includegraphics[height=3.8cm]{pic/tophat.png} & \includegraphics[height=3.8cm]{pic/letterbox.png} & \includegraphics[height=3.8cm]{pic/seg.png} \\
-(a) & (b) & (c) & (d) & (e) \\
-\end{tabular}
-\end{center}
-\figcaption{fig:preproc}{前處理與分割範例：(a) Original；(b) CLAHE；(c) top-hat；(d) 等比例補邊至$640 \times 640$；(e) YOLO11n-seg遮罩預測}
-\end{minipage}\par
-
-\par\noindent\begin{minipage}{\linewidth}
-\begin{center}
-\includegraphics[width=12.5cm]{pic/gui_detect.png}\\
+\includegraphics[width=13.2cm]{pic/gui_detect.png}\\
 (a)\\[4pt]
-\includegraphics[width=12.5cm]{pic/gui_result.png}\\
+\includegraphics[width=13.2cm]{pic/gui_result.png}\\
 (b)
 \end{center}
 \figcaption{fig:gui}{根管工作長度智慧估測系統介面：(a) 偵測與點選目標牙；(b) 目標牙分割與建議充填長度}
